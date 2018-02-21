@@ -1,0 +1,8 @@
+Code-Review+2: Sergey Prigogin <sprigogin@google.com>
+Verified+1: Raluca Sauciuc <ralucas@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Wed, 21 Feb 2018 18:15:46 +0000
+Reviewed-on: https://android-review.googlesource.com/618583
+Project: platform/external/jetbrains/kotlin
+Branch: refs/heads/studio-master-dev
