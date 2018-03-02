@@ -343,6 +343,7 @@ abstract class AbstractDiagnosticsTest : BaseDiagnosticsTest() {
         val moduleClassResolver = SingleModuleClassResolver()
 
         val container = createContainerForTopDownAnalyzerForJvm(
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
             moduleContext,
             moduleTrace,
             FileBasedDeclarationProviderFactory(moduleContext.storageManager, files),
@@ -353,6 +354,18 @@ abstract class AbstractDiagnosticsTest : BaseDiagnosticsTest() {
             moduleClassResolver,
             jvmTarget,
             languageVersionSettings
+=======
+                moduleContext,
+                moduleTrace,
+                FileBasedDeclarationProviderFactory(moduleContext.storageManager, files),
+                moduleContentScope,
+                LookupTracker.DO_NOTHING,
+                ExpectActualTracker.DoNothing,
+                environment.createPackagePartProvider(moduleContentScope),
+                moduleClassResolver,
+                JvmTarget.JVM_1_6,
+                languageVersionSettings
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
         )
 
         container.initJvmBuiltInsForTopDownAnalysis()

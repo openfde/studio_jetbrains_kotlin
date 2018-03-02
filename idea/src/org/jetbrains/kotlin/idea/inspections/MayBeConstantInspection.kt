@@ -37,6 +37,7 @@ class MayBeConstantInspection : AbstractKotlinInspection() {
     }
 
     override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean): PsiElementVisitor {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         return propertyVisitor { property ->
             val status = property.getStatus()
             when (status) {
@@ -49,6 +50,23 @@ class MayBeConstantInspection : AbstractKotlinInspection() {
                             ProblemHighlightType.GENERIC_ERROR_OR_WARNING,
                             IntentionWrapper(AddConstModifierFix(property), property.containingFile)
                     )
+=======
+        return object : KtVisitorVoid() {
+            override fun visitProperty(property: KtProperty) {
+                super.visitProperty(property)
+                val status = property.getStatus()
+                when (status) {
+                    NONE, JVM_FIELD_MIGHT_BE_CONST_NO_INITIALIZER,
+                    MIGHT_BE_CONST_ERRONEOUS, JVM_FIELD_MIGHT_BE_CONST_ERRONEOUS -> return
+                    MIGHT_BE_CONST, JVM_FIELD_MIGHT_BE_CONST -> {
+                        holder.registerProblem(
+                                property.nameIdentifier ?: property,
+                                if (status == JVM_FIELD_MIGHT_BE_CONST) "'const' might be used instead of '@JvmField'" else "Might be 'const'",
+                                ProblemHighlightType.GENERIC_ERROR_OR_WARNING,
+                                IntentionWrapper(AddConstModifierFix(property), property.containingFile)
+                        )
+                    }
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
                 }
             }
         }

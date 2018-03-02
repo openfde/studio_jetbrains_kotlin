@@ -1,5 +1,9 @@
 // CORRECT_ERROR_TYPES
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 // EXPECTED_ERROR(kotlin:9:5) cannot find symbol
+=======
+// EXPECTED_ERROR(8;5) cannot find symbol
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 // JAVAC_OPTION -Xmaxerrs=1
 
 @file:Suppress("UNRESOLVED_REFERENCE")

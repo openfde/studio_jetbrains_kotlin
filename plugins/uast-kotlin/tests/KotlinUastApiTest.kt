@@ -4,7 +4,14 @@ import com.intellij.psi.PsiAnnotation
 import com.intellij.psi.PsiModifier
 import com.intellij.testFramework.UsefulTestCase
 import org.jetbrains.kotlin.asJava.toLightAnnotation
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 import org.jetbrains.kotlin.psi.*
+=======
+import org.jetbrains.kotlin.psi.KtAnnotationEntry
+import org.jetbrains.kotlin.psi.KtBinaryExpression
+import org.jetbrains.kotlin.psi.KtLiteralStringTemplateEntry
+import org.jetbrains.kotlin.psi.KtStringTemplateExpression
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 import org.jetbrains.kotlin.psi.psiUtil.getParentOfType
 import org.jetbrains.kotlin.psi.psiUtil.getValueParameterList
 import org.jetbrains.kotlin.test.testFramework.KtUsefulTestCase
@@ -30,8 +37,13 @@ class KotlinUastApiTest : AbstractKotlinUastTest() {
             assertEquals(toAttribute.evaluate(), 0)
             KtUsefulTestCase.assertInstanceOf(annotation.psi.toUElement(), UAnnotation::class.java)
             KtUsefulTestCase.assertInstanceOf(
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
                 annotation.psi.cast<KtAnnotationEntry>().toLightAnnotation().toUElement(),
                 UAnnotation::class.java
+=======
+                    annotation.psi.cast<KtAnnotationEntry>().toLightAnnotation().toUElement(),
+                    UAnnotation::class.java
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
             )
             KtUsefulTestCase.assertInstanceOf(toAttribute.uastParent, UNamedExpression::class.java)
             KtUsefulTestCase.assertInstanceOf(toAttribute.psi.toUElement()?.uastParent, UNamedExpression::class.java)

@@ -123,6 +123,7 @@ fun KtIfExpression.introduceValueForCondition(occurrenceInThenClause: KtExpressi
         is KtIsExpression -> condition.leftHandSide
         else -> throw AssertionError("Only binary / is expressions are supported here: ${condition?.text}")
     }!!
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
     KotlinIntroduceVariableHandler.doRefactoring(
         project,
         editor,
@@ -130,6 +131,13 @@ fun KtIfExpression.introduceValueForCondition(occurrenceInThenClause: KtExpressi
         false,
         listOf(occurrenceInConditional, occurrenceInThenClause), null
     )
+=======
+    KotlinIntroduceVariableHandler.doRefactoring(project,
+                                                 editor,
+                                                 occurrenceInConditional,
+                                                 false,
+                                                 listOf(occurrenceInConditional, occurrenceInThenClause), null)
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 }
 
 fun KtNameReferenceExpression.inlineIfDeclaredLocallyAndOnlyUsedOnceWithPrompt(editor: Editor?) {

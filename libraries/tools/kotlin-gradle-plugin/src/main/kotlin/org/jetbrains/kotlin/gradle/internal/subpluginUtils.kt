@@ -18,8 +18,11 @@ package org.jetbrains.kotlin.gradle.internal
 
 import org.jetbrains.kotlin.gradle.plugin.SubpluginOption
 import org.jetbrains.kotlin.gradle.plugin.CompositeSubpluginOption
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 import org.jetbrains.kotlin.gradle.plugin.FilesSubpluginOption
 import org.jetbrains.kotlin.gradle.tasks.CompilerPluginOptions
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.ObjectOutputStream

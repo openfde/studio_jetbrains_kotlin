@@ -119,7 +119,10 @@ abstract class BasicBoxTest(
                 val outputFileName = module.outputFileName(outputDir) + ".js"
                 generateJavaScriptFile(file.parent, module, outputFileName, dependencies, friends, modules.size > 1,
                                        ENABLE_MULTIPLATFORM.matcher(fileContent).find(),
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
                                        !SKIP_SOURCEMAP_REMAPPING.matcher(fileContent).find(),
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
                                        outputPrefixFile, outputPostfixFile, mainCallParameters)
 
                 if (!module.name.endsWith(OLD_MODULE_SUFFIX)) Pair(outputFileName, module) else null
@@ -287,7 +290,10 @@ abstract class BasicBoxTest(
             friends: List<String>,
             multiModule: Boolean,
             multiplatform: Boolean,
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
             remap: Boolean,
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
             outputPrefixFile: File?,
             outputPostfixFile: File?,
             mainCallParameters: MainCallParameters
@@ -314,8 +320,13 @@ abstract class BasicBoxTest(
                        mainCallParameters, incrementalData, remap)
 
         if (module.hasFilesToRecompile) {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
             checkIncrementalCompilation(sourceDirs, module, kotlinFiles, dependencies, friends, multiModule, multiplatform, remap,
                                         outputFile, outputPrefixFile, outputPostfixFile, mainCallParameters, incrementalData)
+=======
+            checkIncrementalCompilation(sourceDirs, module, kotlinFiles, dependencies, friends, multiModule, multiplatform, outputFile,
+                                        outputPrefixFile, outputPostfixFile, mainCallParameters, incrementalData)
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
         }
     }
 
@@ -327,7 +338,10 @@ abstract class BasicBoxTest(
             friends: List<String>,
             multiModule: Boolean,
             multiplatform: Boolean,
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
             remap: Boolean,
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
             outputFile: File,
             outputPrefixFile: File?,
             outputPostfixFile: File?,

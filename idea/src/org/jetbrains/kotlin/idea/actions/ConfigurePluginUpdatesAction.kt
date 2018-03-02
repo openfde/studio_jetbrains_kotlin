@@ -122,8 +122,13 @@ class ConfigurePluginUpdatesDialog(project: Project?) : DialogWrapper(project, f
     }
 
     enum class EAPChannels(val url: String, val uiIndex: Int) {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         EAP_1_2("https://plugins.jetbrains.com/plugins/eap-1.2/${KotlinPluginUtil.KOTLIN_PLUGIN_ID.idString}", 1),
         EAP_1_3("https://plugins.jetbrains.com/plugins/eap-next/${KotlinPluginUtil.KOTLIN_PLUGIN_ID.idString}", 2);
+=======
+        EAP_1_2("https://plugins.jetbrains.com/plugins/eap-1.2/6954", 1),
+        EAP_1_3("https://plugins.jetbrains.com/plugins/eap-next/6954", 2);
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 
         val hasChannel: Boolean get() = url in UpdateSettings.getInstance().pluginHosts
     }

@@ -24,8 +24,15 @@ import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.module.ModuleUtilCore
 import com.intellij.openapi.project.Project
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 import com.intellij.openapi.ui.DialogWrapper
 import com.intellij.psi.*
+=======
+import com.intellij.psi.PsiClass
+import com.intellij.psi.PsiComment
+import com.intellij.psi.PsiElement
+import com.intellij.psi.PsiPackage
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 import org.jetbrains.kotlin.idea.KotlinFileType
 import org.jetbrains.kotlin.idea.codeInsight.CodeInsightUtils
 import org.jetbrains.kotlin.idea.core.getPackage
@@ -52,8 +59,11 @@ import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtSimpleNameExpression
 import org.jetbrains.kotlin.psi.psiUtil.allChildren
 import org.jetbrains.kotlin.psi.psiUtil.containingClass
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 import org.jetbrains.kotlin.psi.psiUtil.getQualifiedElementSelector
 import org.jetbrains.kotlin.utils.SmartList
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 import java.util.*
 import com.intellij.codeInsight.daemon.impl.quickfix.ClassKind as IdeaClassKind
 
@@ -116,6 +126,7 @@ open class CreateClassFromUsageFix<E : KtElement> protected constructor (
     override fun invoke(project: Project, editor: Editor?, file: KtFile) {
         if (editor == null) return
 
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         val applicableParents = SmartList<PsiElement>().also { parents ->
             if (classInfo.kind == ClassKind.INTERFACE)
                 classInfo.applicableParents.filterTo(parents) { it != element?.containingClass() }
@@ -127,6 +138,12 @@ open class CreateClassFromUsageFix<E : KtElement> protected constructor (
             }
         }
 
+=======
+        val applicableParents = if (classInfo.kind == ClassKind.INTERFACE)
+            classInfo.applicableParents.filter { it != element?.containingClass() }
+        else
+            classInfo.applicableParents
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 
         if (ApplicationManager.getApplication().isUnitTestMode) {
             val targetParent = applicableParents.firstOrNull {

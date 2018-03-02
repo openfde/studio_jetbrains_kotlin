@@ -12,6 +12,7 @@ public abstract @interface Anno {
 
 import java.lang.System;
 
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 @kotlin.Metadata()
 public enum EnumError {
     /*public static final*/ One /* = new EnumError() */,
@@ -29,6 +30,8 @@ public enum EnumError {
 
 import java.lang.System;
 
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 /**
  * Obj.
  */
@@ -182,6 +185,7 @@ public final class Test4 {
         super();
     }
 }
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 
 ////////////////////
 
@@ -194,3 +198,5 @@ import java.lang.System;
 @kotlin.Metadata()
 public abstract interface TestComponent {
 }
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)

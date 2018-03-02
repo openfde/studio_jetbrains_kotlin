@@ -41,8 +41,12 @@ class KaptJavaLog(
         errWriter: PrintWriter,
         warnWriter: PrintWriter,
         noticeWriter: PrintWriter,
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         val interceptorData: DiagnosticInterceptorData,
         val mapDiagnosticLocations: Boolean
+=======
+        val interceptorData: DiagnosticInterceptorData
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
     ) : Log(context, errWriter, warnWriter, noticeWriter) {
     private val stubLineInfo = KaptStubLineInformation()
     private val javacMessages = JavacMessages.instance(context)
@@ -102,7 +106,13 @@ class KaptJavaLog(
             val kotlinPosition = stubLineInfo.getPositionInKotlinFile(sourceFile, targetElement.tree)
             val kotlinFile = kotlinPosition?.let { getKotlinSourceFile(it) }
             if (kotlinPosition != null && kotlinFile != null) {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
                 val flags = JCDiagnostic.DiagnosticFlag.values().filterTo(mutableSetOf(), diagnostic::isFlagSet)
+=======
+                val locationMessage = "$KOTLIN_LOCATION_PREFIX${kotlinFile.absolutePath}: (${kotlinPosition.line}, ${kotlinPosition.column})"
+                val locationDiagnostic = diags.note(null as DiagnosticSource?, null, "proc.messager", locationMessage)
+                val wrappedDiagnostic = JCDiagnostic.MultilineDiagnostic(diagnostic, JavacList.of(locationDiagnostic))
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 
                 val kotlinDiagnostic = diags.create(
                     diagnostic.type,

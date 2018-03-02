@@ -1,6 +1,10 @@
 object O
 
 fun foo(arg: Any) {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
     if (arg !== O) {
+=======
+    if (arg != O) {
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
     }
 }

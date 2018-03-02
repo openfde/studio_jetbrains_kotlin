@@ -9,6 +9,10 @@ UFile (package = ) [public final class Ea101715Kt {...]
                             USimpleNameReferenceExpression (identifier = Obj) [Obj]
                             ULiteralExpression (value = 555) [555] : PsiType:int
     UClass (name = Obj) [public final class Obj {...}]
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         UField (name = INSTANCE) [@null public static final var INSTANCE: Obj]
+=======
+        UField (name = INSTANCE) [public static final var INSTANCE: Obj]
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
             UAnnotation (fqName = null) [@null]
         UAnnotationMethod (name = Obj) [private fun Obj() = UastEmptyExpression]

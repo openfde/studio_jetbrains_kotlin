@@ -1,6 +1,22 @@
 /*
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
  * Copyright 2000-2018 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
  * that can be found in the license/LICENSE.txt file.
+=======
+ * Copyright 2010-2018 JetBrains s.r.o.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
  */
 
 package org.jetbrains.kotlin.idea.inspections
@@ -133,8 +149,16 @@ class FunctionNameInspection : NamingConventionInspection(
     START_LOWER, NO_UNDERSCORES, NO_BAD_CHARACTERS
 ) {
     override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean): PsiElementVisitor {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         return namedFunctionVisitor { function ->
             if (!TestUtils.isInTestSourceContent(function)) {
+=======
+        return object : KtVisitorVoid() {
+            override fun visitNamedFunction(function: KtNamedFunction) {
+                if (TestUtils.isInTestSourceContent(function)) {
+                    return
+                }
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
                 verifyName(function, holder)
             }
         }
@@ -147,6 +171,7 @@ class TestFunctionNameInspection : NamingConventionInspection(
     START_LOWER
 ) {
     override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean): PsiElementVisitor {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         return namedFunctionVisitor { function ->
             if (!TestUtils.isInTestSourceContent(function)) {
                 return@namedFunctionVisitor
@@ -155,6 +180,18 @@ class TestFunctionNameInspection : NamingConventionInspection(
                 return@namedFunctionVisitor
             }
             verifyName(function, holder)
+=======
+        return object : KtVisitorVoid() {
+            override fun visitNamedFunction(function: KtNamedFunction) {
+                if (!TestUtils.isInTestSourceContent(function)) {
+                    return
+                }
+                if (function.nameIdentifier?.text?.startsWith("`") == true) {
+                    return
+                }
+                verifyName(function, holder)
+            }
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
         }
     }
 }
@@ -223,6 +260,7 @@ class LocalVariableNameInspection :
 class PackageNameInspection :
     NamingConventionInspection("Package", "[a-z][A-Za-z\\d]*(\\.[a-z][A-Za-z\\d]*)*", NO_UNDERSCORES) {
     override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean, session: LocalInspectionToolSession): PsiElementVisitor {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         return packageDirectiveVisitor { directive ->
             val qualifiedName = directive.qualifiedName
             if (qualifiedName.isNotEmpty() && nameRegex?.matches(qualifiedName) == false) {
@@ -232,6 +270,19 @@ class PackageNameInspection :
                     "Package name <code>#ref</code> $message #loc",
                     RenamePackageFix()
                 )
+=======
+        return object : KtVisitorVoid() {
+            override fun visitPackageDirective(directive: KtPackageDirective) {
+                val qualifiedName = directive.qualifiedName
+                if (qualifiedName.isNotEmpty() && nameRegex?.matches(qualifiedName) == false) {
+                    val message = getNameMismatchMessage(qualifiedName)
+                    holder.registerProblem(
+                        directive.packageNameExpression!!,
+                        "Package name <code>#ref</code> $message #loc",
+                        RenamePackageFix()
+                    )
+                }
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
             }
         }
     }

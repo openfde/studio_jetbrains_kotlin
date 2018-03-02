@@ -70,7 +70,10 @@ class AddFunctionParametersFix(
     }
 
     override fun isAvailable(project: Project, editor: Editor?, file: KtFile): Boolean {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         if (!super.isAvailable(project, editor, file)) return false
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
         val callElement = callElement ?: return false
 
         // newParametersCnt <= 0: psi for this quickfix is no longer valid

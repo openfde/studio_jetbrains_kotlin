@@ -203,9 +203,12 @@ class KtLightAnnotationForSourceEntry(
                 wrapAnnotationValue(memberValue, this, {
                     originalExpression.let { ktOrigin ->
                         when {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
                             ktOrigin is KtCallExpression
                                     && memberValue is PsiAnnotation
                                     && isAnnotationConstructorCall(ktOrigin, memberValue) -> ktOrigin
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
                             ktOrigin is KtValueArgumentList -> ktOrigin.arguments.getOrNull(i)?.getArgumentExpression()
                             ktOrigin is KtCallElement -> ktOrigin.valueArguments.getOrNull(i)?.getArgumentExpression()
                             ktOrigin is KtCollectionLiteralExpression -> ktOrigin.getInnerExpressions().getOrNull(i)

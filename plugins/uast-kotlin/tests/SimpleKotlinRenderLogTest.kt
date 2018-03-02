@@ -62,6 +62,7 @@ class SimpleKotlinRenderLogTest : AbstractKotlinRenderLogTest() {
     fun testSuperCalls() = doTest("SuperCalls")
 
     @Test
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
     fun testConstructors() = doTest("Constructors")
 
     @Test
@@ -75,4 +76,7 @@ class SimpleKotlinRenderLogTest : AbstractKotlinRenderLogTest() {
 
     @Test
     fun testAnnotationComplex() = doTest("AnnotationComplex")
+=======
+    fun testConstructors() = doTest("Constructors") { testName, file -> check(testName, file, false) }
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 }

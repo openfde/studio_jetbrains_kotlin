@@ -136,6 +136,7 @@ class KotlinSafeDeleteProcessor : JavaSafeDeleteProcessor() {
 
         fun findUsagesByJavaProcessor(element: PsiElement, forceReferencedElementUnwrapping: Boolean): NonCodeUsageSearchInfo? {
             val javaUsages = ArrayList<UsageInfo>()
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 
             val elementToPassToJava = when (element) {
                 is KtLightFieldImpl<*> -> object : KtLightField by element {
@@ -145,6 +146,9 @@ class KotlinSafeDeleteProcessor : JavaSafeDeleteProcessor() {
                 else -> element
             }
             val searchInfo = super.findUsages(elementToPassToJava, asLightElements(allElementsToDelete), javaUsages)
+=======
+            val searchInfo = super.findUsages(element, asLightElements(allElementsToDelete), javaUsages)
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 
             javaUsages.filterIsInstance<SafeDeleteOverridingMethodUsageInfo>().mapNotNullTo(deleteSet) { it.element }
 

@@ -42,12 +42,19 @@ open class KaptTask : ConventionTask(), CompilerArgumentAwareWithInput<K2JVMComp
     }
 
     @get:Classpath @get:InputFiles
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
     val kaptClasspath: FileCollection
         get() = project.files(*kaptClasspathConfigurations.toTypedArray())
+=======
+    lateinit var kaptClasspath: List<File>
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
     @get:Internal
     internal lateinit var kaptClasspathConfigurations: List<Configuration>
 
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
     @get:OutputDirectory
     internal lateinit var classesDir: File
 
@@ -63,10 +70,14 @@ open class KaptTask : ConventionTask(), CompilerArgumentAwareWithInput<K2JVMComp
         kotlinCompileTask.setupCompilerArgs(args)
 
         args.pluginClasspaths = (pluginClasspath + args.pluginClasspaths!!).toSet().toTypedArray()
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 
         val pluginOptionsWithKapt: CompilerPluginOptions = pluginOptions.withWrappedKaptOptions(withApClasspath = kaptClasspath)
         args.pluginOptions = (pluginOptionsWithKapt.arguments + args.pluginOptions!!).toTypedArray()
 
+=======
+        args.pluginOptions = (pluginOptions.arguments + args.pluginOptions!!).toTypedArray()
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
         args.verbose = project.hasProperty("kapt.verbose") && project.property("kapt.verbose").toString().toBoolean() == true
     }
 

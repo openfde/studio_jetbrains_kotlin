@@ -26,8 +26,20 @@ class KaptStubLineInformation {
     private val declarations = mutableMapOf<JCTree.JCCompilationUnit, List<JCTree>>()
 
     fun getPositionInKotlinFile(file: JCTree.JCCompilationUnit, element: JCTree): KotlinPosition? {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
+        val declaration = findDeclarationFor(element, file) ?: return null
+=======
+        if (true) {
+            // TODO Remove when the line metadata is fixed
+            return null
+        }
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
+
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
+=======
         val declaration = findDeclarationFor(element, file) ?: return null
 
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
         val fileInfo = offsets.getOrPut(file) { KaptLineMappingCollector.parseFileInfo(file) }
         val elementDescriptor = getKaptDescriptor(declaration, file, fileInfo) ?: return null
 

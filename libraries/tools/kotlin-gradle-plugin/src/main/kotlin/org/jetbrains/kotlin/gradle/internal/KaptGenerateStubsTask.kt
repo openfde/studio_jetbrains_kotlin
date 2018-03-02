@@ -17,14 +17,20 @@
 package org.jetbrains.kotlin.gradle.internal
 
 import com.intellij.openapi.util.io.FileUtil
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 import org.gradle.api.artifacts.Configuration
 import org.gradle.api.file.FileCollection
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 import org.gradle.api.tasks.*
 import org.gradle.api.tasks.incremental.IncrementalTaskInputs
 import org.jetbrains.kotlin.cli.common.arguments.K2JVMCompilerArguments
 import org.jetbrains.kotlin.gradle.plugin.kotlinDebug
 import org.jetbrains.kotlin.gradle.plugin.kotlinWarn
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 import org.jetbrains.kotlin.gradle.tasks.CompilerPluginOptions
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 import org.jetbrains.kotlin.gradle.tasks.FilteringSourceRootsContainer
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jetbrains.kotlin.incremental.ChangedFiles
@@ -47,11 +53,18 @@ open class KaptGenerateStubsTask : KotlinCompile() {
     lateinit var generatedSourcesDir: File
 
     @get:Classpath @get:InputFiles
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
     val kaptClasspath: FileCollection
         get() = project.files(*kaptClasspathConfigurations.toTypedArray())
 
     @get:Internal
     internal lateinit var kaptClasspathConfigurations: List<Configuration>
+
+    @get:Classpath @get:InputFiles @Suppress("unused")
+    internal val kotlinTaskPluginClasspath get() = kotlinCompileTask.pluginClasspath
+=======
+    lateinit var kaptClasspath: List<File>
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 
     @get:Classpath @get:InputFiles @Suppress("unused")
     internal val kotlinTaskPluginClasspath get() = kotlinCompileTask.pluginClasspath
@@ -73,12 +86,17 @@ open class KaptGenerateStubsTask : KotlinCompile() {
 
     override fun setupCompilerArgs(args: K2JVMCompilerArguments, defaultsOnly: Boolean) {
         kotlinCompileTask.setupCompilerArgs(args)
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 
         args.pluginClasspaths = (pluginClasspath + args.pluginClasspaths!!).toSet().toTypedArray()
 
         val pluginOptionsWithKapt = pluginOptions.withWrappedKaptOptions(withApClasspath = kaptClasspath)
         args.pluginOptions = (pluginOptionsWithKapt.arguments + args.pluginOptions!!).toTypedArray()
 
+=======
+        args.pluginClasspaths = (pluginClasspath + args.pluginClasspaths!!).toSet().toTypedArray()
+        args.pluginOptions = (pluginOptions.arguments + args.pluginOptions!!).toTypedArray()
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
         args.verbose = project.hasProperty("kapt.verbose") && project.property("kapt.verbose").toString().toBoolean() == true
         args.classpathAsList = this.compileClasspath.toList()
         args.destinationAsFile = this.destinationDir

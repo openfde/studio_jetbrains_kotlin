@@ -282,7 +282,11 @@ public class ModifiersChecker {
                     trace, languageVersionSettings, deprecationResolver, moduleDescriptor, expectActualTracker
             );
             for (DeclarationChecker checker : declarationCheckers) {
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
                 checker.check(declaration, descriptor, context);
+=======
+                checker.check(declaration, descriptor, trace, trace.getBindingContext(), languageVersionSettings, expectActualTracker);
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
             }
             OperatorModifierChecker.INSTANCE.check(declaration, descriptor, trace, languageVersionSettings);
             PublishedApiUsageChecker.INSTANCE.check(declaration, descriptor, trace);
@@ -304,20 +308,30 @@ public class ModifiersChecker {
     private final DeprecationResolver deprecationResolver;
     private final ModuleDescriptor moduleDescriptor;
 
+    @NotNull
+    private final ExpectActualTracker expectActualTracker;
+
     public ModifiersChecker(
             @NotNull AnnotationChecker annotationChecker,
             @NotNull Iterable<DeclarationChecker> declarationCheckers,
             @NotNull LanguageVersionSettings languageVersionSettings,
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
             @NotNull ExpectActualTracker expectActualTracker,
             @NotNull DeprecationResolver deprecationResolver,
             @NotNull ModuleDescriptor moduleDescriptor
+=======
+            @NotNull ExpectActualTracker expectActualTracker
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
     ) {
         this.annotationChecker = annotationChecker;
         this.declarationCheckers = declarationCheckers;
         this.languageVersionSettings = languageVersionSettings;
         this.expectActualTracker = expectActualTracker;
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         this.deprecationResolver = deprecationResolver;
         this.moduleDescriptor = moduleDescriptor;
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
     }
 
     @NotNull

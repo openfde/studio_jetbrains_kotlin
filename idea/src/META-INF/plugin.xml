@@ -2662,6 +2662,7 @@
                      language="kotlin"
     />
 
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
     <localInspection implementationClass="org.jetbrains.kotlin.idea.inspections.ScopeFunctionConversionInspection"
                      displayName="Scope function can be converted to another one"
                      groupPath="Kotlin"
@@ -2689,6 +2690,8 @@
                      language="kotlin"
     />
 
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
     <referenceImporter implementation="org.jetbrains.kotlin.idea.quickfix.KotlinReferenceImporter"/>
 
     <fileType.fileViewProviderFactory filetype="KJSM" implementationClass="com.intellij.psi.ClassFileViewProviderFactory"/>

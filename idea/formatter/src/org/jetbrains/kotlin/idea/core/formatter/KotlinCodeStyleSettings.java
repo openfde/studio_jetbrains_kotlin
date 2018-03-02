@@ -57,11 +57,14 @@ public class KotlinCodeStyleSettings extends CustomCodeStyleSettings {
     public int WRAP_EXPRESSION_BODY_FUNCTIONS = 0;
     public int WRAP_ELVIS_EXPRESSIONS = 1;
     public boolean IF_RPAREN_ON_NEW_LINE = false;
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 
     @ReflectionUtil.SkipInEquals
     public String CODE_STYLE_DEFAULTS = null;
 
     private final boolean isTempForDeserialize;
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 
     public KotlinCodeStyleSettings(CodeStyleSettings container) {
         this(container, false);

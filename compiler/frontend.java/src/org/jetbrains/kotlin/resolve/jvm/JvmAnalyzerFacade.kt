@@ -16,6 +16,10 @@
 
 package org.jetbrains.kotlin.resolve.jvm
 
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
+=======
+import com.intellij.psi.search.GlobalSearchScope
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 import org.jetbrains.kotlin.analyzer.*
 import org.jetbrains.kotlin.config.JvmTarget
 import org.jetbrains.kotlin.container.get
@@ -70,9 +74,13 @@ object JvmAnalyzerFacade : AnalyzerFacade() {
             @Suppress("UNCHECKED_CAST")
             val resolverForReferencedModule = referencedClassModule?.let { resolverForProject.tryGetResolverForModule(it as M) }
 
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
             val resolverForModule = resolverForReferencedModule?.takeIf {
                 referencedClassModule.platform == JvmPlatform || referencedClassModule.platform == null
             } ?: run {
+=======
+            val resolverForModule = resolverForReferencedModule ?: run {
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
                 // in case referenced class lies outside of our resolver, resolve the class as if it is inside our module
                 // this leads to java class being resolved several times
                 resolverForProject.resolverForModule(moduleInfo)
@@ -87,6 +95,7 @@ object JvmAnalyzerFacade : AnalyzerFacade() {
 
         val lookupTracker = LookupTracker.DO_NOTHING
         val container = createContainerForLazyResolveWithJava(
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
             moduleContext,
             trace,
             declarationProviderFactory,
@@ -99,6 +108,20 @@ object JvmAnalyzerFacade : AnalyzerFacade() {
             jvmTarget,
             languageVersionSettings,
             useBuiltInsProvider = false // TODO: load built-ins from module dependencies in IDE
+=======
+                moduleContext,
+                trace,
+                declarationProviderFactory,
+                moduleContentScope,
+                moduleClassResolver,
+                targetEnvironment,
+                lookupTracker,
+                ExpectActualTracker.DoNothing,
+                packagePartProvider,
+                jvmTarget,
+                languageVersionSettings,
+                useBuiltInsProvider = false // TODO: load built-ins from module dependencies in IDE
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
         )
 
         val resolveSession = container.get<ResolveSession>()

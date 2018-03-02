@@ -60,6 +60,7 @@ public enum Enum2 {
     int col2) {
     }
 }
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 
 ////////////////////
 
@@ -73,3 +74,5 @@ public enum Nested1 {
     Nested1() {
     }
 }
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)

@@ -1,5 +1,9 @@
 // CORRECT_ERROR_TYPES
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
 // EXPECTED_ERROR(kotlin:17:5) cannot find symbol
+=======
+// EXPECTED_ERROR(23;24) cannot find symbol
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 
 // FILE: a.kt
 package test

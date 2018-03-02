@@ -135,7 +135,11 @@ class ConvertReferenceToLambdaIntention : SelfTargetingOffsetIndependentIntentio
         val expectedType = context[BindingContext.EXPECTED_EXPRESSION_TYPE, element] ?: return true
         val expectedTypeDescriptor = expectedType.constructor.declarationDescriptor as? ClassDescriptor ?: return true
         val expectedTypeFqName = expectedTypeDescriptor.fqNameSafe
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         return expectedTypeFqName.isRoot || expectedTypeFqName.parent() != KOTLIN_REFLECT_FQ_NAME
+=======
+        return expectedTypeFqName.parent() != KOTLIN_REFLECT_FQ_NAME
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
     }
 
     companion object {

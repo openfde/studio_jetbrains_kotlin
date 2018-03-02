@@ -38,6 +38,12 @@ import org.jetbrains.kotlin.psi.psiUtil.getParentOfType
 import org.jetbrains.kotlin.resolve.BindingContext
 import org.jetbrains.kotlin.resolve.calls.callUtil.getResolvedCall
 import org.jetbrains.uast.*
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
+=======
+import org.jetbrains.uast.java.JavaUastLanguagePlugin
+import org.jetbrains.uast.KotlinUDeclarationsExpression
+import org.jetbrains.uast.KotlinUDestructuringDeclarationExpression
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
 import org.jetbrains.uast.kotlin.declarations.KotlinUMethod
 import org.jetbrains.uast.kotlin.expressions.*
 import org.jetbrains.uast.kotlin.psi.UastKotlinPsiParameter
@@ -208,6 +214,7 @@ class KotlinUastLanguagePlugin : UastLanguagePlugin {
                 is KtFile -> el<UFile> { KotlinUFile(original, this@KotlinUastLanguagePlugin) }
                 is FakeFileForLightClass -> el<UFile> { KotlinUFile(original.navigationElement, this@KotlinUastLanguagePlugin) }
                 is KtAnnotationEntry -> el<UAnnotation>(build(::KotlinUAnnotation))
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
                 is KtCallExpression ->
                     if (requiredType != null && UAnnotation::class.java.isAssignableFrom(requiredType)) {
                         el<UAnnotation> {
@@ -219,6 +226,8 @@ class KotlinUastLanguagePlugin : UastLanguagePlugin {
                                 null
                         }
                     } else null
+=======
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
                 is KtLightAnnotationForSourceEntry -> convertElement(original.kotlinOrigin, givenParent, requiredType)
                 else -> null
             }

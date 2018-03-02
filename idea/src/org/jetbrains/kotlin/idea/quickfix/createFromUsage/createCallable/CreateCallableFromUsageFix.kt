@@ -24,7 +24,6 @@ import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.Project
 import com.intellij.psi.PsiClass
 import com.intellij.psi.PsiElement
-import com.intellij.psi.PsiFile
 import org.jetbrains.kotlin.builtins.functions.FunctionClassDescriptor
 import org.jetbrains.kotlin.descriptors.ClassifierDescriptor
 import org.jetbrains.kotlin.idea.KotlinBundle
@@ -148,7 +147,11 @@ abstract class CreateCallableFromUsageFixBase<E : KtElement>(
         }.toString()
     }
 
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
     override fun isAvailableImpl(project: Project, editor: Editor?, file: PsiFile): Boolean {
+=======
+    override fun isAvailable(project: Project, editor: Editor?, file: KtFile): Boolean {
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
         val element = element ?: return false
 
         val receiverInfo = callableInfos.first().receiverTypeInfo

@@ -23,6 +23,7 @@ import org.jetbrains.kotlin.asJava.elements.KtLightFieldImpl
 import org.jetbrains.kotlin.asJava.elements.KtLightMethod
 import org.jetbrains.kotlin.asJava.elements.KtLightMethodImpl
 import org.jetbrains.kotlin.psi.KtClassOrObject
+import org.jetbrains.kotlin.psi.KtElement
 import org.jetbrains.kotlin.psi.NotNullableUserDataProperty
 import org.jetbrains.kotlin.psi.debugText.getDebugText
 import org.jetbrains.kotlin.utils.KotlinExceptionWithAttachments
@@ -146,7 +147,11 @@ private sealed class LazyLightClassMemberMatchingError(message: String, containi
 
     init {
         containingClass.kotlinOrigin?.hasLightClassMatchingErrors = true
+<<<<<<< HEAD   (f5d847 Kotlin SDK auto-creation is disabled now #KT-23059 Fixed)
         withAttachment("class.kt", (containingClass.kotlinOrigin)?.getDebugText())
+=======
+        withAttachment("class.kt", (containingClass as KtElement).getDebugText())
+>>>>>>> BRANCH (709940 Add changelog for 1.2.21)
     }
 
     class NoMatch(dummyMember: PsiMember, containingClass: KtLightClass) : LazyLightClassMemberMatchingError(
