@@ -132,5 +132,9 @@ class ConfigureKotlinInTempDirTest : AbstractConfigureKotlinTest() {
     //todo[Sedunov]: wait for fix in platform to avoid misunderstood from Java newbies (also PluginStartupComponent)
     /*fun testKotlinSdkAdded() {
         Assert.assertTrue(ProjectJdkTable.getInstance().allJdks.any { it.sdkType is KotlinSdkType })
+<<<<<<< HEAD   (4596eb Merge branch '1.2.20' into 1.2.30)
     }*/
+=======
+    }
+>>>>>>> BRANCH (9a958d Merge branch '1.2.20_as31' into 1.2.30_as32)
 }
