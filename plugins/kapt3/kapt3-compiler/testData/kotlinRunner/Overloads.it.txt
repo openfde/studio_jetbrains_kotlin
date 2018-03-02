@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 package error;
 
 public final class NonExistentClass {
@@ -5,6 +6,11 @@ public final class NonExistentClass {
 
 ////////////////////
 
+=======
+/**
+ * @KaptMetadata
+ */
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 package test;
 
 import java.lang.System;
@@ -16,6 +22,9 @@ public abstract @interface MyAnnotation {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package test;
 
 import java.lang.System;
@@ -49,4 +58,11 @@ public final class State {
     public State(int someInt, long someLong) {
         super();
     }
+}
+
+////////////////////
+
+package error;
+
+public final class NonExistentClass {
 }

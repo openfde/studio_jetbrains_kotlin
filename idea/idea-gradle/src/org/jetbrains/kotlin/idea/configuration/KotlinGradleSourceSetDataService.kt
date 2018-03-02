@@ -219,7 +219,11 @@ fun configureFacetByGradleModule(
 
     with(kotlinFacet.configuration.settings) {
         implementedModuleName = getImplementedModuleName(moduleNode, sourceSetName, ideModule.project)
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         testOutputPath = getExplicitOutputPath(moduleNode, platformKind, "test")
+=======
+        testOutputPath = getExplicitTestOutputPath(moduleNode, platformKind)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     }
 
     kotlinFacet.noVersionAutoAdvance()
@@ -244,7 +248,11 @@ private fun getImplementedModuleName(moduleNode: DataNode<ModuleData>, sourceSet
     return "$baseModuleName$delimiter$sourceSetName"
 }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 private fun getExplicitOutputPath(moduleNode: DataNode<ModuleData>, platformKind: TargetPlatformKind<*>?, sourceSet: String): String? {
+=======
+private fun getExplicitTestOutputPath(moduleNode: DataNode<ModuleData>, platformKind: TargetPlatformKind<*>?): String? {
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     if (platformKind !is TargetPlatformKind.JavaScript) return null
     val k2jsArgumentList = moduleNode.compilerArgumentsBySourceSet?.get(sourceSet)?.currentArguments ?: return null
     return K2JSCompilerArguments().apply { parseCommandLineArguments(k2jsArgumentList, this) }.outputFile

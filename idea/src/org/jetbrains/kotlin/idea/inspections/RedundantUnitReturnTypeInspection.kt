@@ -20,6 +20,7 @@ import org.jetbrains.kotlin.types.typeUtil.isUnit
 
 class RedundantUnitReturnTypeInspection : AbstractKotlinInspection(), CleanupLocalInspectionTool {
     override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean): PsiElementVisitor {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         return namedFunctionVisitor(fun(function) {
             if (function.containingFile is KtCodeFragment) return
             val typeElement = function.typeReference?.typeElement ?: return
@@ -28,6 +29,24 @@ class RedundantUnitReturnTypeInspection : AbstractKotlinInspection(), CleanupLoc
             if (descriptor.returnType?.isUnit() == true) {
                 if (!function.hasBlockBody()) {
                     return
+=======
+        return object : KtVisitorVoid() {
+            override fun visitNamedFunction(function: KtNamedFunction) {
+                super.visitNamedFunction(function)
+                if (function.containingFile is KtCodeFragment) return
+                val typeElement = function.typeReference?.typeElement ?: return
+                val context = function.analyze(BodyResolveMode.PARTIAL)
+                val descriptor = context[BindingContext.FUNCTION, function] ?: return
+                if (descriptor.returnType?.isUnit() == true) {
+                    if (!function.hasBlockBody()) {
+                        return
+                    }
+
+                    holder.registerProblem(typeElement,
+                                           "Redundant 'Unit' return type",
+                                           ProblemHighlightType.LIKE_UNUSED_SYMBOL,
+                                           IntentionWrapper(RemoveExplicitTypeIntention(), function.containingKtFile))
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
                 }
 
                 holder.registerProblem(typeElement,

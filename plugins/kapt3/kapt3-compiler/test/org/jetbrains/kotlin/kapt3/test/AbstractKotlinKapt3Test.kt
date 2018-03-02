@@ -191,11 +191,19 @@ open class AbstractClassFileToSourceStubConverterTest : AbstractKotlinKapt3Test(
     companion object {
         private val KOTLIN_METADATA_GROUP = "[a-z0-9]+ = (\\{.+?\\}|[0-9]+)"
         private val KOTLIN_METADATA_REGEX = "@kotlin\\.Metadata\\(($KOTLIN_METADATA_GROUP)(, $KOTLIN_METADATA_GROUP)*\\)".toRegex()
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+        private val KAPT_METADATA_REGEX = "\\* @KaptMetadata .+".toRegex()
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
         private val EXPECTED_ERROR = "EXPECTED_ERROR"
 
         internal fun removeMetadataAnnotationContents(s: String): String {
             return s.replace(KOTLIN_METADATA_REGEX, "@kotlin.Metadata()")
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+                    .replace(KAPT_METADATA_REGEX, "* @KaptMetadata")
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         }
 
         @JvmStatic

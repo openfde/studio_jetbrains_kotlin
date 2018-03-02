@@ -19,6 +19,7 @@ package org.jetbrains.kotlin.idea.maven
 import com.intellij.codeInspection.CommonProblemDescriptor
 import com.intellij.codeInspection.ProblemDescriptorBase
 import com.intellij.codeInspection.QuickFix
+import com.intellij.codeInspection.reference.RefEntity
 import com.intellij.ide.highlighter.JavaFileType
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.Result
@@ -65,6 +66,7 @@ abstract class AbstractKotlinMavenInspectionTest : MavenImportingTestCase() {
         val inspectionClass = Class.forName(inspectionClassName)
 
         val matcher = "<!--\\s*problem:\\s*on\\s*([^,]+),\\s*title\\s*(.+)\\s*-->".toRegex()
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         val expectedProblemsText = pomText.lines()
             .filter { matcher.matches(it) }
             .joinToString("\n")
@@ -76,6 +78,16 @@ abstract class AbstractKotlinMavenInspectionTest : MavenImportingTestCase() {
             .map { problemElements.get(it) }
             .flatMap { it.toList() }
             .mapNotNull { it as? ProblemDescriptorBase }
+=======
+        val expected = pomText.lines().mapNotNull { matcher.find(it) }.map { SimplifiedProblemDescription(it.groups[2]!!.value.trim(), it.groups[1]!!.value.trim()) }
+        val problemElements = runInspection(inspectionClass, myProject).problemElements
+        val actualProblems = problemElements
+                .keys()
+                .filter { it.name == "pom.xml" }
+                .map { problemElements.get(it) }
+                .flatMap { it.toList() }
+                .mapNotNull { it as? ProblemDescriptorBase }
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
         val actual = actualProblems
             .map { SimplifiedProblemDescription(it.descriptionTemplate, it.psiElement.text.replace("\\s+".toRegex(), "")) to it }

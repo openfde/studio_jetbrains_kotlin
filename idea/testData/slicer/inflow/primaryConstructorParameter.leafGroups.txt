@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 2 D(int <bold>n</bold>, String s) {
 3 	open class A @JvmOverloads constructor(<bold>n: Int</bold>, s: String = "???")
 3 		super(<bold>n</bold>, s);
@@ -10,4 +11,9 @@
 11 new A(<bold>1</bold>);
 3 	open class A @JvmOverloads constructor(<bold>n: Int</bold>, s: String = "???")
 11 		new A(<bold>1</bold>);
+=======
+5 class B1: A(<bold>1</bold>)
+3 	open class A(<bold>n: Int</bold>, s: String = "???")
+5 		class B1: A(<bold>1</bold>)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 

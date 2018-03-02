@@ -1,12 +1,21 @@
 <project xmlns:if="ant:if" xmlns:unless="ant:unless" name="Update Dependencies" default="update">
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     <!--as31 -> as32-->
+=======
+    <!--173 -> as30-->
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     <import file="common.xml" optional="false"/>
 
     <property name="automerge_dummy" value="This property is used to trick git merge. Do not delete empty lines around."/>
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     <property name="ideaVersion" value="173.4127.27"/>
+=======
+    <property name="ideaVersion" value="173.3942.27"/>
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     <property name="idea.repository.type" value="releases"/> <!-- releases or snapshots -->
     <property name="idea.kotlin.branch" value="rc"/>
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     <property name="android.studio.major.version" value="3.2"/>
 
     <!-- Uncomment this to download fixed version of Android Studio-->
@@ -15,6 +24,16 @@
 
     <!-- how to find this version in AndroidStudioApplicationInfo.xml: https://jetbrains.quip.com/4IQyAOhyghPb -->
     <property name="android.studio.intellij-core.build.number" value="173.4548.28" />
+=======
+    <property name="android.studio.major.version" value="3.1"/>
+
+    <!-- Uncomment this to download fixed version of Android Studio-->
+    <!--<property name="android.studio.version" value="3.0.0.7"/>-->
+    <!--<property name="android.studio.build.number" value="171.4195411"/>-->
+
+    <!-- how to find this version in AndroidStudioApplicationInfo.xml: https://jetbrains.quip.com/4IQyAOhyghPb -->
+    <property name="android.studio.intellij-core.build.number" value="173.3727.127"/>
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
     <property name="kotlin.bootstrap.branch" value=""/>
     <property name="kotlin.bootstrap.branch.locator" value=""/>
@@ -760,7 +779,73 @@
 
         <mkdir dir="${android.download.dir}"/>
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         <get src="${android.studio.url}" dest="${android.download.dir}/${android.file.name}" usetimestamp="true"/>
+=======
+        <condition property="strip.dirs.count" value="2">
+            <os family="mac"/>
+        </condition>
+
+        <condition property="strip.dirs.count" value="1">
+            <not>
+                <os family="mac"/>
+            </not>
+        </condition>
+
+        <condition property="android.os.tag" value="linux">
+            <and>
+                <os family="unix"/>
+                <not>
+                    <os family="mac"/>
+                </not>
+            </and>
+        </condition>
+
+        <local name="have.android.studio.version"/>
+        <condition property="have.android.studio.version">
+            <and>
+                <isset property="android.studio.version"/>
+                <isset property="android.studio.build.number"/>
+            </and>
+        </condition>
+
+        <sequential unless:set="have.android.studio.version">
+            <loadresource property="android.studio.version">
+                <url url="https://developer.android.com/studio/preview/index.html"/>
+                <filterchain>
+                    <tokenfilter>
+                        <filetokenizer/>
+                        <replaceregex
+                            pattern="^(.*?)https?://dl\.google\.com/dl/android/studio/ide-zips/(${android.studio.major.version}\.[\d\.]+)/android-studio-ide(.*)$"
+                            replace="\2" flags="s"/>
+                    </tokenfilter>
+                </filterchain>
+            </loadresource>
+            <loadresource property="android.studio.build.number">
+                <url url="https://developer.android.com/studio/preview/index.html"/>
+                <filterchain>
+                    <tokenfilter>
+                        <filetokenizer/>
+                        <replaceregex
+                            pattern="^(.*?)https?://dl\.google\.com/dl/android/studio/ide-zips/${android.studio.major.version}\.[\d\.]+/android-studio-ide-([\d\.]+)-(.*)$"
+                            replace="\2" flags="s"/>
+                    </tokenfilter>
+                </filterchain>
+            </loadresource>
+        </sequential>
+
+        <echo message="Download android studio: ${android.studio.version} ${android.studio.build.number}"/>
+
+        <property name="android.file.name" value="android-studio-ide-${android.studio.build.number}-${android.os.tag}.zip"/>
+        <property name="android.studio.url"
+                  value="http://dl.google.com/dl/android/studio/ide-zips/${android.studio.version}/${android.file.name}"/>
+        <property name="android.download.dir" value="${dependencies}/android-studio"/>
+        <property name="android.destination.dir" value="ideaSDK"/>
+
+        <mkdir dir="${android.download.dir}"/>
+
+        <get src="${android.studio.url}" dest="${android.download.dir}" usetimestamp="true"/>
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
         <delete dir="${android.destination.dir}" failonerror="false" includeemptydirs="true">
             <exclude name="config/**"/>

@@ -4,9 +4,21 @@ import com.intellij.psi.PsiAnnotation
 import com.intellij.psi.PsiModifier
 import com.intellij.testFramework.UsefulTestCase
 import org.jetbrains.kotlin.asJava.toLightAnnotation
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import org.jetbrains.kotlin.psi.*
+=======
+import org.jetbrains.kotlin.psi.KtAnnotationEntry
+import org.jetbrains.kotlin.psi.KtBinaryExpression
+import org.jetbrains.kotlin.psi.KtLiteralStringTemplateEntry
+import org.jetbrains.kotlin.psi.KtStringTemplateExpression
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import org.jetbrains.kotlin.psi.psiUtil.getParentOfType
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import org.jetbrains.kotlin.psi.psiUtil.getValueParameterList
+=======
+import org.jetbrains.kotlin.psi.KtUserType
+import org.jetbrains.kotlin.psi.psiUtil.getParentOfType
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import org.jetbrains.kotlin.test.testFramework.KtUsefulTestCase
 import org.jetbrains.kotlin.utils.addToStdlib.cast
 import org.jetbrains.uast.*
@@ -30,8 +42,13 @@ class KotlinUastApiTest : AbstractKotlinUastTest() {
             assertEquals(toAttribute.evaluate(), 0)
             KtUsefulTestCase.assertInstanceOf(annotation.psi.toUElement(), UAnnotation::class.java)
             KtUsefulTestCase.assertInstanceOf(
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
                 annotation.psi.cast<KtAnnotationEntry>().toLightAnnotation().toUElement(),
                 UAnnotation::class.java
+=======
+                    annotation.psi.cast<KtAnnotationEntry>().toLightAnnotation().toUElement(),
+                    UAnnotation::class.java
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             )
             KtUsefulTestCase.assertInstanceOf(toAttribute.uastParent, UNamedExpression::class.java)
             KtUsefulTestCase.assertInstanceOf(toAttribute.psi.toUElement()?.uastParent, UNamedExpression::class.java)
@@ -225,6 +242,7 @@ class KotlinUastApiTest : AbstractKotlinUastTest() {
             }
         }
     }
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 
 
     fun UFile.checkUastSuperTypes(refText: String, superTypes: List<String>) {
@@ -307,6 +325,8 @@ class KotlinUastApiTest : AbstractKotlinUastTest() {
     }
 
 
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 }
 
 fun <T, R> Iterable<T>.assertedFind(value: R, transform: (T) -> R): T = find { transform(it) == value } ?: throw AssertionError("'$value' not found, only ${this.joinToString { transform(it).toString() }}")

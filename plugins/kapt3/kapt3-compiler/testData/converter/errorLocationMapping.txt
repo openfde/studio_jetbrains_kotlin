@@ -1,3 +1,7 @@
+/**
+ * @KaptMetadata
+ */
+
 import kotlin.reflect.KClass;
 
 @kotlin.Metadata()
@@ -9,6 +13,9 @@ public abstract @interface Anno {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 
 import kotlin.reflect.KClass;
 
@@ -23,6 +30,9 @@ public final class ErrorInAnnotation {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 
 import kotlin.reflect.KClass;
 
@@ -60,6 +70,9 @@ public final class ErrorInConstructorParameter {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 
 import kotlin.reflect.KClass;
 
@@ -130,6 +143,9 @@ public final class ErrorInDeclarations {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 
 import kotlin.reflect.KClass;
 
@@ -143,6 +159,9 @@ public final class ErrorInSupertype {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 
 import kotlin.reflect.KClass;
 

@@ -122,8 +122,13 @@ class ConfigurePluginUpdatesDialog(project: Project?) : DialogWrapper(project, f
     }
 
     enum class EAPChannels(val url: String, val uiIndex: Int) {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         EAP_1_2("https://plugins.jetbrains.com/plugins/eap-1.2/${KotlinPluginUtil.KOTLIN_PLUGIN_ID.idString}", 1),
         EAP_1_3("https://plugins.jetbrains.com/plugins/eap-next/${KotlinPluginUtil.KOTLIN_PLUGIN_ID.idString}", 2);
+=======
+        EAP_1_2("https://plugins.jetbrains.com/plugins/eap-1.2/6954", 1),
+        EAP_1_3("https://plugins.jetbrains.com/plugins/eap-next/6954", 2);
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
         val hasChannel: Boolean get() = url in UpdateSettings.getInstance().pluginHosts
     }

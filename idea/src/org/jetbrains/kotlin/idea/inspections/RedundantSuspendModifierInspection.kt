@@ -13,6 +13,7 @@ import com.intellij.psi.PsiElementVisitor
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.idea.caches.resolve.analyzeFully
+import org.jetbrains.kotlin.idea.core.getModalityFromDescriptor
 import org.jetbrains.kotlin.idea.highlighter.hasSuspendCalls
 import org.jetbrains.kotlin.idea.project.languageVersionSettings
 import org.jetbrains.kotlin.idea.quickfix.RemoveModifierFix
@@ -27,13 +28,25 @@ class RedundantSuspendModifierInspection : AbstractKotlinInspection() {
         return namedFunctionVisitor(fun(function) {
             if (!function.languageVersionSettings.supportsFeature(LanguageFeature.Coroutines)) return
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             val suspendModifier = function.modifierList?.getModifier(KtTokens.SUSPEND_KEYWORD) ?: return
             if (!function.hasBody()) return
             if (function.hasModifier(KtTokens.OVERRIDE_KEYWORD)) return
+=======
+                val suspendModifier = function.modifierList?.getModifier(KtTokens.SUSPEND_KEYWORD) ?: return
+                if (!function.hasBody()) return
+                if (function.hasModifier(KtTokens.OVERRIDE_KEYWORD)) return
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             val context = function.analyzeFully()
             val descriptor = context[BindingContext.FUNCTION, function] ?: return
             if (descriptor.modality == Modality.OPEN) return
+=======
+                val context = function.analyzeFully()
+                val descriptor = context[BindingContext.FUNCTION, function] ?: return
+                if (descriptor.modality == Modality.OPEN) return
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
             if (function.anyDescendantOfType<KtExpression> { it.hasSuspendCalls(context) }) {
                 return

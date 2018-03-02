@@ -3,7 +3,10 @@ package org.jetbrains.uast.test.kotlin
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiFile
 import com.intellij.psi.PsiRecursiveElementVisitor
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import com.intellij.psi.impl.source.tree.LeafPsiElement
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import org.jetbrains.kotlin.psi.KtElement
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.utils.addToStdlib.assertedCast
@@ -109,9 +112,13 @@ abstract class AbstractKotlinRenderLogTest : AbstractKotlinUastTest(), RenderLog
 
                 jvmDeclaration.sourcePsi?.let {
                     assertTrue("sourcePsi should be physical but ${it.javaClass} found for [${it.text}] " +
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
                                        "for ${jvmDeclaration.javaClass}->${jvmDeclaration.uastParent?.javaClass}",
                                it is KtElement || it is LeafPsiElement
                     )
+=======
+                               "for ${jvmDeclaration.javaClass}->${jvmDeclaration.uastParent?.javaClass}", it is KtElement)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
                 }
                 jvmDeclaration.javaPsi?.let {
                     assertTrue("javaPsi should be light but ${it.javaClass} found for [${it.text}] " +

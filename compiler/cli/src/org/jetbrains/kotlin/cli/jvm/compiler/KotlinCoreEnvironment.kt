@@ -29,6 +29,11 @@ import com.intellij.ide.plugins.PluginManagerCore
 import com.intellij.lang.MetaLanguage
 import com.intellij.lang.java.JavaParserDefinition
 import com.intellij.lang.jvm.facade.JvmElementProvider
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+import com.intellij.lang.jvm.facade.JvmFacade
+import com.intellij.lang.jvm.facade.JvmFacadeImpl
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.TransactionGuard
 import com.intellij.openapi.application.TransactionGuardImpl

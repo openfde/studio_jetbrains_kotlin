@@ -98,6 +98,7 @@ class PomFile private constructor(private val xmlFile: XmlFile, val domModel: Ma
         }
     }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     fun findProperty(name: String): XmlTag? {
         val propertiesNode = nodesByName["properties"] ?: return null
         return propertiesNode.findFirstSubTag(name)
@@ -110,6 +111,9 @@ class PomFile private constructor(private val xmlFile: XmlFile, val domModel: Ma
         optional: Boolean = false,
         systemPath: String? = null
     ): MavenDomDependency {
+=======
+    fun addDependency(artifact: MavenId, scope: MavenArtifactScope? = null, classifier: String? = null, optional: Boolean = false, systemPath: String? = null): MavenDomDependency {
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         require(systemPath == null || scope == MavenArtifactScope.SYSTEM) { "systemPath is only applicable for system scope dependency" }
         require(artifact.groupId != null) { "groupId shouldn't be null" }
         require(artifact.artifactId != null) { "artifactId shouldn't be null" }
@@ -631,6 +635,7 @@ class PomFile private constructor(private val xmlFile: XmlFile, val domModel: Ma
 
         val recommendedOrderAsList = recommendedElementsOrder.toList()
     }
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 }
 
 fun PomFile.changeLanguageVersion(languageVersion: String?, apiVersion: String?): PsiElement? {
@@ -686,3 +691,6 @@ fun PomFile.changeCoroutineConfiguration(value: String): PsiElement? {
     ) ?: return null
     return changeConfigurationOrProperty(kotlinPlugin, "experimentalCoroutines", "kotlin.compiler.experimental.coroutines", value)
 }
+=======
+}
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)

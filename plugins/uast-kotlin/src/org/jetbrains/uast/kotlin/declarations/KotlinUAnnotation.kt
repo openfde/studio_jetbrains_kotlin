@@ -3,11 +3,20 @@ package org.jetbrains.uast.kotlin
 import com.intellij.psi.PsiAnnotation
 import com.intellij.psi.PsiClass
 import org.jetbrains.kotlin.asJava.toLightAnnotation
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import org.jetbrains.kotlin.descriptors.ClassDescriptor
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import org.jetbrains.kotlin.descriptors.annotations.AnnotationDescriptor
 import org.jetbrains.kotlin.descriptors.annotations.AnnotationUseSiteTarget
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import org.jetbrains.kotlin.name.FqNameUnsafe
 import org.jetbrains.kotlin.psi.*
+=======
+import org.jetbrains.kotlin.psi.KtAnnotationEntry
+import org.jetbrains.kotlin.psi.KtParameter
+import org.jetbrains.kotlin.psi.ValueArgument
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import org.jetbrains.kotlin.resolve.BindingContext
 import org.jetbrains.kotlin.resolve.calls.callUtil.getResolvedCall
 import org.jetbrains.kotlin.resolve.calls.model.ArgumentMatch
@@ -15,7 +24,10 @@ import org.jetbrains.kotlin.resolve.calls.model.ResolvedCall
 import org.jetbrains.kotlin.resolve.descriptorUtil.annotationClass
 import org.jetbrains.kotlin.resolve.descriptorUtil.fqNameUnsafe
 import org.jetbrains.kotlin.resolve.source.getPsi
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import org.jetbrains.kotlin.types.ErrorUtils
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import org.jetbrains.kotlin.utils.addToStdlib.firstIsInstance
 import org.jetbrains.uast.*
 import org.jetbrains.uast.kotlin.declarations.KotlinUMethod
@@ -25,11 +37,19 @@ abstract class KotlinUAnnotationBase(
     givenParent: UElement?
 ) : KotlinAbstractUElement(givenParent), UAnnotation {
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     abstract override val javaPsi: PsiAnnotation?
 
     final override val sourcePsi = psi
 
     protected abstract fun annotationUseSiteTarget(): AnnotationUseSiteTarget?
+=======
+    override val javaPsi = psi.toLightAnnotation()
+
+    override val sourcePsi = psi
+
+    private val resolvedAnnotation: AnnotationDescriptor? by lz { psi.analyze()[BindingContext.ANNOTATION, psi] }
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
     private val resolvedCall: ResolvedCall<*>? by lz { psi.getResolvedCall(psi.analyze()) }
 
@@ -92,7 +112,11 @@ abstract class KotlinUAnnotationBase(
 
     override fun convertParent(): UElement? {
         val superParent = super.convertParent() ?: return null
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         if (annotationUseSiteTarget() == AnnotationUseSiteTarget.RECEIVER) {
+=======
+        if (psi.useSiteTarget?.getAnnotationUseSiteTarget() == AnnotationUseSiteTarget.RECEIVER) {
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             (superParent.uastParent as? KotlinUMethod)?.uastParameters?.firstIsInstance<KotlinReceiverUParameter>()?.let {
                 return it
             }

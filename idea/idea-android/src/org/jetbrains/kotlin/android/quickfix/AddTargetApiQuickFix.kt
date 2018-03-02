@@ -32,6 +32,7 @@ import org.jetbrains.kotlin.psi.*
 
 class AddTargetApiQuickFix(
         val api: Int,
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         val useRequiresApi: Boolean,
         val useNewName: Boolean = false
 ) : AndroidLintQuickFix {
@@ -67,6 +68,40 @@ class AddTargetApiQuickFix(
                      else FQNAME_TARGET_API,
                      getAnnotationValue(true),
                      whiteSpaceText = if (annotationContainer.isNewLineNeededForAnnotation()) "\n" else " ")
+=======
+        val useRequiresApi: Boolean
+) : AndroidLintQuickFix {
+
+    private companion object {
+        val FQNAME_TARGET_API = FqName(SdkConstants.FQCN_TARGET_API)
+        val FQNAME_REQUIRES_API = FqName(REQUIRES_API_ANNOTATION)
+    }
+
+    override fun isApplicable(startElement: PsiElement, endElement: PsiElement, contextType: AndroidQuickfixContexts.ContextType): Boolean =
+            getAnnotationContainer(startElement, useRequiresApi) != null
+
+    override fun getName(): String = getAnnotationValue(false).let {
+        if (useRequiresApi) {
+            // Not Available in Android plugin 2.0
+            // AndroidBundle.message("android.lint.fix.add.requires.api", it)
+            "Add @RequiresApi($it) Annotation"
+        } else {
+            AndroidBundle.message("android.lint.fix.add.target.api", it)
+        }
+    }
+
+    override fun apply(startElement: PsiElement, endElement: PsiElement, context: AndroidQuickfixContexts.Context) {
+        val annotationContainer = getAnnotationContainer(startElement, useRequiresApi) ?: return
+        if (!FileModificationService.getInstance().preparePsiElementForWrite(annotationContainer)) {
+            return
+        }
+
+        if (annotationContainer is KtModifierListOwner) {
+             annotationContainer.addAnnotation(
+                    if (useRequiresApi) FQNAME_REQUIRES_API else FQNAME_TARGET_API,
+                    getAnnotationValue(true),
+                    whiteSpaceText = if (annotationContainer.isNewLineNeededForAnnotation()) "\n" else " ")
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         }
     }
 

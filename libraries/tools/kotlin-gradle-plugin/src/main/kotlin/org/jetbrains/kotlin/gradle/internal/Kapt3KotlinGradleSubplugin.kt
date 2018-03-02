@@ -206,6 +206,11 @@ class Kapt3KotlinGradleSubplugin : KotlinGradleSubplugin<KotlinCompile> {
         pluginOptions += SubpluginOption("aptMode", aptMode)
         disableAnnotationProcessingInJavaTask()
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+        kaptClasspath.forEach { pluginOptions += FilesSubpluginOption("apclasspath", listOf(it)) }
+
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         javaCompile.source(generatedFilesDir)
 
         pluginOptions += FilesSubpluginOption("sources", listOf(generatedFilesDir))
@@ -242,7 +247,11 @@ class Kapt3KotlinGradleSubplugin : KotlinGradleSubplugin<KotlinCompile> {
 
     private fun Kapt3SubpluginContext.buildAndAddOptionsTo(task: Task, container: CompilerPluginOptions, aptMode: String) {
         val compilerPluginId = getCompilerPluginId()
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         val kaptSubpluginOptions = buildOptions(aptMode)
+=======
+        val kaptSubpluginOptions = wrapPluginOptions(buildOptions(aptMode), "configuration")
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         task.registerSubpluginOptionsAsInputs(compilerPluginId, kaptSubpluginOptions)
 
         for (option in kaptSubpluginOptions) {
@@ -278,7 +287,10 @@ class Kapt3KotlinGradleSubplugin : KotlinGradleSubplugin<KotlinCompile> {
 
         pluginOptions += SubpluginOption("useLightAnalysis", "${kaptExtension.useLightAnalysis}")
         pluginOptions += SubpluginOption("correctErrorTypes", "${kaptExtension.correctErrorTypes}")
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         pluginOptions += SubpluginOption("mapDiagnosticLocations", "${kaptExtension.mapDiagnosticLocations}")
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         pluginOptions += FilesSubpluginOption("stubs", listOf(getKaptStubsDir()))
 
         if (project.hasProperty(VERBOSE_OPTION_NAME) && project.property(VERBOSE_OPTION_NAME) == "true") {
@@ -341,7 +353,11 @@ class Kapt3KotlinGradleSubplugin : KotlinGradleSubplugin<KotlinCompile> {
         kaptTask.generatedSourcesDir = sourcesOutputDir
         mapKotlinTaskProperties(project, kaptTask)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         kaptTask.kaptClasspathConfigurations = kaptClasspathConfigurations
+=======
+        kaptTask.kaptClasspath = kaptClasspath
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         buildAndAddOptionsTo(kaptTask, kaptTask.pluginOptions, aptMode = "stubs")
 
         return kaptTask

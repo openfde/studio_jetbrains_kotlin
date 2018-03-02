@@ -6,7 +6,13 @@
 package org.jetbrains.kotlin.idea.inspections
 
 import com.intellij.codeInsight.FileModificationService
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import com.intellij.codeInspection.LocalQuickFixOnPsiElement
+=======
+import com.intellij.codeInspection.LocalQuickFix
+import com.intellij.codeInspection.LocalQuickFixOnPsiElement
+import com.intellij.codeInspection.ProblemDescriptor
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import com.intellij.codeInspection.ProblemsHolder
 import com.intellij.openapi.project.Project
 import com.intellij.psi.PsiElement

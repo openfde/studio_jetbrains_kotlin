@@ -30,8 +30,12 @@ import org.jetbrains.kotlin.load.kotlin.SignatureBuildingComponents
 import org.jetbrains.kotlin.load.kotlin.computeJvmDescriptor
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.platform.JavaToKotlinClassMap
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import org.jetbrains.kotlin.resolve.constants.EnumValue
 import org.jetbrains.kotlin.resolve.descriptorUtil.firstArgument
+=======
+import org.jetbrains.kotlin.resolve.descriptorUtil.firstArgumentValue
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import org.jetbrains.kotlin.types.*
 import org.jetbrains.kotlin.types.checker.KotlinTypeChecker
 import org.jetbrains.kotlin.types.typeUtil.isTypeParameter

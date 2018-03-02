@@ -9,8 +9,11 @@
 10 			override val <bold>foo = 3</bold>
 10 				override val foo = <bold>3</bold>
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 3 return <bold>5</bold>;
 15 	val <bold>y = b.foo</bold>
 15 		val y = <bold>b.foo</bold>
 3 			return <bold>5</bold>;
 
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)

@@ -312,8 +312,14 @@ fun parseCompilerArgumentsToFacet(
         // Retain only fields exposed (and not explicitly ignored) in facet configuration editor.
         // The rest is combined into string and stored in CompilerSettings.additionalArguments
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         if (modelsProvider != null)
             kotlinFacet.module.configureSdkIfPossible(compilerArguments, modelsProvider)
+=======
+        if (modelsProvider != null && compilerArguments is K2JVMCompilerArguments) {
+            kotlinFacet.module.configureJdkIfPossible(compilerArguments, modelsProvider)
+        }
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
         val primaryFields = compilerArguments.primaryFields
         val ignoredFields = compilerArguments.ignoredFields

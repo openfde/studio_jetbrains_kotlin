@@ -241,7 +241,11 @@ class KotlinNullabilityUAnnotation(val annotatedElement: PsiElement, override va
         get() = emptyList()
     override val psi: PsiElement?
         get() = null
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     override val javaPsi: PsiAnnotation?
+=======
+    override val javaPsi: PsiElement?
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         get() = null
     override val sourcePsi: PsiElement?
         get() = null

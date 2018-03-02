@@ -41,8 +41,12 @@ class KaptJavaLog(
         errWriter: PrintWriter,
         warnWriter: PrintWriter,
         noticeWriter: PrintWriter,
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         val interceptorData: DiagnosticInterceptorData,
         val mapDiagnosticLocations: Boolean
+=======
+        val interceptorData: DiagnosticInterceptorData
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     ) : Log(context, errWriter, warnWriter, noticeWriter) {
     private val stubLineInfo = KaptStubLineInformation()
     private val javacMessages = JavacMessages.instance(context)
@@ -102,7 +106,13 @@ class KaptJavaLog(
             val kotlinPosition = stubLineInfo.getPositionInKotlinFile(sourceFile, targetElement.tree)
             val kotlinFile = kotlinPosition?.let { getKotlinSourceFile(it) }
             if (kotlinPosition != null && kotlinFile != null) {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
                 val flags = JCDiagnostic.DiagnosticFlag.values().filterTo(mutableSetOf(), diagnostic::isFlagSet)
+=======
+                val locationMessage = "$KOTLIN_LOCATION_PREFIX${kotlinFile.absolutePath}: (${kotlinPosition.line}, ${kotlinPosition.column})"
+                val locationDiagnostic = diags.note(null as DiagnosticSource?, null, "proc.messager", locationMessage)
+                val wrappedDiagnostic = JCDiagnostic.MultilineDiagnostic(diagnostic, JavacList.of(locationDiagnostic))
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
                 val kotlinDiagnostic = diags.create(
                     diagnostic.type,

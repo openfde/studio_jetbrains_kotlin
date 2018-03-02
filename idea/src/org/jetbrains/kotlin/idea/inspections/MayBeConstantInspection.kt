@@ -37,6 +37,7 @@ class MayBeConstantInspection : AbstractKotlinInspection() {
     }
 
     override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean): PsiElementVisitor {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         return propertyVisitor { property ->
             val status = property.getStatus()
             when (status) {
@@ -49,6 +50,23 @@ class MayBeConstantInspection : AbstractKotlinInspection() {
                             ProblemHighlightType.GENERIC_ERROR_OR_WARNING,
                             IntentionWrapper(AddConstModifierFix(property), property.containingFile)
                     )
+=======
+        return object : KtVisitorVoid() {
+            override fun visitProperty(property: KtProperty) {
+                super.visitProperty(property)
+                val status = property.getStatus()
+                when (status) {
+                    NONE, JVM_FIELD_MIGHT_BE_CONST_NO_INITIALIZER,
+                    MIGHT_BE_CONST_ERRONEOUS, JVM_FIELD_MIGHT_BE_CONST_ERRONEOUS -> return
+                    MIGHT_BE_CONST, JVM_FIELD_MIGHT_BE_CONST -> {
+                        holder.registerProblem(
+                                property.nameIdentifier ?: property,
+                                if (status == JVM_FIELD_MIGHT_BE_CONST) "'const' might be used instead of '@JvmField'" else "Might be 'const'",
+                                ProblemHighlightType.GENERIC_ERROR_OR_WARNING,
+                                IntentionWrapper(AddConstModifierFix(property), property.containingFile)
+                        )
+                    }
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
                 }
             }
         }

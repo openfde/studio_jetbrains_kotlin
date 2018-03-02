@@ -43,7 +43,10 @@ class DeprecatedSymbolUsageInWholeProjectFix(
     override fun startInWriteAction() = false
 
     override fun isAvailable(project: Project, editor: Editor?, file: KtFile): Boolean {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         if (!super.isAvailable(project, editor, file)) return false
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         return targetPsiElement() != null
     }
 

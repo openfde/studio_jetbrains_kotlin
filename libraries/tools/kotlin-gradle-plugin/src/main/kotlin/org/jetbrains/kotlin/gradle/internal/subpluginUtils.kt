@@ -18,8 +18,11 @@ package org.jetbrains.kotlin.gradle.internal
 
 import org.jetbrains.kotlin.gradle.plugin.SubpluginOption
 import org.jetbrains.kotlin.gradle.plugin.CompositeSubpluginOption
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import org.jetbrains.kotlin.gradle.plugin.FilesSubpluginOption
 import org.jetbrains.kotlin.gradle.tasks.CompilerPluginOptions
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.ObjectOutputStream

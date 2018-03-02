@@ -1,3 +1,10 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+/**
+ * @KaptMetadata
+ */
+
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import java.lang.System;
 
 @kotlin.Metadata()
@@ -82,6 +89,11 @@ public final class A$B {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -116,6 +128,11 @@ public final class Experiment {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -146,6 +163,11 @@ public final class Foo {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -247,6 +269,11 @@ public class JavaClass {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 

@@ -57,11 +57,14 @@ public class KotlinCodeStyleSettings extends CustomCodeStyleSettings {
     public int WRAP_EXPRESSION_BODY_FUNCTIONS = 0;
     public int WRAP_ELVIS_EXPRESSIONS = 1;
     public boolean IF_RPAREN_ON_NEW_LINE = false;
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 
     @ReflectionUtil.SkipInEquals
     public String CODE_STYLE_DEFAULTS = null;
 
     private final boolean isTempForDeserialize;
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
     public KotlinCodeStyleSettings(CodeStyleSettings container) {
         this(container, false);

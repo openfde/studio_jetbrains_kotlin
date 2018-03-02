@@ -134,6 +134,7 @@ class ClassFileToSourceStubConverter(
         return topLevel
     }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     class KaptStub(val file: JCCompilationUnit, val kaptMetadata: ByteArray? = null) {
         fun writeMetadataIfNeeded(forSource: File) {
             if (kaptMetadata == null) {
@@ -150,6 +151,9 @@ class ClassFileToSourceStubConverter(
     }
 
     private fun convertTopLevelClass(clazz: ClassNode): KaptStub? {
+=======
+    private fun convertTopLevelClass(clazz: ClassNode): JCCompilationUnit? {
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         val origin = kaptContext.origins[clazz] ?: return null
         val ktFile = origin.element?.containingFile as? KtFile ?: return null
         val descriptor = origin.descriptor ?: return null
@@ -176,7 +180,11 @@ class ClassFileToSourceStubConverter(
         val classes = JavacList.of<JCTree>(classDeclaration)
 
         val topLevel = treeMaker.TopLevelJava9Aware(packageClause, nonEmptyImports + classes)
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         topLevel.docComments = kdocCommentKeeper.getDocTable(topLevel)
+=======
+        topLevel.docComments = kdocCommentKeeper.docCommentTable
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
         KaptJavaFileObject(topLevel, classDeclaration).apply {
             topLevel.sourcefile = this
@@ -188,6 +196,7 @@ class ClassFileToSourceStubConverter(
         return KaptStub(topLevel, lineMappings.serialize())
     }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     private fun postProcess(topLevel: JCCompilationUnit) {
         topLevel.accept(object : TreeScanner() {
             override fun visitClassDef(clazz: JCClassDecl) {
@@ -219,6 +228,8 @@ class ClassFileToSourceStubConverter(
         })
     }
 
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     private fun convertImports(file: KtFile, classDeclaration: JCClassDecl): JavacList<JCTree> {
         val imports = mutableListOf<JCTree.JCImport>()
         val importedShortNames = mutableSetOf<String>()

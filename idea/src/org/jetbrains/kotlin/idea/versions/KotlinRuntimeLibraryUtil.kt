@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2016 JetBrains s.r.o.
+ * Copyright 2010-2017 JetBrains s.r.o.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -57,6 +57,7 @@ import org.jetbrains.kotlin.utils.KotlinPaths
 import org.jetbrains.kotlin.utils.LibraryUtils
 import org.jetbrains.kotlin.utils.PathUtil
 import java.io.File
+import java.io.IOException
 import java.util.*
 
 fun getLibraryRootsWithAbiIncompatibleKotlinClasses(module: Module): Collection<BinaryVersionedFile<JvmMetadataVersion>> {
@@ -67,6 +68,93 @@ fun getLibraryRootsWithAbiIncompatibleForKotlinJs(module: Module): Collection<Bi
     return getLibraryRootsWithAbiIncompatibleVersion(module, JsMetadataVersion.INSTANCE, KotlinJsMetadataVersionIndex)
 }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+fun updateLibraries(project: Project, libraries: Collection<Library>) {
+    if (project.allModules().any { module -> KotlinPluginUtil.isMavenModule(module) }) {
+        Messages.showMessageDialog(project, "Automatic library version update for Maven projects is currently unsupported. Please update your pom.xml manually.",
+                                   "Update Kotlin Runtime Library",
+                                   Messages.getErrorIcon())
+        return
+    }
+
+    if (project.allModules().any { module -> KotlinPluginUtil.isGradleModule(module) }) {
+        Messages.showMessageDialog(project, "Automatic library version update for Gradle projects is currently unsupported. Please update your build.gradle manually.",
+                                   "Update Kotlin Runtime Library",
+                                   Messages.getErrorIcon())
+        return
+    }
+
+    val kJvmConfigurator = getConfiguratorByName(KotlinJavaModuleConfigurator.NAME) as KotlinJavaModuleConfigurator? ?:
+                           error("Configurator with given name doesn't exists: " + KotlinJavaModuleConfigurator.NAME)
+
+    val kJsConfigurator = getConfiguratorByName(KotlinJsModuleConfigurator.NAME) as KotlinJsModuleConfigurator? ?:
+                          error("Configurator with given name doesn't exists: " + KotlinJsModuleConfigurator.NAME)
+
+    val collector = createConfigureKotlinNotificationCollector(project)
+    val sdk = ProjectRootManager.getInstance(project).projectSdk
+    // TODO use module SDK
+
+    for (library in libraries) {
+        val libraryJarDescriptors = if (JavaRuntimeDetectionUtil.getJavaRuntimeVersion(library) != null)
+            kJvmConfigurator.getLibraryJarDescriptors(sdk)
+        else
+            kJsConfigurator.getLibraryJarDescriptors(sdk)
+
+        for (libraryJarDescriptor in libraryJarDescriptors) {
+            updateJar(project, library, libraryJarDescriptor)
+        }
+    }
+
+    collector.showNotification()
+}
+
+private fun updateJar(
+        project: Project,
+        library: Library,
+        libraryJarDescriptor: LibraryJarDescriptor) {
+    val fileToReplace = libraryJarDescriptor.findExistingJar(library)
+
+    if (fileToReplace == null && !libraryJarDescriptor.shouldExist) {
+        return
+    }
+
+    val oldUrl = fileToReplace?.url
+    val jarPath: File = libraryJarDescriptor.getPathInPlugin()
+
+    if (!jarPath.exists()) {
+        showRuntimeJarNotFoundDialog(project, libraryJarDescriptor.jarName)
+        return
+    }
+
+    val jarFileToReplace = getLocalJar(fileToReplace)!!
+    val newVFile = try {
+        replaceFile(jarPath, jarFileToReplace)
+    } catch (e: IOException) {
+        Messages.showErrorDialog(project,
+                                 "Failed to update $jarPath: ${e.message}",
+                                 "Library update failed")
+        return
+    }
+
+    if (newVFile != null) {
+        val model = library.modifiableModel
+        runWriteAction {
+            try {
+                if (oldUrl != null) {
+                    model.removeRoot(oldUrl, libraryJarDescriptor.orderRootType)
+                }
+                val newRoot = JarFileSystem.getInstance().getJarRootForLocalFile(newVFile)!!
+                model.addRoot(newRoot, libraryJarDescriptor.orderRootType)
+            }
+            finally {
+                model.commit()
+            }
+        }
+    }
+}
+
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 fun findAllUsedLibraries(project: Project): MultiMap<Library, Module> {
     val libraries = MultiMap<Library, Module>()
 

@@ -1,3 +1,10 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+/**
+ * @KaptMetadata
+ */
+
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import java.lang.System;
 
 @kotlin.Metadata()
@@ -9,6 +16,11 @@ public abstract @interface Anno {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -43,6 +55,11 @@ public final class Obj {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -119,6 +136,11 @@ public final class Test {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -145,6 +167,11 @@ public final class Test2 {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -169,6 +196,11 @@ public final class Test3 {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -182,6 +214,7 @@ public final class Test4 {
         super();
     }
 }
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 
 ////////////////////
 
@@ -194,3 +227,5 @@ import java.lang.System;
 @kotlin.Metadata()
 public abstract interface TestComponent {
 }
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)

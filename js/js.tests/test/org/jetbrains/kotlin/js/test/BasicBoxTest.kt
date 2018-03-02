@@ -119,7 +119,10 @@ abstract class BasicBoxTest(
                 val outputFileName = module.outputFileName(outputDir) + ".js"
                 generateJavaScriptFile(file.parent, module, outputFileName, dependencies, friends, modules.size > 1,
                                        ENABLE_MULTIPLATFORM.matcher(fileContent).find(),
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
                                        !SKIP_SOURCEMAP_REMAPPING.matcher(fileContent).find(),
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
                                        outputPrefixFile, outputPostfixFile, mainCallParameters)
 
                 if (!module.name.endsWith(OLD_MODULE_SUFFIX)) Pair(outputFileName, module) else null
@@ -287,7 +290,10 @@ abstract class BasicBoxTest(
             friends: List<String>,
             multiModule: Boolean,
             multiplatform: Boolean,
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             remap: Boolean,
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             outputPrefixFile: File?,
             outputPostfixFile: File?,
             mainCallParameters: MainCallParameters
@@ -314,8 +320,13 @@ abstract class BasicBoxTest(
                        mainCallParameters, incrementalData, remap)
 
         if (module.hasFilesToRecompile) {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             checkIncrementalCompilation(sourceDirs, module, kotlinFiles, dependencies, friends, multiModule, multiplatform, remap,
                                         outputFile, outputPrefixFile, outputPostfixFile, mainCallParameters, incrementalData)
+=======
+            checkIncrementalCompilation(sourceDirs, module, kotlinFiles, dependencies, friends, multiModule, multiplatform, outputFile,
+                                        outputPrefixFile, outputPostfixFile, mainCallParameters, incrementalData)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         }
     }
 
@@ -327,7 +338,10 @@ abstract class BasicBoxTest(
             friends: List<String>,
             multiModule: Boolean,
             multiplatform: Boolean,
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             remap: Boolean,
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             outputFile: File,
             outputPrefixFile: File?,
             outputPostfixFile: File?,

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 2 D(int <bold>n</bold>) {
 3 	open class A(var <bold>n: Int</bold>) {
 3 		super(<bold>n</bold>);
@@ -22,4 +23,17 @@
 9 a.setN(<bold>4</bold>);
 3 	open class A(var <bold>n: Int</bold>) {
 9 		a.setN(<bold>4</bold>);
+=======
+20 class B : A(<bold>1</bold>)
+3 	open class A(var <bold>n: Int</bold>) {
+20 		class B : A(<bold>1</bold>)
+
+23 val z = A(<bold>2</bold>).n
+3 	open class A(var <bold>n: Int</bold>) {
+23 		val z = A(<bold>2</bold>).n
+
+24 A(<bold>3</bold>).n = 2
+3 	open class A(var <bold>n: Int</bold>) {
+24 		A(<bold>3</bold>).n = 2
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 

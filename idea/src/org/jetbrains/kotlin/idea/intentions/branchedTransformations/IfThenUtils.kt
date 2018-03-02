@@ -123,6 +123,7 @@ fun KtIfExpression.introduceValueForCondition(occurrenceInThenClause: KtExpressi
         is KtIsExpression -> condition.leftHandSide
         else -> throw AssertionError("Only binary / is expressions are supported here: ${condition?.text}")
     }!!
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     KotlinIntroduceVariableHandler.doRefactoring(
         project,
         editor,
@@ -130,6 +131,13 @@ fun KtIfExpression.introduceValueForCondition(occurrenceInThenClause: KtExpressi
         false,
         listOf(occurrenceInConditional, occurrenceInThenClause), null
     )
+=======
+    KotlinIntroduceVariableHandler.doRefactoring(project,
+                                                 editor,
+                                                 occurrenceInConditional,
+                                                 false,
+                                                 listOf(occurrenceInConditional, occurrenceInThenClause), null)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 }
 
 fun KtNameReferenceExpression.inlineIfDeclaredLocallyAndOnlyUsedOnceWithPrompt(editor: Editor?) {

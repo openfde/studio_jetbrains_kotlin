@@ -42,8 +42,11 @@ open class KotlinUMethod(
 
     override val sourcePsi = psi.kotlinOrigin
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     override fun getSourceElement() = sourcePsi ?: this
 
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     override val uastDefaultValue by lz {
         val annotationParameter = psi.kotlinOrigin as? KtParameter ?: return@lz null
         val defaultValue = annotationParameter.defaultValue ?: return@lz null

@@ -1,3 +1,9 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+/**
+ * @KaptMetadata
+ */
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 package test;
 
 import java.lang.System;
@@ -84,6 +90,9 @@ public final class A$B {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package test;
 
 import java.lang.System;
@@ -119,6 +128,9 @@ public final class Experiment {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package test;
 
 import java.lang.System;
@@ -150,6 +162,9 @@ public final class Foo {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package test;
 
 import java.lang.System;
@@ -254,6 +269,9 @@ class JavaClass {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package test;
 
 import java.lang.System;

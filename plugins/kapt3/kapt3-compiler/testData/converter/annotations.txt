@@ -1,3 +1,10 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+/**
+ * @KaptMetadata
+ */
+
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import java.lang.System;
 
 @kotlin.Metadata()
@@ -7,6 +14,11 @@ public abstract @interface Anno1 {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -35,6 +47,11 @@ public abstract @interface Anno2 {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -47,6 +64,11 @@ public abstract @interface Anno3 {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -61,6 +83,11 @@ public enum Colors {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -76,6 +103,11 @@ public enum Enum1 {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -92,6 +124,11 @@ public final class TestAnno {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 

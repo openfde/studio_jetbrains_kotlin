@@ -56,6 +56,7 @@ class UseExpressionBodyInspection(private val convertEmptyToUnit: Boolean) : Abs
     }
 
     override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean) =
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             declarationVisitor(fun(declaration) {
                 declaration as? KtDeclarationWithBody ?: return
                 val (toHighlightElement, suffix, highlightType) = statusFor(declaration) ?: return
@@ -70,6 +71,35 @@ class UseExpressionBodyInspection(private val convertEmptyToUnit: Boolean) : Abs
                         val offset = (declaration.blockExpression()?.lBrace?.startOffset ?: it.startOffset) - it.startOffset
                         it.shiftRight(offset).grown(-offset)
                     }
+=======
+            object : KtVisitorVoid() {
+                override fun visitDeclaration(declaration: KtDeclaration) {
+                    super.visitDeclaration(declaration)
+
+                    declaration as? KtDeclarationWithBody ?: return
+                    val (toHighlightElement, suffix, highlightType) = statusFor(declaration) ?: return
+                    // Change range to start with left brace
+                    val hasHighlighting = highlightType != INFORMATION
+                    val toHighlightRange = toHighlightElement?.textRange?.let {
+                        if (hasHighlighting) {
+                            it
+                        }
+                        else {
+                            // Extend range to [left brace..end of highlight element]
+                            val offset = (declaration.blockExpression()?.lBrace?.startOffset ?: it.startOffset) - it.startOffset
+                            it.shiftRight(offset).grown(-offset)
+                        }
+                    }
+
+                    holder.registerProblemWithoutOfflineInformation(
+                            declaration,
+                            "Use expression body instead of $suffix",
+                            isOnTheFly,
+                            highlightType,
+                            toHighlightRange?.shiftRight(-declaration.startOffset),
+                            ConvertToExpressionBodyFix()
+                    )
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
                 }
 
                 holder.registerProblemWithoutOfflineInformation(

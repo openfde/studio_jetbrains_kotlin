@@ -1,3 +1,7 @@
+/**
+ * @KaptMetadata
+ */
+
 import java.util.Calendar;
 import kotlin.reflect.KClass;
 
@@ -16,6 +20,9 @@ public abstract @interface Anno {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 
 import java.util.Calendar;
 import kotlin.reflect.KClass;
@@ -30,6 +37,9 @@ public final class MyType<T extends java.lang.Object> {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 
 import java.util.Calendar;
 import kotlin.reflect.KClass;
@@ -41,6 +51,9 @@ public final class NonExistentClassTypesConversionKt {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 
 import java.util.Calendar;
 import kotlin.reflect.KClass;

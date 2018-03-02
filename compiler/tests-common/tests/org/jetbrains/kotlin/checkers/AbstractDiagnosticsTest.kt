@@ -343,6 +343,7 @@ abstract class AbstractDiagnosticsTest : BaseDiagnosticsTest() {
         val moduleClassResolver = SingleModuleClassResolver()
 
         val container = createContainerForTopDownAnalyzerForJvm(
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             moduleContext,
             moduleTrace,
             FileBasedDeclarationProviderFactory(moduleContext.storageManager, files),
@@ -353,6 +354,18 @@ abstract class AbstractDiagnosticsTest : BaseDiagnosticsTest() {
             moduleClassResolver,
             jvmTarget,
             languageVersionSettings
+=======
+                moduleContext,
+                moduleTrace,
+                FileBasedDeclarationProviderFactory(moduleContext.storageManager, files),
+                moduleContentScope,
+                LookupTracker.DO_NOTHING,
+                ExpectActualTracker.DoNothing,
+                environment.createPackagePartProvider(moduleContentScope),
+                moduleClassResolver,
+                JvmTarget.JVM_1_6,
+                languageVersionSettings
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         )
 
         container.initJvmBuiltInsForTopDownAnalysis()

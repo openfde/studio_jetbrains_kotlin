@@ -1,3 +1,10 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+/**
+ * @KaptMetadata
+ */
+
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import java.lang.System;
 
 @kotlin.Metadata()
@@ -11,6 +18,11 @@ public class CrashMe {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -36,6 +48,7 @@ public final class Kt14997Kt {
     public static final CrashMe c() {
         return null;
     }
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 
     @org.jetbrains.annotations.NotNull()
     public static final java.util.List<java.lang.Runnable> d() {
@@ -62,4 +75,6 @@ public final class Kt14997Kt {
     public static final void e3(@org.jetbrains.annotations.NotNull()
     java.lang.Object[] a) {
     }
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 }

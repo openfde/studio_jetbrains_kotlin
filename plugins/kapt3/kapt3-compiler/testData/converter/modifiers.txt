@@ -1,3 +1,9 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+/**
+ * @KaptMetadata
+ */
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 package modifiers;
 
 import java.lang.System;
@@ -12,6 +18,9 @@ public final class InternalClass {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package modifiers;
 
 import java.lang.System;
@@ -22,6 +31,9 @@ public abstract interface InternalInterface {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package modifiers;
 
 import java.lang.System;
@@ -74,6 +86,9 @@ public final class Modifiers {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package modifiers;
 
 import java.lang.System;
@@ -88,6 +103,9 @@ final class PrivateClass {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package modifiers;
 
 import java.lang.System;
@@ -98,6 +116,9 @@ abstract interface PrivateInterface {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package modifiers;
 
 import java.lang.System;
@@ -112,6 +133,9 @@ public final class PublicClass {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package modifiers;
 
 import java.lang.System;
@@ -126,6 +150,9 @@ public abstract class PublicClassPrivateConstructor {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package modifiers;
 
 import java.lang.System;
@@ -148,6 +175,9 @@ public class PublicClassProtectedConstructor {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package modifiers;
 
 import java.lang.System;
@@ -158,6 +188,9 @@ public abstract interface PublicInterface {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
 package modifiers;
 
 import java.lang.System;

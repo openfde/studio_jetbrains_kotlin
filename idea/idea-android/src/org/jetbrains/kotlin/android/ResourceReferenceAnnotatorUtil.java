@@ -25,7 +25,6 @@ import com.android.resources.ResourceType;
 import com.android.tools.idea.configurations.Configuration;
 import com.android.tools.idea.configurations.ConfigurationManager;
 import com.android.tools.idea.res.AppResourceRepository;
-import com.android.tools.idea.res.LocalResourceRepository;
 import com.android.tools.idea.res.ResourceHelper;
 import com.android.tools.idea.ui.resourcechooser.ColorPicker;
 import com.android.utils.XmlUtils;
@@ -147,7 +146,11 @@ public class ResourceReferenceAnnotatorUtil {
             }
             return items.get(0).getResourceValue(true);
         } else {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             LocalResourceRepository appResources = AppResourceRepository.getOrCreateInstance(module);
+=======
+            AppResourceRepository appResources = AppResourceRepository.getOrCreateInstance(module);
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             if (appResources == null) {
                 return null;
             }

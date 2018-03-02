@@ -135,7 +135,11 @@ class ConvertReferenceToLambdaIntention : SelfTargetingOffsetIndependentIntentio
         val expectedType = context[BindingContext.EXPECTED_EXPRESSION_TYPE, element] ?: return true
         val expectedTypeDescriptor = expectedType.constructor.declarationDescriptor as? ClassDescriptor ?: return true
         val expectedTypeFqName = expectedTypeDescriptor.fqNameSafe
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         return expectedTypeFqName.isRoot || expectedTypeFqName.parent() != KOTLIN_REFLECT_FQ_NAME
+=======
+        return expectedTypeFqName.parent() != KOTLIN_REFLECT_FQ_NAME
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     }
 
     companion object {

@@ -1,5 +1,9 @@
 // FILE: bar/Foo.before.java
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 // "Import static method 'foo.Bar.getTestValue'" "true"
+=======
+// "Import static method..." "true"
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 // ERROR: Unresolved reference: getValue
 // ACTION: Create method 'foobar'
 // WITH_RUNTIME
@@ -23,7 +27,11 @@ object Bar {
 }
 
 // FILE: bar/Foo.after.java
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 // "Import static method 'foo.Bar.getTestValue'" "true"
+=======
+// "Import static method..." "true"
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 // ERROR: Unresolved reference: getValue
 // ACTION: Create method 'foobar'
 // WITH_RUNTIME

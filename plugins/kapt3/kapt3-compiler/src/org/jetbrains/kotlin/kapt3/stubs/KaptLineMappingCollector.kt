@@ -18,8 +18,13 @@ package org.jetbrains.kotlin.kapt3.stubs
 
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiFile
+import com.sun.tools.javac.parser.Tokens
 import com.sun.tools.javac.tree.JCTree
 import org.jetbrains.kotlin.kapt3.KaptContext
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+import org.jetbrains.kotlin.kapt3.util.isJava9OrLater
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import org.jetbrains.org.objectweb.asm.tree.ClassNode
 import org.jetbrains.org.objectweb.asm.tree.FieldNode
 import org.jetbrains.org.objectweb.asm.tree.MethodNode
@@ -31,14 +36,29 @@ private typealias LineInfoMap = MutableMap<String, KotlinPosition>
 
 class KaptLineMappingCollector(private val kaptContext: KaptContext<*>) {
     companion object {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         const val KAPT_METADATA_EXTENSION = ".kapt_metadata"
         private const val METADATA_VERSION = 1
+=======
+        private val METADATA_COMMENT_PREFIX = "@KaptMetadata "
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
         fun parseFileInfo(file: JCTree.JCCompilationUnit): FileInfo {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             val sourceUri = file.sourcefile
                 ?.toUri()
                 ?.takeIf { it.isAbsolute && !it.isOpaque && it.path != null && it.scheme?.toLowerCase() == "file" } ?: return FileInfo.EMPTY
+=======
+            fun getCommentTree(): Tokens.Comment? {
+                if (isJava9OrLater) {
+                    val packageElement = JCTree.JCCompilationUnit::class.java.getDeclaredMethod("getPackage").invoke(file) as JCTree?
+                    if (packageElement != null) {
+                        file.docComments.getComment(packageElement)?.let { return it }
+                    }
+                }
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             val sourceFile = File(sourceUri).takeIf { it.exists() } ?: return FileInfo.EMPTY
             val kaptMetadataFile = File(sourceFile.parentFile, sourceFile.nameWithoutExtension + KAPT_METADATA_EXTENSION)
 
@@ -47,19 +67,41 @@ class KaptLineMappingCollector(private val kaptContext: KaptContext<*>) {
             }
 
             return deserialize(kaptMetadataFile.readBytes())
+=======
+                return file.docComments.getComment(file)
+            }
+
+            val comment = getCommentTree()?.text?.trim()
+                ?.takeIf { it.startsWith(METADATA_COMMENT_PREFIX) }
+                ?.drop(METADATA_COMMENT_PREFIX.length)
+                    ?: return FileInfo.EMPTY
+
+            return FileInfo.parse(comment)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         private fun deserialize(data: ByteArray): FileInfo {
+=======
+        private fun deserializeMetadata(data: String): Pair<LineInfoMap, Map<String, String>> {
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             val lineInfo: LineInfoMap = mutableMapOf()
             val signatureInfo = mutableMapOf<String, String>()
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             val ois = ObjectInputStream(ByteArrayInputStream(data))
+=======
+            val ois = ObjectInputStream(ByteArrayInputStream(Base64.getDecoder().decode(data)))
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             val version = ois.readInt()
             if (version != METADATA_VERSION) {
                 return FileInfo.EMPTY
             }
 
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             val lineInfoCount = ois.readInt()
             repeat(lineInfoCount) {
                 val fqName = ois.readUTF()
@@ -67,7 +109,11 @@ class KaptLineMappingCollector(private val kaptContext: KaptContext<*>) {
                 val isRelative = ois.readBoolean()
                 val pos = ois.readInt()
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
                 lineInfo[fqName] = KotlinPosition(path, isRelative, pos)
+=======
+                lineInfo[fqName] = KotlinPosition(path, isRelative, line, column)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             }
 
             val signatureCount = ois.readInt()
@@ -78,7 +124,11 @@ class KaptLineMappingCollector(private val kaptContext: KaptContext<*>) {
                 signatureInfo[javacSignature] = methodDesc
             }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             return FileInfo(lineInfo, signatureInfo)
+=======
+            return Pair(lineInfo, signatureInfo)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         }
 
         private fun getJavacSignature(decl: JCTree.JCMethodDecl): String {
@@ -138,7 +188,11 @@ class KaptLineMappingCollector(private val kaptContext: KaptContext<*>) {
         }
     }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     fun serialize(): ByteArray {
+=======
+    fun getClassMetadataCommentText(): String {
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         val os = ByteArrayOutputStream()
         val oos = ObjectOutputStream(os)
 
@@ -158,6 +212,7 @@ class KaptLineMappingCollector(private val kaptContext: KaptContext<*>) {
             oos.writeUTF(methodDesc)
         }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         oos.flush()
         return os.toByteArray()
     }
@@ -165,8 +220,31 @@ class KaptLineMappingCollector(private val kaptContext: KaptContext<*>) {
     class FileInfo(private val lineInfo: LineInfoMap, private val signatureInfo: Map<String, String>) {
         companion object {
             val EMPTY = FileInfo(mutableMapOf(), emptyMap())
+=======
+        oos.writeInt(signatureInfo.size)
+        for ((javacSignature, methodDesc) in signatureInfo) {
+            oos.writeUTF(javacSignature)
+            oos.writeUTF(methodDesc)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+        oos.flush()
+        return METADATA_COMMENT_PREFIX + Base64.getEncoder().encodeToString(os.toByteArray())
+    }
+
+    class FileInfo(private val lineInfo: LineInfoMap, private val signatureInfo: Map<String, String>) {
+        companion object {
+            val EMPTY = FileInfo(mutableMapOf(), emptyMap())
+
+            fun parse(comment: String): FileInfo {
+                val (lineInfo, signatureInfo) = deserializeMetadata(comment)
+                return FileInfo(lineInfo, signatureInfo)
+            }
+        }
+
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         fun getPositionFor(fqName: String) = lineInfo[fqName]
         fun getMethodDescriptor(decl: JCTree.JCMethodDecl) = signatureInfo[getJavacSignature(decl)]
     }

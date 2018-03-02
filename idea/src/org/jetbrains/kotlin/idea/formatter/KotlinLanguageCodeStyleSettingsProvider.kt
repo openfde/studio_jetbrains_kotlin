@@ -361,6 +361,11 @@ class KotlinLanguageCodeStyleSettingsProvider : LanguageCodeStyleSettingsProvide
                     "Use continuation indent in conditions",
                     CodeStyleSettingsCustomizable.WRAPPING_IF_STATEMENT
                 )
+                showCustomOption(
+                        KotlinCodeStyleSettings::CONTINUATION_INDENT_IN_IF_CONDITIONS,
+                        "Use continuation indent in conditions",
+                        CodeStyleSettingsCustomizable.WRAPPING_IF_STATEMENT
+                )
             }
             LanguageCodeStyleSettingsProvider.SettingsType.BLANK_LINES_SETTINGS -> {
                 consumer.showStandardOptions(

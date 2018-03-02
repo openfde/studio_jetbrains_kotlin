@@ -69,10 +69,13 @@ class SimpleKotlinRenderLogTest : AbstractKotlinRenderLogTest() {
 
     @Test
     fun testReceiverFun() = doTest("ReceiverFun")
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 
     @Test
     fun testAnonymous() = doTest("Anonymous")
 
     @Test
     fun testAnnotationComplex() = doTest("AnnotationComplex")
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 }

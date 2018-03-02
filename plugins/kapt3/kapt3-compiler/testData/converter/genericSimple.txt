@@ -1,3 +1,10 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+/**
+ * @KaptMetadata
+ */
+
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import java.lang.System;
 
 @kotlin.Metadata()
@@ -15,6 +22,11 @@ public abstract interface ABC {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -28,6 +40,11 @@ public class BaseClass<B extends java.lang.Object> {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -37,6 +54,11 @@ public abstract interface Intf<I1 extends java.lang.Object, I2 extends java.io.S
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -46,6 +68,11 @@ public abstract interface Intf2<T extends java.util.List<? extends java.lang.Str
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -66,6 +93,11 @@ public final class MyClass<M1 extends java.lang.Object, M2 extends java.lang.Obj
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 

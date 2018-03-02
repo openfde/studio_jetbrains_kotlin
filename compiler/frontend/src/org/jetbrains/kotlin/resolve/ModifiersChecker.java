@@ -282,7 +282,11 @@ public class ModifiersChecker {
                     trace, languageVersionSettings, deprecationResolver, moduleDescriptor, expectActualTracker
             );
             for (DeclarationChecker checker : declarationCheckers) {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
                 checker.check(declaration, descriptor, context);
+=======
+                checker.check(declaration, descriptor, trace, trace.getBindingContext(), languageVersionSettings, expectActualTracker);
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             }
             OperatorModifierChecker.INSTANCE.check(declaration, descriptor, trace, languageVersionSettings);
             PublishedApiUsageChecker.INSTANCE.check(declaration, descriptor, trace);
@@ -304,20 +308,30 @@ public class ModifiersChecker {
     private final DeprecationResolver deprecationResolver;
     private final ModuleDescriptor moduleDescriptor;
 
+    @NotNull
+    private final ExpectActualTracker expectActualTracker;
+
     public ModifiersChecker(
             @NotNull AnnotationChecker annotationChecker,
             @NotNull Iterable<DeclarationChecker> declarationCheckers,
             @NotNull LanguageVersionSettings languageVersionSettings,
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             @NotNull ExpectActualTracker expectActualTracker,
             @NotNull DeprecationResolver deprecationResolver,
             @NotNull ModuleDescriptor moduleDescriptor
+=======
+            @NotNull ExpectActualTracker expectActualTracker
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     ) {
         this.annotationChecker = annotationChecker;
         this.declarationCheckers = declarationCheckers;
         this.languageVersionSettings = languageVersionSettings;
         this.expectActualTracker = expectActualTracker;
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         this.deprecationResolver = deprecationResolver;
         this.moduleDescriptor = moduleDescriptor;
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     }
 
     @NotNull

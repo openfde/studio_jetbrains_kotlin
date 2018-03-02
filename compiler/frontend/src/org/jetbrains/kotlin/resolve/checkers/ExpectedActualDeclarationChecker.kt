@@ -54,26 +54,54 @@ import org.jetbrains.kotlin.utils.keysToMap
 import java.io.File
 
 object ExpectedActualDeclarationChecker : DeclarationChecker {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     override fun check(declaration: KtDeclaration, descriptor: DeclarationDescriptor, context: DeclarationCheckerContext) {
         if (!context.languageVersionSettings.supportsFeature(LanguageFeature.MultiPlatformProjects)) return
+=======
+    override fun check(
+            declaration: KtDeclaration,
+            descriptor: DeclarationDescriptor,
+            diagnosticHolder: DiagnosticSink,
+            bindingContext: BindingContext,
+            languageVersionSettings: LanguageVersionSettings,
+            expectActualTracker: ExpectActualTracker
+    ) {
+        if (!languageVersionSettings.supportsFeature(LanguageFeature.MultiPlatformProjects)) return
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
         if (declaration !is KtNamedDeclaration) return
         if (descriptor !is MemberDescriptor || DescriptorUtils.isEnumEntry(descriptor)) return
 
         if (descriptor.isExpect) {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
             checkExpectedDeclarationHasActual(declaration, descriptor, context.trace, descriptor.module, context.expectActualTracker)
         } else {
             val checkActual = !context.languageVersionSettings.getFlag(AnalysisFlag.multiPlatformDoNotCheckActual)
             checkActualDeclarationHasExpected(declaration, descriptor, context.trace, checkActual)
+=======
+            checkExpectedDeclarationHasActual(declaration, descriptor, diagnosticHolder, descriptor.module, expectActualTracker)
+        }
+        else {
+            val checkActual = !languageVersionSettings.getFlag(AnalysisFlag.multiPlatformDoNotCheckActual)
+            checkActualDeclarationHasExpected(declaration, descriptor, diagnosticHolder, checkActual)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         }
     }
 
     fun checkExpectedDeclarationHasActual(
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         reportOn: KtNamedDeclaration,
         descriptor: MemberDescriptor,
         diagnosticHolder: DiagnosticSink,
         platformModule: ModuleDescriptor,
         expectActualTracker: ExpectActualTracker
+=======
+            reportOn: KtNamedDeclaration,
+            descriptor: MemberDescriptor,
+            diagnosticHolder: DiagnosticSink,
+            platformModule: ModuleDescriptor,
+            expectActualTracker: ExpectActualTracker
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     ) {
         // Only look for top level actual members; class members will be handled as a part of that expected class
         if (descriptor.containingDeclaration !is PackageFragmentDescriptor) return
@@ -100,10 +128,37 @@ object ExpectedActualDeclarationChecker : DeclarationChecker {
 
             expectActualTracker?.reportExpectActual(expected = descriptor, actualMembers = actualMembers)
         }
+        else {
+            val actualMembers = compatibility.asSequence()
+                    .filter { (compatibility, _) ->
+                        compatibility is Compatible || (compatibility is Incompatible && compatibility.kind != Compatibility.IncompatibilityKind.STRONG)
+                    }.flatMap { it.value.asSequence() }
+
+            expectActualTracker?.reportExpectActual(expected = descriptor, actualMembers = actualMembers)
+        }
     }
 
     private fun ExpectActualTracker.reportExpectActual(expected: MemberDescriptor, actualMembers: Sequence<MemberDescriptor>) {
         if (this is ExpectActualTracker.DoNothing) return
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+
+        val expectedFile = sourceFile(expected) ?: return
+        for (actual in actualMembers) {
+            val actualFile = sourceFile(actual) ?: continue
+            report(expectedFile = expectedFile, actualFile = actualFile)
+        }
+    }
+
+    private fun sourceFile(descriptor: MemberDescriptor): File? =
+            descriptor.source
+                    .containingFile
+                    .safeAs<PsiSourceFile>()
+                    ?.run { VfsUtilCore.virtualToIoFile(psiFile.virtualFile) }
+
+    fun Map<out Compatibility, Collection<MemberDescriptor>>.allStrongIncompatibilities(): Boolean =
+            this.keys.all { it is Incompatible && it.kind == Compatibility.IncompatibilityKind.STRONG }
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
         val expectedFile = sourceFile(expected) ?: return
         for (actual in actualMembers) {

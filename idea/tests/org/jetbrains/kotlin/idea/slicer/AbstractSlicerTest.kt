@@ -47,9 +47,12 @@ abstract class AbstractSlicerTest : KotlinLightCodeInsightFixtureTestCase() {
     }
 
     companion object {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         private val SliceNode.sortedChildren : List<SliceNode>
             get() = children.sortedBy { it.value.element?.startOffset ?: -1 }
 
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         @JvmStatic
         protected fun buildTreeRepresentation(rootNode: SliceNode): String {
             fun TextChunk.render(): String {
@@ -71,7 +74,11 @@ abstract class AbstractSlicerTest : KotlinLightCodeInsightFixtureTestCase() {
                 return buildString {
                     when {
                         node is SliceRootNode && usage.element is KtFile -> {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
                             node.sortedChildren.forEach { append(process(it, indent)) }
+=======
+                            node.children.forEach { append(process(it, indent)) }
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
                             return@buildString
                         }
                         // SliceLeafValueClassNode is package-private
@@ -96,7 +103,11 @@ abstract class AbstractSlicerTest : KotlinLightCodeInsightFixtureTestCase() {
                     }
 
                     if (!isDuplicated) {
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
                         node.sortedChildren.forEach { append(process(it, indent + 1)) }
+=======
+                        node.children.forEach { append(process(it, indent + 1)) }
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
                     }
                 }.replace(Regex("</bold><bold>"), "")
             }

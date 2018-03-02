@@ -35,7 +35,11 @@ import org.jetbrains.kotlin.types.TypeUtils
 import org.jetbrains.kotlin.types.isError
 import org.jetbrains.kotlin.types.isNullabilityFlexible
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 class KotlinSliceProvider : SliceLanguageSupportProvider, SliceUsageTransformer {
+=======
+class KotlinSliceProvider : SliceLanguageSupportProvider {
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     companion object {
         val LEAF_ELEMENT_EQUALITY = object : SliceLeafEquality() {
             override fun substituteElement(element: PsiElement) = (element as? KtReference)?.resolve() ?: element

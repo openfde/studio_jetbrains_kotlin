@@ -6,7 +6,11 @@
   <version>@snapshot@</version>
   <vendor url="http://www.jetbrains.com">JetBrains</vendor>
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
   <idea-version since-build="173.4548.29" until-build="173.*"/>
+=======
+  <idea-version since-build="173.1" until-build="173.*"/>
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
   <depends>com.intellij.modules.platform</depends>
 
@@ -2664,6 +2668,7 @@
                      language="kotlin"
     />
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     <localInspection implementationClass="org.jetbrains.kotlin.idea.inspections.ScopeFunctionConversionInspection"
                      displayName="Scope function can be converted to another one"
                      groupPath="Kotlin"
@@ -2691,6 +2696,8 @@
                      language="kotlin"
     />
 
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     <referenceImporter implementation="org.jetbrains.kotlin.idea.quickfix.KotlinReferenceImporter"/>
 
     <fileType.fileViewProviderFactory filetype="KJSM" implementationClass="com.intellij.psi.ClassFileViewProviderFactory"/>

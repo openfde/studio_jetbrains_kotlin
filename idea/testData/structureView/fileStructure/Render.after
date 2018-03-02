@@ -2,8 +2,13 @@
  A1
  -A2
   a: Int
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
   b: String
   constructor A2(Int, String = ...)
+=======
+  b: [ERROR : Annotation is absent]
+  constructor A2(Int, [ERROR : Type annotation was missing for parameter b] = ...)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
  -A3
   a: Int
   b: String

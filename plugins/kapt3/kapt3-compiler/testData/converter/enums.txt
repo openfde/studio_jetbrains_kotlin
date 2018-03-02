@@ -1,3 +1,10 @@
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+=======
+/**
+ * @KaptMetadata
+ */
+
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import java.lang.System;
 
 @kotlin.Metadata()
@@ -9,6 +16,11 @@ public abstract @interface Anno1 {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -23,6 +35,11 @@ public enum Enum1 {
 
 ////////////////////
 
+/**
+ * @KaptMetadata
+ */
+
+import java.lang.System;
 
 import java.lang.System;
 
@@ -60,6 +77,7 @@ public enum Enum2 {
     int col2) {
     }
 }
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 
 ////////////////////
 
@@ -73,3 +91,5 @@ public enum Nested1 {
     Nested1() {
     }
 }
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)

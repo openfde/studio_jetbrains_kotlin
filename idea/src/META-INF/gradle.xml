@@ -76,7 +76,10 @@
         <scriptDefinitionContributor implementation="org.jetbrains.kotlin.idea.core.script.GradleScriptDefinitionsContributor"/>
 
         <moduleBuilder implementation="org.jetbrains.kotlin.idea.configuration.KotlinGradleMultiplatformModuleBuilder"/>
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 
         <buildSystemTypeDetector implementation="org.jetbrains.kotlin.idea.configuration.GradleDetector"/>
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     </extensions>
 </idea-plugin>

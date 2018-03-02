@@ -42,12 +42,19 @@ open class KaptTask : ConventionTask(), CompilerArgumentAwareWithInput<K2JVMComp
     }
 
     @get:Classpath @get:InputFiles
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     val kaptClasspath: FileCollection
         get() = project.files(*kaptClasspathConfigurations.toTypedArray())
+=======
+    lateinit var kaptClasspath: List<File>
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     @get:Internal
     internal lateinit var kaptClasspathConfigurations: List<Configuration>
 
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     @get:OutputDirectory
     internal lateinit var classesDir: File
 
@@ -63,10 +70,14 @@ open class KaptTask : ConventionTask(), CompilerArgumentAwareWithInput<K2JVMComp
         kotlinCompileTask.setupCompilerArgs(args)
 
         args.pluginClasspaths = (pluginClasspath + args.pluginClasspaths!!).toSet().toTypedArray()
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 
         val pluginOptionsWithKapt: CompilerPluginOptions = pluginOptions.withWrappedKaptOptions(withApClasspath = kaptClasspath)
         args.pluginOptions = (pluginOptionsWithKapt.arguments + args.pluginOptions!!).toTypedArray()
 
+=======
+        args.pluginOptions = (pluginOptions.arguments + args.pluginOptions!!).toTypedArray()
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         args.verbose = project.hasProperty("kapt.verbose") && project.property("kapt.verbose").toString().toBoolean() == true
     }
 

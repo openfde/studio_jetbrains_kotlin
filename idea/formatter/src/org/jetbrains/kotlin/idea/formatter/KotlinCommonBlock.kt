@@ -1,13 +1,32 @@
 /*
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
  * Copyright 2000-2018 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
  * that can be found in the license/LICENSE.txt file.
+=======
+ * Copyright 2010-2018 JetBrains s.r.o.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
  */
 
 package org.jetbrains.kotlin.idea.formatter
 
 import com.intellij.formatting.*
 import com.intellij.lang.ASTNode
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 import com.intellij.openapi.util.TextRange
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 import com.intellij.psi.PsiComment
 import com.intellij.psi.PsiElement
 import com.intellij.psi.TokenType
@@ -58,19 +77,35 @@ abstract class KotlinCommonBlock(
     private val node: ASTNode,
     private val settings: CodeStyleSettings,
     private val spacingBuilder: KotlinSpacingBuilder,
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     private val alignmentStrategy: CommonAlignmentStrategy,
     private val overrideChildren: Sequence<ASTNode>? = null
+=======
+    private val alignmentStrategy: CommonAlignmentStrategy
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 ) {
     @Volatile
     private var mySubBlocks: List<ASTBlock>? = null
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     fun getTextRange(): TextRange {
         if (overrideChildren != null) {
             return TextRange(overrideChildren.first().startOffset, overrideChildren.last().textRange.endOffset)
         }
         return node.textRange
     }
+=======
+    protected abstract fun createBlock(
+        node: ASTNode,
+        alignmentStrategy: CommonAlignmentStrategy,
+        indent: Indent?,
+        wrap: Wrap?,
+        settings: CodeStyleSettings,
+        spacingBuilder: KotlinSpacingBuilder
+    ): ASTBlock
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     protected abstract fun createBlock(
         node: ASTNode,
         alignmentStrategy: CommonAlignmentStrategy,
@@ -80,21 +115,51 @@ abstract class KotlinCommonBlock(
         spacingBuilder: KotlinSpacingBuilder,
         overrideChildren: Sequence<ASTNode>? = null
     ): ASTBlock
-
+=======
     protected abstract fun createSyntheticSpacingNodeBlock(node: ASTNode): ASTBlock
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+    protected abstract fun createSyntheticSpacingNodeBlock(node: ASTNode): ASTBlock
+=======
     protected abstract fun getSubBlocks(): List<Block>
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+    protected abstract fun getSubBlocks(): List<Block>
+=======
     protected abstract fun getSuperChildAttributes(newChildIndex: Int): ChildAttributes
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+    protected abstract fun getSuperChildAttributes(newChildIndex: Int): ChildAttributes
+=======
     protected abstract fun isIncompleteInSuper(): Boolean
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+    protected abstract fun isIncompleteInSuper(): Boolean
+=======
     protected abstract fun getAlignmentForCaseBranch(shouldAlignInColumns: Boolean): CommonAlignmentStrategy
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+    protected abstract fun getAlignmentForCaseBranch(shouldAlignInColumns: Boolean): CommonAlignmentStrategy
+=======
     protected abstract fun getAlignment(): Alignment?
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
+    protected abstract fun getAlignment(): Alignment?
+=======
+    protected abstract fun createAlignmentStrategy(alignOption: Boolean, defaultAlignment: Alignment?): CommonAlignmentStrategy
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
+
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     protected abstract fun createAlignmentStrategy(alignOption: Boolean, defaultAlignment: Alignment?): CommonAlignmentStrategy
 
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     protected abstract fun getNullAlignmentStrategy(): CommonAlignmentStrategy
 
     fun isLeaf(): Boolean = node.firstChildNode == null
@@ -127,11 +192,15 @@ abstract class KotlinCommonBlock(
             // relative to it when it starts from new line (see Indent javadoc).
 
             val isNonFirstChainedCall = operationBlockIndex > 0 && isCallBlock(nodeSubBlocks[operationBlockIndex - 1])
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 
             // enforce indent to children when there's a line break before the dot in any call in the chain (meaning that
             // the call chain following that call is indented)
             val enforceIndentToChildren = anyCallInCallChainIsWrapped(nodeSubBlocks[operationBlockIndex - 1])
 
+=======
+            val enforceIndentToChildren = isNonFirstChainedCall && hasLineBreakBefore(nodeSubBlocks[operationBlockIndex])
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
             val indentType = if (settings.kotlinCustomSettings.CONTINUATION_INDENT_FOR_CHAINED_CALLS) {
                 if (enforceIndentToChildren) Indent.Type.CONTINUATION else Indent.Type.CONTINUATION_WITHOUT_FIRST
             } else {
@@ -381,12 +450,16 @@ abstract class KotlinCommonBlock(
     }
 
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
     private fun buildSubBlock(
         child: ASTNode,
         alignmentStrategy: CommonAlignmentStrategy,
         wrappingStrategy: WrappingStrategy,
         overrideChildren: Sequence<ASTNode>? = null
     ): ASTBlock {
+=======
+    private fun buildSubBlock(child: ASTNode, alignmentStrategy: CommonAlignmentStrategy, wrappingStrategy: WrappingStrategy): ASTBlock {
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         val childWrap = wrappingStrategy(child)
 
         // Skip one sub-level for operators, so type of block node is an element type of operator
@@ -399,8 +472,12 @@ abstract class KotlinCommonBlock(
                     createChildIndent(child),
                     childWrap,
                     settings,
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
                     spacingBuilder,
                     overrideChildren
+=======
+                    spacingBuilder
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
                 )
             }
         }
@@ -412,6 +489,7 @@ abstract class KotlinCommonBlock(
         val childrenAlignmentStrategy = getChildrenAlignmentStrategy()
         val wrappingStrategy = getWrappingStrategy()
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         val childNodes = when {
             overrideChildren != null -> overrideChildren.asSequence()
             node.elementType == KtNodeTypes.BINARY_EXPRESSION -> {
@@ -451,6 +529,20 @@ abstract class KotlinCommonBlock(
         }
 
         return sequenceOf(buildSubBlock(node, childrenAlignmentStrategy, wrappingStrategy))
+=======
+        val childNodes = if (node.elementType == KtNodeTypes.BINARY_EXPRESSION) {
+            val binaryExpressionChildren = mutableListOf<ASTNode>()
+            collectBinaryExpressionChildren(node, binaryExpressionChildren)
+            binaryExpressionChildren.asSequence()
+        } else {
+            node.children()
+        }
+
+        return childNodes
+            .filter { it.textRange.length > 0 && it.elementType != TokenType.WHITE_SPACE }
+            .map { buildSubBlock(it, childrenAlignmentStrategy, wrappingStrategy) }
+            .toList()
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
     }
 
     private fun collectBinaryExpressionChildren(node: ASTNode, result: MutableList<ASTNode>) {
@@ -618,9 +710,15 @@ fun needWrapArgumentList(psi: PsiElement): Boolean {
     return args?.singleOrNull()?.getArgumentExpression() !is KtObjectLiteralExpression
 }
 
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 private fun hasLineBreakBefore(node: ASTNode): Boolean {
     val prevSibling = node.leaves(false)
         .dropWhile { it.psi is PsiComment }
+=======
+private fun hasLineBreakBefore(block: ASTBlock): Boolean {
+    val prevSibling = block.node.leaves(false)
+        .dropWhile { it.psi is PsiComment || it.elementType == KtTokens.RBRACE }
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         .firstOrNull()
     return prevSibling?.elementType == TokenType.WHITE_SPACE && prevSibling?.textContains('\n') == true
 }
@@ -700,10 +798,14 @@ private val INDENT_RULES = arrayOf(
 
     strategy("Indent for parts")
         .within(KtNodeTypes.PROPERTY, KtNodeTypes.FUN, KtNodeTypes.DESTRUCTURING_DECLARATION, KtNodeTypes.SECONDARY_CONSTRUCTOR)
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         .notForType(
             KtNodeTypes.BLOCK, FUN_KEYWORD, VAL_KEYWORD, VAR_KEYWORD, CONSTRUCTOR_KEYWORD, KtTokens.RPAR,
             KtTokens.EOL_COMMENT
         )
+=======
+        .notForType(KtNodeTypes.BLOCK, FUN_KEYWORD, VAL_KEYWORD, VAR_KEYWORD, CONSTRUCTOR_KEYWORD, KtTokens.RPAR)
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         .set(Indent.getContinuationWithoutFirstIndent()),
 
     strategy("Chained calls")
@@ -723,7 +825,10 @@ private val INDENT_RULES = arrayOf(
 
     strategy("Indices")
         .within(KtNodeTypes.INDICES)
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         .notForType(KtTokens.RBRACKET)
+=======
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
         .set(Indent.getContinuationIndent(false)),
 
     strategy("Binary expressions")
@@ -786,6 +891,7 @@ private val INDENT_RULES = arrayOf(
 
     strategy("Type aliases")
         .within(KtNodeTypes.TYPEALIAS)
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
         .notForType(
             KtTokens.TYPE_ALIAS_KEYWORD, KtTokens.EOL_COMMENT, KtNodeTypes.MODIFIER_LIST, KtTokens.BLOCK_COMMENT,
             KtTokens.DOC_COMMENT
@@ -796,6 +902,10 @@ private val INDENT_RULES = arrayOf(
         .within(KtNodeTypes.VALUE_PARAMETER)
         .forElement { node -> node.psi != null && node.psi == (node.psi.parent as? KtParameter)?.defaultValue }
         .continuationIf(KotlinCodeStyleSettings::CONTINUATION_INDENT_FOR_EXPRESSION_BODIES, indentFirst = true)
+=======
+        .notForType(KtTokens.TYPE_ALIAS_KEYWORD, KtTokens.EOL_COMMENT, KtNodeTypes.MODIFIER_LIST)
+        .set(Indent.getContinuationIndent())
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
 )
 
 

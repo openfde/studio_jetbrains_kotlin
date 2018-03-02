@@ -6,6 +6,7 @@
 7 					else -> <bold>null</bold>
 
 [NotNull Values]
+<<<<<<< HEAD   (ff3aea *TEMP* Build against AS 3.2 snapshot)
 5 	n > 0 -> <bold>"+"</bold>
 9 		return <bold>s</bold>
 4 			var <bold>s = when {</bold>
@@ -17,3 +18,15 @@
 4 				var s = <bold>when {</bold>
 6 					n < 0 -> <bold>"-"</bold>
 
+=======
+6 	n < 0 -> <bold>"-"</bold>
+9 		return <bold>s</bold>
+4 			var <bold>s = when {</bold>
+4 				var s = <bold>when {</bold>
+6 					n < 0 -> <bold>"-"</bold>
+5 	n > 0 -> <bold>"+"</bold>
+9 		return <bold>s</bold>
+4 			var <bold>s = when {</bold>
+4 				var s = <bold>when {</bold>
+5 					n > 0 -> <bold>"+"</bold>
+>>>>>>> BRANCH (144e7b Update intellij-core version for AS 3.1.0.5)
