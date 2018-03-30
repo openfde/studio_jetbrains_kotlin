@@ -12,8 +12,12 @@ dependencies {
     compile(project(":idea"))
     compile(project(":idea:idea-gradle"))
     compile(project(":plugins:android-extensions-compiler"))
+<<<<<<< HEAD   (e34fe7 Merge 1.2.31 and patches into studio-master-dev)
     compile(ideaPluginDeps("android", "android-common", "sdk-tools", "sdk-common", plugin = "android"))
     compile(ideaSdkDeps("android-base-common"))
+=======
+    compile(ideaPluginDeps("android", "android-common", "android-base-common", "sdk-tools", "sdk-common", plugin = "android"))
+>>>>>>> BRANCH (80a055 Idea version set to `181.2784.17` (first EAP))
     compile(ideaPluginDeps("Groovy", plugin = "Groovy"))
     compileOnly(project(":kotlin-android-extensions-runtime"))
 

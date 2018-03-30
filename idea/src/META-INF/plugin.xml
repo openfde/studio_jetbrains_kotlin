@@ -6,7 +6,11 @@
   <version>@snapshot@</version>
   <vendor url="http://www.jetbrains.com">JetBrains</vendor>
 
+<<<<<<< HEAD   (e34fe7 Merge 1.2.31 and patches into studio-master-dev)
   <idea-version since-build="173.4548.29" until-build="173.*"/>
+=======
+  <idea-version since-build="181.1" until-build="181.*"/>
+>>>>>>> BRANCH (80a055 Idea version set to `181.2784.17` (first EAP))
 
   <depends>com.intellij.modules.platform</depends>
 
