@@ -15,7 +15,23 @@ dependencies {
 
     compile(ideaSdkDeps("openapi", "idea"))
     compile(ideaPluginDeps("gradle-api", plugin = "gradle"))
+<<<<<<< HEAD   (e34fe7 Merge 1.2.31 and patches into studio-master-dev)
     compile(ideaPluginDeps("android", "android-common", "sdklib", "sdk-common", "sdk-tools", "layoutlib-api", plugin = "android"))
+=======
+    compile(
+        ideaPluginDeps(
+            "android",
+            "android-common",
+            "build-common",
+            "android-base-common",
+            "sdklib",
+            "sdk-common",
+            "sdk-tools",
+            "layoutlib-api",
+            plugin = "android"
+        )
+    )
+>>>>>>> BRANCH (80a055 Idea version set to `181.2784.17` (first EAP))
     compile(preloadedDeps("dx", subdir = "android-5.0/lib"))
     compile(ideaSdkDeps("android-base-common"))
 

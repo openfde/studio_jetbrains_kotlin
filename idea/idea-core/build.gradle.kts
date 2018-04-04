@@ -15,9 +15,15 @@ dependencies {
     compile(project(":idea:idea-jps-common"))
     compile(project(":plugins:android-extensions-compiler"))
     compile(ideaSdkCoreDeps("intellij-core", "util"))
+<<<<<<< HEAD   (e34fe7 Merge 1.2.31 and patches into studio-master-dev)
     compile(ideaSdkDeps("openapi", "idea"))
     compile(ideaPluginDeps("gradle-api", "gradle", plugin = "gradle"))
     compile(preloadedDeps("kotlinx-coroutines-core", "kotlinx-coroutines-jdk8"))
+=======
+    compile(ideaSdkDeps("openapi", "idea", "platform-api", "platform-impl", "java-api", "java-impl"))
+    compile(ideaPluginDeps("gradle-api", "gradle", plugin = "gradle"))
+    compile(ideaSdkDeps("kotlinx-coroutines-core", "kotlinx-coroutines-jdk8"))
+>>>>>>> BRANCH (80a055 Idea version set to `181.2784.17` (first EAP))
 }
 
 sourceSets {
