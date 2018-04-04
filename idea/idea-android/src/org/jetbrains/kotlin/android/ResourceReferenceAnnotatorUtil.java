@@ -25,7 +25,6 @@ import com.android.resources.ResourceType;
 import com.android.tools.idea.configurations.Configuration;
 import com.android.tools.idea.configurations.ConfigurationManager;
 import com.android.tools.idea.res.AppResourceRepository;
-import com.android.tools.idea.res.LocalResourceRepository;
 import com.android.tools.idea.res.ResourceHelper;
 import com.android.tools.idea.ui.resourcechooser.ColorPicker;
 import com.android.utils.XmlUtils;
@@ -69,7 +68,11 @@ import static com.android.SdkConstants.*;
  */
 public class ResourceReferenceAnnotatorUtil {
 
+<<<<<<< HEAD   (e34fe7 Merge 1.2.31 and patches into studio-master-dev)
     private static final int ICON_SIZE = 8;
+=======
+    public static final int ICON_SIZE = 8;
+>>>>>>> BRANCH (80a055 Idea version set to `181.2784.17` (first EAP))
 
     @Nullable
     public static File pickBitmapFromXml(@NotNull File file, @NotNull ResourceResolver resourceResolver, @NotNull Project project) {
@@ -147,7 +150,11 @@ public class ResourceReferenceAnnotatorUtil {
             }
             return items.get(0).getResourceValue(true);
         } else {
+<<<<<<< HEAD   (e34fe7 Merge 1.2.31 and patches into studio-master-dev)
             LocalResourceRepository appResources = AppResourceRepository.getOrCreateInstance(module);
+=======
+            AppResourceRepository appResources = AppResourceRepository.getOrCreateInstance(module);
+>>>>>>> BRANCH (80a055 Idea version set to `181.2784.17` (first EAP))
             if (appResources == null) {
                 return null;
             }

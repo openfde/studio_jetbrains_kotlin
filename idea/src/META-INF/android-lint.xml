@@ -1,5 +1,12 @@
 <idea-plugin>
     <extensions defaultExtensionNs="com.intellij">
         <externalAnnotator language="kotlin" implementationClass="org.jetbrains.android.inspections.lint.AndroidLintExternalAnnotator"/>
+<<<<<<< HEAD   (e34fe7 Merge 1.2.31 and patches into studio-master-dev)
+=======
+    </extensions>
+
+    <extensions defaultExtensionNs="org.jetbrains.uast">
+        <uastLanguagePlugin implementation="org.jetbrains.uast.kotlin.KotlinUastLanguagePlugin"/>
+>>>>>>> BRANCH (80a055 Idea version set to `181.2784.17` (first EAP))
     </extensions>
 </idea-plugin>
