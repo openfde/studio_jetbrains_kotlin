@@ -16,6 +16,7 @@
 
 package org.jetbrains.kotlin.android.synthetic
 
+import com.android.support.AndroidxName
 import org.jetbrains.kotlin.android.synthetic.res.ResourceIdentifier
 
 object AndroidConst {
@@ -46,9 +47,9 @@ object AndroidConst {
     val ACTIVITY_FQNAME = "android.app.Activity"
     val FRAGMENT_FQNAME = "android.app.Fragment"
     val DIALOG_FQNAME = "android.app.Dialog"
-    val SUPPORT_V4_PACKAGE = "android.support.v4"
-    val SUPPORT_FRAGMENT_FQNAME = "$SUPPORT_V4_PACKAGE.app.Fragment"
-    val SUPPORT_FRAGMENT_ACTIVITY_FQNAME = "$SUPPORT_V4_PACKAGE.app.FragmentActivity"
+    val SUPPORT_V4_PACKAGE = "android.support.v4.app."
+    val SUPPORT_FRAGMENT_FQNAME = AndroidxName.of(SUPPORT_V4_PACKAGE, "Fragment")
+    val SUPPORT_FRAGMENT_ACTIVITY_FQNAME = AndroidxName.of(SUPPORT_V4_PACKAGE, "FragmentActivity")
 
     val IGNORED_XML_WIDGET_TYPES = setOf("requestFocus", "merge", "tag", "check", "blink")
 
