@@ -11,6 +11,7 @@ dependencies {
     compile(project(":compiler:frontend.java"))
     compile(project(":compiler:backend"))
     compileOnly(project(":kotlin-android-extensions-runtime"))
+    compile(ideaSdkDeps("android-base-common"))
 
     testCompile(project(":compiler:util"))
     testCompile(project(":compiler:backend"))
@@ -21,6 +22,7 @@ dependencies {
     testCompile(commonDep("junit:junit"))
     testRuntime(ideaPluginDeps("idea-junit", "resources_en", plugin = "junit"))
     testCompile(project(":kotlin-android-extensions-runtime"))
+    testCompile(ideaSdkDeps("android-base-common"))
 }
 
 sourceSets {
