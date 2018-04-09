@@ -3,7 +3,7 @@
 
   <name>Kotlin</name>
   <description>Kotlin language support</description>
-  <version>@snapshot@</version>
+  <version>1.2.30-release-Studio3.2-1</version>
   <vendor url="http://www.jetbrains.com">JetBrains</vendor>
 
   <idea-version since-build="181.1" until-build="181.*"/>
