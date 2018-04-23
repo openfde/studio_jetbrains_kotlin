@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Raluca Sauciuc <ralucas@google.com>
+Verified+1: Raluca Sauciuc <ralucas@google.com>
+Submitted-by: Raluca Sauciuc <ralucas@google.com>
+Submitted-at: Mon, 23 Apr 2018 22:23:50 +0000
+Reviewed-on: https://android-review.googlesource.com/669119
+Project: platform/external/jetbrains/kotlin
+Branch: refs/heads/studio-master-dev
