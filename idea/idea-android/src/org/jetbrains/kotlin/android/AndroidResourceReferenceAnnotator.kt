@@ -20,7 +20,8 @@ import com.android.SdkConstants
 import com.android.resources.ResourceType.*
 import com.android.tools.idea.AndroidPsiUtils.ResourceReferenceType.FRAMEWORK
 import com.android.tools.idea.rendering.GutterIconRenderer
-import com.android.tools.idea.res.ResourceHelper
+import com.android.tools.idea.res.resolveColor
+import com.android.tools.idea.res.resolveDrawable
 import com.intellij.lang.annotation.AnnotationHolder
 import com.intellij.lang.annotation.Annotator
 import com.intellij.openapi.module.ModuleUtilCore
@@ -57,14 +58,14 @@ class AndroidResourceReferenceAnnotator : Annotator {
         val resourceResolver = configuration.resourceResolver ?: return
 
         if (resourceType == COLOR) {
-            val color = ResourceHelper.resolveColor(resourceResolver, resourceValue, element.project)
+            val color = resourceResolver.resolveColor(resourceValue, element.project)
             if (color != null) {
                 val annotation = holder.createInfoAnnotation(element, null)
                 annotation.gutterIconRenderer = ColorRenderer(element, color)
             }
         }
         else {
-            var file = ResourceHelper.resolveDrawable(resourceResolver, resourceValue, element.project)
+            var file = resourceResolver.resolveDrawable(resourceValue, element.project)
             if (file != null && file.path.endsWith(SdkConstants.DOT_XML)) {
                 file = pickBitmapFromXml(file, resourceResolver, element.project)
             }
