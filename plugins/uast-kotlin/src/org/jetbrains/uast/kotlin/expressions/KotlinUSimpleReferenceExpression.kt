@@ -97,11 +97,19 @@ open class KotlinUSimpleReferenceExpression(
     }
 
     class KotlinAccessorCallExpression(
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
             override val psi: KtElement,
             override val uastParent: KotlinUSimpleReferenceExpression,
             private val resolvedCall: ResolvedCall<*>,
             private val accessorDescriptor: DeclarationDescriptor,
             val setterValue: KtExpression?
+=======
+        override val psi: KtSimpleNameExpression,
+        override val uastParent: KotlinUSimpleReferenceExpression,
+        private val resolvedCall: ResolvedCall<*>,
+        private val accessorDescriptor: DeclarationDescriptor,
+        val setterValue: KtExpression?
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
     ) : UCallExpressionEx, JvmDeclarationUElement {
         override val methodName: String?
             get() = accessorDescriptor.name.asString()
@@ -126,8 +134,12 @@ open class KotlinUSimpleReferenceExpression(
             type.toPsiType(this, psi, boxed = true)
         }
 
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
         override val methodIdentifier: UIdentifier?
             get() = KotlinUIdentifier(uastParent.psi, this)
+=======
+        override val methodIdentifier: UIdentifier? by lazy { KotlinUIdentifier(psi.getReferencedNameElement(), this) }
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
 
         override val classReference: UReferenceExpression?
             get() = null

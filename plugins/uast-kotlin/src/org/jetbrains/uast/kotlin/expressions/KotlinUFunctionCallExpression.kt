@@ -73,8 +73,24 @@ class KotlinUFunctionCallExpression(
     }
 
     override val methodIdentifier by lz {
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
         val calleeExpression = psi.calleeExpression ?: return@lz null
         KotlinUIdentifier(calleeExpression, this)
+=======
+        val calleeExpression = psi.calleeExpression
+        when (calleeExpression) {
+            null -> null
+            is KtNameReferenceExpression ->
+                KotlinUIdentifier(calleeExpression.getReferencedNameElement(), this)
+            is KtConstructorDelegationReferenceExpression ->
+                KotlinUIdentifier(calleeExpression.firstChild ?: calleeExpression, this)
+            is KtConstructorCalleeExpression ->
+                KotlinUIdentifier(
+                    calleeExpression.constructorReferenceExpression?.getReferencedNameElement() ?: calleeExpression, this
+                )
+            else -> KotlinUIdentifier(calleeExpression, this)
+        }
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
     }
 
     override val valueArgumentCount: Int
@@ -101,7 +117,11 @@ class KotlinUFunctionCallExpression(
     }
 
     private fun createVarargsHolder(arguments: List<ValueArgument>, parent: UElement?): KotlinUExpressionList =
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
         KotlinUExpressionList(null, VARARGS, parent).apply {
+=======
+        KotlinUExpressionList(null, UastSpecialExpressionKind.VARARGS, parent).apply {
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
             expressions = arguments.map { KotlinConverter.convertOrEmpty(it.getArgumentExpression(), parent) }
         }
 
@@ -160,6 +180,9 @@ class KotlinUFunctionCallExpression(
     }
 
 }
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
 
 @Deprecated("will be replaced by one from uast api when it comes")
 val VARARGS = UastSpecialExpressionKind("varargs")
+=======
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)

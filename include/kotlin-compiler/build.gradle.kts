@@ -29,7 +29,11 @@ dependencies {
     fatJarContents(intellijDep()) { includeIntellijCoreJarDependencies(project, { !(it.startsWith("jdom") || it.startsWith("log4j")) }) }
     fatJarContents(intellijDep()) { includeJars("jna-platform") }
     fatJarContentsStripServices(intellijDep("jps-standalone")) { includeJars("jps-model") }
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
     fatJarContentsStripMetadata(intellijDep()) { includeJars("oro-2.0.8", "jdom", "log4j") }
+=======
+    fatJarContentsStripMetadata(intellijDep()) { includeJars("oro", "jdom", "log4j", rootProject = rootProject) }
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
 }
 
 val jar: Jar by tasks

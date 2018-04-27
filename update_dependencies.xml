@@ -1,5 +1,9 @@
 <project xmlns:if="ant:if" xmlns:unless="ant:unless" name="Update Dependencies" default="update">
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
     <!--as31 -> as32-->
+=======
+    <!--173 -> 181-->
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
     <import file="common.xml" optional="false"/>
 
     <property name="automerge_dummy" value="This property is used to trick git merge. Do not delete empty lines around."/>

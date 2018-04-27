@@ -24,7 +24,11 @@ import com.android.ide.common.resources.ResourceItem;
 import com.android.resources.ResourceType;
 import com.android.tools.idea.configurations.Configuration;
 import com.android.tools.idea.configurations.ConfigurationManager;
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
 import com.android.tools.idea.res.LocalResourceRepository;
+=======
+import com.android.tools.idea.res.AppResourceRepository;
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
 import com.android.tools.idea.res.ResourceHelper;
 import com.android.tools.idea.res.ResourceRepositoryManager;
 import com.android.tools.idea.ui.resourcechooser.ColorPicker;
@@ -69,7 +73,11 @@ import static com.android.SdkConstants.*;
  */
 public class ResourceReferenceAnnotatorUtil {
 
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
     private static final int ICON_SIZE = 8;
+=======
+    public static final int ICON_SIZE = 8;
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
 
     @Nullable
     public static File pickBitmapFromXml(@NotNull File file, @NotNull ResourceResolver resourceResolver, @NotNull Project project) {
@@ -147,11 +155,15 @@ public class ResourceReferenceAnnotatorUtil {
             }
             return items.get(0).getResourceValue();
         } else {
+<<<<<<< HEAD   (15cc33 Merge 1.2.41 into studio-master-dev)
             ResourceRepositoryManager repoManager = ResourceRepositoryManager.getOrCreateInstance(module);
             if (repoManager == null) {
                 return null;
             }
             LocalResourceRepository appResources = repoManager.getAppResources(true);
+=======
+            AppResourceRepository appResources = AppResourceRepository.getOrCreateInstance(module);
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
             if (appResources == null) {
                 return null;
             }
