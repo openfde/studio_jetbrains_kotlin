@@ -18,5 +18,13 @@ class KotlinUastIdentifiersTest : AbstractKotlinIdentifiersTest() {
     @Test
     fun testConstructors() = doTest("Constructors")
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+    @Test
+    fun testSimpleAnnotated() = doTest("SimpleAnnotated")
+
+    @Test
+    fun testAnonymous() = doTest("Anonymous")
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
 
 }
