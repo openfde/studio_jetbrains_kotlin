@@ -1,9 +1,19 @@
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 extra["versions.intellijSdk"] = "181.2784.17"
+=======
+extra["versions.intellijSdk"] = "181.4203.6"
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 extra["versions.androidBuildTools"] = "r23.0.1"
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 extra["versions.idea.NodeJS"] = "181.2784.17"
 extra["versions.androidStudioRelease"] = "3.2.0.9"
 extra["versions.androidStudioBuild"] = "181.4705630"
+=======
+extra["versions.idea.NodeJS"] = "181.3494.12"
+//extra["versions.androidStudioRelease"] = "3.1.0.5"
+//extra["versions.androidStudioBuild"] = "173.4506631"
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 
 val gradleJars = listOf(
     "gradle-api",
@@ -31,6 +41,7 @@ when (platform) {
         extra["versions.jar.kxml2"] = "2.3.0"
         extra["versions.jar.streamex"] = "0.6.5"
         extra["versions.jar.gson"] = "2.8.2"
+        extra["versions.jar.oro"] = "2.0.8"
         for (jar in gradleJars) {
             extra["versions.jar.$jar"] = "4.4"
         }

@@ -253,6 +253,10 @@ class ResourceFoldingBuilder : FoldingBuilderEx() {
     }
 
     private fun getAppResources(element: PsiElement): LocalResourceRepository? = ModuleUtilCore.findModuleForPsiElement(element)?.let {
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         ResourceRepositoryManager.getOrCreateInstance(it)?.getAppResources(false)
+=======
+        AppResourceRepository.findExistingInstance(it)
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     }
 }

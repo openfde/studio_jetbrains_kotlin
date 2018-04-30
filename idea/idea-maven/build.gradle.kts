@@ -16,15 +16,24 @@ dependencies {
     compile(project(":idea:idea-jvm"))
     compile(project(":idea:idea-jps-common"))
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     compileOnly(intellijDep()) { includeJars("openapi", "idea", "gson", "jdom", "java-api", "java-impl", "extensions", "util", rootProject = rootProject) }
+=======
+    compileOnly(intellijDep()) { includeJars("openapi", "idea", "platform-api", "platform-impl", "java-api", "java-impl", "gson", "jdom", "extensions", "util", rootProject = rootProject) }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     excludeInAndroidStudio(rootProject) { compileOnly(intellijPluginDep("maven")) { includeJars("maven", "maven-server-api") } }
 
     testCompile(projectTests(":idea"))
     testCompile(projectTests(":compiler:tests-common"))
     testCompile(projectTests(":idea:idea-test-framework"))
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     testCompileOnly(intellijDep()) { includeJars("openapi", "idea", "gson", "java-api", "java-impl", "idea_rt", rootProject = rootProject) }
     //testCompileOnly(intellijPluginDep("maven")) { includeJars("maven", "maven-server-api") }
+=======
+    testCompileOnly(intellijDep()) { includeJars("openapi", "platform-api", "platform-impl", "java-api", "java-impl", "idea", "gson", "idea_rt", rootProject = rootProject) }
+    testCompileOnly(intellijPluginDep("maven")) { includeJars("maven", "maven-server-api") }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 
     testRuntime(projectDist(":kotlin-reflect"))
     testRuntime(project(":idea:idea-jvm"))

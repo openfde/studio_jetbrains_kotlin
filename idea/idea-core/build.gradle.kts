@@ -19,7 +19,11 @@ dependencies {
     compile(commonDep("org.jetbrains.kotlinx", "kotlinx-coroutines-core")) { isTransitive = false }
     compile(commonDep("org.jetbrains.kotlinx", "kotlinx-coroutines-jdk8")) { isTransitive = false }
     compileOnly(intellijCoreDep()) { includeJars("intellij-core") }
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     compileOnly(intellijDep()) { includeJars("util", "openapi", "idea", "asm-all", "jdom", "annotations", "java-api", "java-impl", "trove4j", "guava", rootProject = rootProject) }
+=======
+    compileOnly(intellijDep()) { includeJars("util", "openapi", "platform-api", "platform-impl", "java-api", "java-impl", "idea", "asm-all", "jdom", "annotations", "trove4j", "guava", rootProject = rootProject) }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     compileOnly(intellijPluginDep("gradle")) { includeJars("gradle-api", "gradle", rootProject = rootProject) }
 }
 

@@ -21,9 +21,13 @@ dependencies {
     compile(androidDxJar())
 
     compileOnly(project(":kotlin-android-extensions-runtime"))
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     compileOnly(intellijDep()) { includeJars("openapi", "java-api", "java-impl", "idea", "extensions", "util", "guava", "android-base-common", rootProject = rootProject) }
+=======
+    compileOnly(intellijDep()) { includeJars("openapi", "java-api", "java-impl", "platform-api", "platform-impl", "idea", "extensions", "util", "guava", "android-base-common", rootProject = rootProject) }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     compileOnly(intellijPluginDep("android")) {
-        includeJars("android", "android-common", "sdk-common", "sdklib", "sdk-tools", "layoutlib-api")
+        includeJars("android", "android-common", "android-base-common", "sdk-common", "sdklib", "sdk-tools", "layoutlib-api", "lint-api-26.0.0", "lint-checks-26.0.0")
     }
 
     testCompile(projectDist(":kotlin-test:kotlin-test-jvm"))
@@ -37,9 +41,17 @@ dependencies {
 
     testCompile(intellijDep()) { includeJars("android-base-common", "gson", rootProject = rootProject) }
     testCompile(intellijPluginDep("properties"))
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     testCompileOnly(intellijDep()) { includeJars("java-api", "java-impl") }
+=======
+    testCompileOnly(intellijDep()) { includeJars("platform-api", "platform-impl", "java-api", "java-impl") }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     testCompileOnly(intellijPluginDep("android")) {
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         includeJars("android", "android-common", "build-common", "sdk-common", "sdklib", "sdk-tools", "layoutlib-api")
+=======
+        includeJars("android", "android-common", "android-base-common", "build-common", "sdk-common", "sdklib", "sdk-tools", "layoutlib-api")
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     }
 
     testRuntime(projectDist(":kotlin-reflect"))

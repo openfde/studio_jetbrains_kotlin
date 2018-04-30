@@ -13,7 +13,11 @@ dependencies {
     testCompile(project(":kotlin-test:kotlin-test-jvm"))
     testCompileOnly(project(":kotlin-reflect-api"))
     testCompile(commonDep("junit:junit"))
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     testCompileOnly(intellijDep()) { includeJars("openapi", "idea", "log4j", "java-api", "java-impl") }
+=======
+    testCompileOnly(intellijDep()) { includeJars("openapi", "platform-api", "platform-impl", "java-api", "java-impl", "idea", "log4j") }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 }
 
 sourceSets {

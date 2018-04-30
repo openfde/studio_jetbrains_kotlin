@@ -6,7 +6,11 @@
   <version>@snapshot@</version>
   <vendor url="http://www.jetbrains.com">JetBrains</vendor>
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
   <idea-version since-build="181.1" until-build="182.*"/>
+=======
+  <idea-version since-build="181.1" until-build="181.*"/>
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 
   <depends>com.intellij.modules.platform</depends>
 

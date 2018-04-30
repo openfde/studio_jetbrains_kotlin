@@ -14,17 +14,30 @@ dependencies {
 
     compile(project(":js:js.frontend"))
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     compileOnly(intellijDep()) { includeJars("openapi", "idea", "external-system-rt", "forms_rt", "java-api", "java-impl", "extensions", "jdom", "util") }
     compileOnly(intellijPluginDep("gradle")) { includeJars("gradle-api", "gradle", rootProject = rootProject) }
+=======
+    compileOnly(intellijDep()) { includeJars("openapi", "idea", "platform-api", "platform-impl", "java-api", "java-impl", "external-system-rt", "forms_rt", "extensions", "jdom", "util") }
+    compileOnly(intellijPluginDep("gradle")) { includeJars("gradle", "gradle-api", rootProject = rootProject) }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     compileOnly(intellijPluginDep("Groovy")) { includeJars("Groovy") }
     compileOnly(intellijPluginDep("junit")) { includeJars("idea-junit") }
 
     testCompile(projectTests(":idea"))
     testCompile(projectTests(":idea:idea-test-framework"))
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     testCompile(intellijPluginDep("gradle")) { includeJars("gradle-wrapper", "gradle-tooling-extension-impl", "gradle-api", "gradle", rootProject = rootProject) }
+=======
+    testCompile(intellijPluginDep("gradle")) { includeJars("gradle-wrapper", "gradle-api", "gradle-tooling-extension-impl", "gradle", rootProject = rootProject) }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     testCompileOnly(intellijPluginDep("Groovy")) { includeJars("Groovy") }
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     testCompileOnly(intellijDep()) { includeJars("java-api", "java-impl", "groovy-all", "idea_rt", rootProject = rootProject) }
+=======
+    testCompileOnly(intellijDep()) { includeJars("java-api", "java-impl", "platform-api", "platform-impl", "groovy-all", "idea_rt", rootProject = rootProject) }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 
     testRuntime(projectDist(":kotlin-reflect"))
     testRuntime(project(":idea:idea-jvm"))

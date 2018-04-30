@@ -18,5 +18,13 @@ class KotlinUastIdentifiersTest : AbstractKotlinIdentifiersTest() {
     @Test
     fun testConstructors() = doTest("Constructors")
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+    @Test
+    fun testSimpleAnnotated() = doTest("SimpleAnnotated")
+
+    @Test
+    fun testAnonymous() = doTest("Anonymous")
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 
 }

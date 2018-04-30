@@ -16,14 +16,26 @@
 
 package org.jetbrains.uast.kotlin.declarations
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+import com.intellij.openapi.application.ApplicationManager
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiFile
 import com.intellij.psi.PsiIdentifier
 import com.intellij.psi.PsiNameIdentifierOwner
 import com.intellij.psi.impl.source.tree.LeafPsiElement
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+import com.intellij.psi.util.parents
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 import org.jetbrains.kotlin.asJava.elements.KtLightIdentifier
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import org.jetbrains.kotlin.psi.KtElement
 import org.jetbrains.kotlin.psi.KtNamedDeclaration
+=======
+import org.jetbrains.kotlin.psi.*
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 import org.jetbrains.uast.UElement
 import org.jetbrains.uast.UIdentifier
 import org.jetbrains.uast.kotlin.unwrapFakeFileForLightClass
@@ -35,6 +47,7 @@ class UastLightIdentifier(lightOwner: PsiNameIdentifierOwner, ktDeclaration: KtN
 }
 
 class KotlinUIdentifier private constructor(
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     override val javaPsi: PsiIdentifier?,
     override val sourcePsi: PsiElement?,
     override val psi: PsiElement?,
@@ -48,5 +61,43 @@ class KotlinUIdentifier private constructor(
     override val uastParent: UElement? by lazy { givenParent ?: sourcePsi?.parent?.toUElement() }
 
     constructor(javaPsi: PsiIdentifier?, sourcePsi: PsiElement?, uastParent: UElement?) : this(javaPsi, sourcePsi, javaPsi, uastParent)
+=======
+    override val javaPsi: PsiElement?,
+    override val sourcePsi: PsiElement?,
+    override val psi: PsiElement?,
+    givenParent: UElement?
+) : UIdentifier(psi, givenParent) {
+
+    init {
+        if (ApplicationManager.getApplication().isUnitTestMode && !acceptableSourcePsi(sourcePsi))
+            throw AssertionError("sourcePsi should be physical leaf element but got $sourcePsi of (${sourcePsi?.javaClass})")
+    }
+
+    private fun acceptableSourcePsi(sourcePsi: PsiElement?): Boolean {
+        if (sourcePsi == null) return true
+        if (sourcePsi is LeafPsiElement) return true
+        if (sourcePsi is KtElement && sourcePsi.firstChild == null) return true
+        return false
+    }
+
+    override val uastParent: UElement? by lazy {
+        if (givenParent != null) return@lazy givenParent
+        val parent = sourcePsi?.parent ?: return@lazy null
+        getIdentifierParentForCall(parent) ?: parent.toUElement()
+    }
+
+    private fun getIdentifierParentForCall(parent: PsiElement): UElement? {
+        val parentParent = parent.parent
+        if (parentParent is KtCallElement && parentParent.calleeExpression == parent) { // method identifiers in calls
+            return parentParent.toUElement()
+        }
+        (parent.parents().take(3).find { it is KtTypeReference && it.parent is KtConstructorCalleeExpression })?.let {
+            return it.parent.parent.toUElement()
+        }
+        return null
+    }
+
+    constructor(javaPsi: PsiElement?, sourcePsi: PsiElement?, uastParent: UElement?) : this(javaPsi, sourcePsi, javaPsi, uastParent)
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     constructor(sourcePsi: PsiElement?, uastParent: UElement?) : this(null, sourcePsi, sourcePsi, uastParent)
 }

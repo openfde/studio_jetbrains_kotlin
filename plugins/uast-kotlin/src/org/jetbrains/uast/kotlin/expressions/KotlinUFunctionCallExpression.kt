@@ -73,8 +73,24 @@ class KotlinUFunctionCallExpression(
     }
 
     override val methodIdentifier by lz {
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         val calleeExpression = psi.calleeExpression ?: return@lz null
         KotlinUIdentifier(calleeExpression, this)
+=======
+        val calleeExpression = psi.calleeExpression
+        when (calleeExpression) {
+            null -> null
+            is KtNameReferenceExpression ->
+                KotlinUIdentifier(calleeExpression.getReferencedNameElement(), this)
+            is KtConstructorDelegationReferenceExpression ->
+                KotlinUIdentifier(calleeExpression.firstChild ?: calleeExpression, this)
+            is KtConstructorCalleeExpression ->
+                KotlinUIdentifier(
+                    calleeExpression.constructorReferenceExpression?.getReferencedNameElement() ?: calleeExpression, this
+                )
+            else -> KotlinUIdentifier(calleeExpression, this)
+        }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     }
 
     override val valueArgumentCount: Int
@@ -101,7 +117,11 @@ class KotlinUFunctionCallExpression(
     }
 
     private fun createVarargsHolder(arguments: List<ValueArgument>, parent: UElement?): KotlinUExpressionList =
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         KotlinUExpressionList(null, VARARGS, parent).apply {
+=======
+        KotlinUExpressionList(null, UastSpecialExpressionKind.VARARGS, parent).apply {
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
             expressions = arguments.map { KotlinConverter.convertOrEmpty(it.getArgumentExpression(), parent) }
         }
 
@@ -160,6 +180,9 @@ class KotlinUFunctionCallExpression(
     }
 
 }
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 
 @Deprecated("will be replaced by one from uast api when it comes")
 val VARARGS = UastSpecialExpressionKind("varargs")
+=======
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)

@@ -10,7 +10,11 @@ dependencies {
     compile(project(":compiler:frontend.java"))
     compile(project(":compiler:light-classes"))
     compile(project(":idea:idea-core"))
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     compileOnly(intellijDep()) { includeJars("openapi", "java-api", "java-impl", "idea", "util", "extensions", "asm-all") }
+=======
+    compileOnly(intellijDep()) { includeJars("openapi", "idea", "java-api", "java-impl", "platform-api", "platform-impl", "util", "extensions", "asm-all") }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 
     testCompile(projectDist(":kotlin-test:kotlin-test-jvm"))
     testCompile(projectTests(":compiler:tests-common"))
@@ -18,7 +22,11 @@ dependencies {
     testCompile(project(":compiler:util"))
     testCompile(project(":compiler:cli"))
     testCompile(projectTests(":idea:idea-test-framework"))
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     testCompileOnly(intellijDep()) { includeJars("idea_rt", "java-api", "java-impl") }
+=======
+    testCompileOnly(intellijDep()) { includeJars("java-api", "java-impl", "idea_rt") }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
 
     testRuntime(projectDist(":kotlin-reflect"))
     testRuntime(project(":idea:idea-android"))

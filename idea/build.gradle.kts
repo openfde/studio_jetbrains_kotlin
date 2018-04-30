@@ -42,7 +42,11 @@ dependencies {
 
     compileOnly(intellijCoreDep()) { includeJars("intellij-core") }
     compileOnly(intellijDep()) {
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         includeJars("annotations", "openapi", "idea", "velocity", "boot", "gson", "log4j", "asm-all", "java-api", "java-impl",
+=======
+        includeJars("annotations", "openapi", "platform-api", "platform-impl", "java-api", "java-impl", "idea", "velocity", "bootstrap", "gson", "log4j", "asm-all",
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
                     "swingx-core", "forms_rt", "util", "jdom", "trove4j", "guava", rootProject = rootProject)
     }
     compileOnly(commonDep("com.google.code.findbugs", "jsr305"))
@@ -85,9 +89,17 @@ dependencies {
     testCompile(intellijPluginDep("copyright"))
     testCompile(intellijPluginDep("properties"))
     testCompile(intellijPluginDep("java-i18n"))
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     testCompileOnly(intellijDep()) { includeJars("groovy-all", "java-api", "java-impl", "velocity", "gson", "idea_rt", "util", "log4j", rootProject = rootProject) }
+=======
+    testCompileOnly(intellijDep()) { includeJars("platform-api", "platform-impl", "java-api", "java-impl", "groovy-all", "velocity", "gson", "idea_rt", "util", "log4j", rootProject = rootProject) }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     testCompileOnly(commonDep("com.google.code.findbugs", "jsr305"))
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     testCompileOnly(intellijPluginDep("gradle")) { includeJars("gradle-tooling-extension-impl", "gradle-wrapper", rootProject = rootProject) }
+=======
+    testCompileOnly(intellijPluginDep("gradle")) { includeJars("gradle-api", "gradle-tooling-extension-impl", "gradle-wrapper", rootProject = rootProject) }
+>>>>>>> BRANCH (1c5c60 Discard test that doesn't compile)
     testCompileOnly(intellijPluginDep("Groovy")) { includeJars("Groovy") }
     //testCompileOnly(intellijPluginDep("maven")) { includeJars("maven", "maven-server-api") }
 
