@@ -102,6 +102,7 @@
         <highlighterExtension implementation="org.jetbrains.kotlin.android.AndroidHighlighterExtension"/>
     </extensions>
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     <extensions defaultExtensionNs="com.android.tools.idea">
         <npw.template.convertJavaToKotlinProvider implementation="org.jetbrains.kotlin.android.ConvertJavaToKotlinProviderImpl"/>
     </extensions>
@@ -112,6 +113,10 @@
 
     <extensions defaultExtensionNs="com.android.gradle.sync">
         <postSyncModuleSetupStep implementation="org.jetbrains.kotlin.android.configure.KotlinAndroidModuleSetupStep"/>
+=======
+    <extensions defaultExtensionNs="org.jetbrains.android">
+        <androidLintQuickFixProvider implementation="org.jetbrains.kotlin.android.quickfix.KotlinAndroidQuickFixProvider" />
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
     </extensions>
 
     <extensions defaultExtensionNs="org.jetbrains.kotlin.android.model">

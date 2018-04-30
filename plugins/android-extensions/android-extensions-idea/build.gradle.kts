@@ -17,9 +17,13 @@ dependencies {
     compile(project(":idea:idea-gradle"))
     compile(project(":plugins:android-extensions-compiler"))
     compileOnly(project(":kotlin-android-extensions-runtime"))
-    compileOnly(intellijPluginDep("android")) { includeJars("android", "android-common", "sdk-common", "sdk-tools") }
+    compileOnly(intellijPluginDep("android")) { includeJars("android", "android-common", "android-base-common", "sdk-common", "sdk-tools") }
     compileOnly(intellijPluginDep("Groovy")) { includeJars("Groovy") }
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     compileOnly(intellijDep()) { includeJars("extensions", "openapi", "util", "idea", "java-api", "android-base-common", rootProject = rootProject) }
+=======
+    compileOnly(intellijDep()) { includeJars("extensions", "openapi", "platform-api", "platform-impl", "java-api", "util", "idea", "android-base-common", rootProject = rootProject) }
+>>>>>>> BRANCH (12ba34 Android Extensions: Fix compatibility with Android Studio 3.)
 
     testCompile(project(":compiler:tests-common"))
     testCompile(project(":compiler:cli"))
@@ -34,7 +38,7 @@ dependencies {
     testRuntime(projectDist(":kotlin-reflect"))
     testCompile(intellijPluginDep("android")) { includeJars("android", "android-common", "sdk-common", "sdk-tools") }
     testCompile(intellijPluginDep("Groovy")) { includeJars("Groovy") }
-    testCompile(intellijDep()) { includeJars("extensions") }
+    testCompile(intellijDep()) { includeJars("platform-api", "platform-impl", "extensions") }
 
     testRuntime(project(":idea:idea-jvm"))
     testRuntime(project(":plugins:android-extensions-jps"))
