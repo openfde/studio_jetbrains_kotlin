@@ -591,7 +591,7 @@ fun jdkPathIfFound(version: String): String? {
 }
 
 fun jdkPath(version: String): String = jdkPathIfFound(version)
-        ?: throw GradleException ("Please set environment variable JDK_${version.replace(".", "")} to point to JDK $version installation")
+        ?: File(rootDir, "../../../prebuilts/studio/jdk/linux").canonicalPath
 
 fun Project.configureJvmProject(javaHome: String, javaVersion: String) {
     tasks.withType<JavaCompile> {

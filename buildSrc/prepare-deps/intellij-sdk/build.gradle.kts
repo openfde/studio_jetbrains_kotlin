@@ -44,11 +44,6 @@ val studioOs by lazy {
 }
 
 repositories {
-    if (androidStudioRelease != null) {
-        ivy {
-            artifactPattern("https://dl.google.com/dl/android/studio/ide-zips/$androidStudioRelease/[artifact]-[revision]-$studioOs.zip")
-        }
-    }
     maven { setUrl("$intellijRepo/$intellijReleaseType") }
     maven { setUrl("https://plugins.jetbrains.com/maven") }
     ivy {
@@ -73,7 +68,7 @@ val repoDir = customDepsRepoModulesDir
 
 dependencies {
     if (androidStudioRelease != null) {
-        intellij("google:android-studio-ide:$androidStudioBuild")
+        intellij(files("/usr/local/google/home/ralucas/source/studio-master-dev/tools/idea/out/studio/artifacts/android-studio-SNAPSHOT.win.zip"))
     } else {
         if (installIntellijCommunity) {
             intellij("com.jetbrains.intellij.idea:ideaIC:$intellijVersion")
