@@ -182,7 +182,7 @@ class GroovyBuildScriptManipulator(private val groovyScript: GroovyFile) : Gradl
         return kotlinBlock.parent
     }
 
-    private fun getGroovyDependencySnippet(artifactName: String) = "compile \"org.jetbrains.kotlin:$artifactName:\$kotlin_version\""
+    private fun getGroovyDependencySnippet(artifactName: String) = "implementation \"org.jetbrains.kotlin:$artifactName:\$kotlin_version\""
 
     private fun getApplyPluginDirective(pluginName: String) = "apply plugin: '$pluginName'"
 
