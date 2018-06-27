@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f2d5189_e6728e5b",
+        "filename": "idea/idea-android/src/org/jetbrains/kotlin/android/configure/KotlinAndroidGradleModuleConfigurator.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1078623
+      },
+      "writtenOn": "2018-06-27T22:46:05Z",
+      "side": 1,
+      "message": "e: idea/idea-android/src/org/jetbrains/kotlin/android/configure/KotlinAndroidGradleModuleConfigurator.kt: (74, 95): Unresolved reference: projectModified\ne: idea/idea-android/src/org/jetbrains/kotlin/android/configure/KotlinAndroidGradleModuleConfigurator.kt: (74, 112): No value passed for parameter \u0027p2\u0027",
+      "revId": "798c392a438c7e2b963cc4300e9947dadbc5872f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
