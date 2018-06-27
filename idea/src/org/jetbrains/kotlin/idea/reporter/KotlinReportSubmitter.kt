@@ -17,6 +17,7 @@
 package org.jetbrains.kotlin.idea.reporter
 
 import com.intellij.diagnostic.ITNReporter
+import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.diagnostic.IdeaLoggingEvent
 import com.intellij.openapi.diagnostic.SubmittedReportInfo
 import com.intellij.openapi.ui.Messages
@@ -24,7 +25,6 @@ import com.intellij.util.Consumer
 import org.jetbrains.kotlin.idea.KotlinPluginUpdater
 import org.jetbrains.kotlin.idea.KotlinPluginUtil
 import org.jetbrains.kotlin.idea.PluginUpdateStatus
-import org.jetbrains.kotlin.idea.actions.internal.KotlinInternalMode
 import java.awt.Component
 
 /**
@@ -36,12 +36,16 @@ class KotlinReportSubmitter : ITNReporter() {
 
     override fun showErrorInRelease(event: IdeaLoggingEvent): Boolean {
         val notificationEnabled = "disabled" != System.getProperty("kotlin.fatal.error.notification", "enabled")
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         return notificationEnabled && (!hasUpdate || KotlinInternalMode.enabled)
+=======
+        return notificationEnabled && (!hasUpdate || ApplicationManager.getApplication().isInternal)
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     }
 
     override fun submit(events: Array<IdeaLoggingEvent>, additionalInfo: String?, parentComponent: Component?, consumer: Consumer<SubmittedReportInfo>): Boolean {
         if (hasUpdate) {
-            if (KotlinInternalMode.enabled) {
+            if (ApplicationManager.getApplication().isInternal) {
                 return super.submit(events, additionalInfo, parentComponent, consumer)
             }
             return true
@@ -56,9 +60,15 @@ class KotlinReportSubmitter : ITNReporter() {
                 hasUpdate = true
                 if (parentComponent != null) {
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
                     if (KotlinInternalMode.enabled) {
                         super.submit(events, additionalInfo, parentComponent, consumer)
                     }
+=======
+                if (ApplicationManager.getApplication().isInternal) {
+                    super.submit(events, additionalInfo, parentComponent, consumer)
+                }
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 
                     val rc = Messages.showDialog(parentComponent,
                                                  "You're running Kotlin plugin version ${KotlinPluginUtil.getPluginVersion()}, " +

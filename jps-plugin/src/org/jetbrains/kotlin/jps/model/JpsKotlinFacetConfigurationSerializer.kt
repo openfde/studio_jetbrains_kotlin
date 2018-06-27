@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 /*
  * Copyright 2010-2016 JetBrains s.r.o.
  *
@@ -45,3 +46,5 @@ object JpsKotlinFacetConfigurationSerializer : JpsFacetConfigurationSerializer<J
         (extension as JpsKotlinFacetModuleExtension).settings.serializeFacetSettings(facetConfigurationTag)
     }
 }
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)

@@ -24,7 +24,6 @@ import com.intellij.openapi.externalSystem.model.task.ExternalSystemTaskType
 import com.intellij.openapi.externalSystem.util.ExternalSystemApiUtil
 import com.intellij.openapi.fileTypes.LanguageFileType
 import com.intellij.openapi.project.Project
-import com.intellij.openapi.vfs.VirtualFile
 import org.gradle.tooling.ProjectConnection
 import org.jetbrains.kotlin.idea.KotlinFileType
 import org.jetbrains.kotlin.idea.framework.GRADLE_SYSTEM_ID
@@ -33,6 +32,7 @@ import org.jetbrains.kotlin.lexer.KtTokens
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.psi.KtScript
 import org.jetbrains.kotlin.script.KotlinScriptDefinition
+import org.jetbrains.kotlin.script.KotlinScriptDefinitionFromAnnotatedTemplate
 import org.jetbrains.plugins.gradle.config.GradleSettingsListenerAdapter
 import org.jetbrains.plugins.gradle.service.execution.GradleExecutionHelper
 import org.jetbrains.plugins.gradle.settings.DistributionType
@@ -48,8 +48,13 @@ import kotlin.script.dependencies.Environment
 import kotlin.script.dependencies.ScriptContents
 import kotlin.script.experimental.dependencies.DependenciesResolver
 import kotlin.script.experimental.dependencies.DependenciesResolver.ResolveResult
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import kotlin.script.experimental.dependencies.ScriptDependencies
 import kotlin.script.experimental.dependencies.ScriptReport
+=======
+import kotlin.script.experimental.dependencies.ScriptReport
+import kotlin.script.experimental.location.ScriptExpectedLocation
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 import kotlin.script.templates.standard.ScriptTemplateWithArgs
 
 class GradleScriptDefinitionsContributor(private val project: Project) : ScriptDefinitionContributor {
@@ -206,7 +211,13 @@ class GradleScriptDefinitionsContributor(private val project: Project) : ScriptD
             templateClasspath,
             createEnvironment(gradleExeSettings),
             additionalResolverClasspath(gradleLibDir)
-        )
+        ).map {
+            // Expand scope for old gradle script definition
+            if (it is KotlinScriptDefinitionFromAnnotatedTemplate && !it.scriptExpectedLocations.contains(ScriptExpectedLocation.Project))
+                GradleKotlinScriptDefinitionFromAnnotatedTemplate(it)
+            else
+                it
+        }
     }
 
     fun reloadIfNeccessary() {
@@ -228,6 +239,7 @@ class GradleScriptDefinitionsContributor(private val project: Project) : ScriptD
         override val dependencyResolver: DependenciesResolver = ErrorScriptDependenciesResolver(message)
 
         override fun getScriptName(script: KtScript) =
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
             Name.identifier(script.containingKtFile.name.removeSuffix(".gradle.kts"))
 
         override fun isScript(fileName: String): Boolean =
@@ -248,6 +260,37 @@ class GradleScriptDefinitionsContributor(private val project: Project) : ScriptD
 
 internal class GradleSyncState {
     var isSyncInProgress: Boolean = false
+=======
+            Name.identifier(script.containingKtFile.name.removeSuffix(GradleConstants.KOTLIN_DSL_SCRIPT_EXTENSION))
+
+        override fun isScript(fileName: String): Boolean =
+            fileName.endsWith(GradleConstants.KOTLIN_DSL_SCRIPT_EXTENSION)
+
+        override fun toString(): String = "ErrorGradleScriptDefinition"
+    }
+
+    private class ErrorScriptDependenciesResolver(private val message: String? = null) : DependenciesResolver {
+        override fun resolve(scriptContents: ScriptContents, environment: Environment): ResolveResult {
+            val failureMessage = if (ReloadGradleTemplatesOnSync.gradleState.isSyncInProgress) {
+                "Highlighting is impossible during Gradle Import"
+            } else {
+                message ?: "Failed to load script definitions by ${GradleScriptDefinitionsContributor::class.java.name}"
+            }
+            return ResolveResult.Failure(ScriptReport(failureMessage, ScriptReport.Severity.FATAL))
+        }
+    }
+}
+
+internal class GradleSyncState {
+    var isSyncInProgress: Boolean = false
+}
+
+class GradleKotlinScriptDefinitionFromAnnotatedTemplate(
+    base: KotlinScriptDefinitionFromAnnotatedTemplate
+) : KotlinScriptDefinitionFromAnnotatedTemplate(base.template, base.environment, base.templateClasspath) {
+    override val scriptExpectedLocations: List<ScriptExpectedLocation>
+        get() = listOf(ScriptExpectedLocation.Project)
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 }
 
 class ReloadGradleTemplatesOnSync : ExternalSystemTaskNotificationListenerAdapter() {
@@ -255,7 +298,11 @@ class ReloadGradleTemplatesOnSync : ExternalSystemTaskNotificationListenerAdapte
         internal val gradleState = GradleSyncState()
     }
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     override fun onStart(id: ExternalSystemTaskId) {
+=======
+    override fun onStart(id: ExternalSystemTaskId, workingDir: String?) {
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         if (id.type == ExternalSystemTaskType.RESOLVE_PROJECT && id.projectSystemId == GRADLE_SYSTEM_ID) {
             gradleState.isSyncInProgress = true
         }
@@ -268,8 +315,6 @@ class ReloadGradleTemplatesOnSync : ExternalSystemTaskNotificationListenerAdapte
             val project = id.findProject() ?: return
             val gradleDefinitionsContributor = ScriptDefinitionContributor.find<GradleScriptDefinitionsContributor>(project)
             gradleDefinitionsContributor?.reloadIfNeccessary()
-
-            ServiceManager.getService(project, ScriptDependenciesUpdater::class.java).reloadModifiedScripts()
         }
     }
 }
@@ -324,19 +369,3 @@ fun topLevelSectionCodeTextTokens(script: CharSequence, sectionIdentifier: Strin
     TopLevelSectionTokensEnumerator(script, sectionIdentifier).asSequence()
         .filter { it.tokenType !in KtTokens.WHITE_SPACE_OR_COMMENT_BIT_SET }
         .map { it.tokenSequence }
-
-
-private const val KOTLIN_BUILD_FILE_SUFFIX = ".gradle.kts"
-
-class GradleScriptDefaultDependenciesProvider(
-    private val scriptDependenciesCache: ScriptDependenciesCache
-) : DefaultScriptDependenciesProvider {
-    override fun defaultDependenciesFor(scriptFile: VirtualFile): ScriptDependencies? {
-        if (!scriptFile.name.endsWith(KOTLIN_BUILD_FILE_SUFFIX)) return null
-
-        return previouslyAnalyzedScriptsCombinedDependencies().takeUnless { it.classpath.isEmpty() }
-    }
-
-    private fun previouslyAnalyzedScriptsCombinedDependencies() =
-        scriptDependenciesCache.combineDependencies { it.name.endsWith(KOTLIN_BUILD_FILE_SUFFIX) }
-}

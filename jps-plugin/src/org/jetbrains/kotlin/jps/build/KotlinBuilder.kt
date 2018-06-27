@@ -32,11 +32,15 @@ import org.jetbrains.jps.builders.java.JavaBuilderUtil
 import org.jetbrains.jps.builders.java.JavaSourceRootDescriptor
 import org.jetbrains.jps.incremental.*
 import org.jetbrains.jps.incremental.ModuleLevelBuilder.ExitCode.*
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import org.jetbrains.jps.incremental.Utils.*
 import org.jetbrains.jps.incremental.fs.CompilationRound
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 import org.jetbrains.jps.incremental.java.JavaBuilder
 import org.jetbrains.jps.incremental.messages.BuildMessage
 import org.jetbrains.jps.incremental.messages.CompilerMessage
+import org.jetbrains.jps.incremental.messages.ProgressMessage
 import org.jetbrains.jps.incremental.storage.BuildDataManager
 import org.jetbrains.jps.model.JpsProject
 import org.jetbrains.jps.model.java.JpsJavaClasspathKind
@@ -57,24 +61,36 @@ import org.jetbrains.kotlin.config.CompilerRunnerConstants.INTERNAL_ERROR_PREFIX
 import org.jetbrains.kotlin.daemon.common.isDaemonEnabled
 import org.jetbrains.kotlin.incremental.*
 import org.jetbrains.kotlin.incremental.components.LookupTracker
-import org.jetbrains.kotlin.jps.JpsKotlinCompilerSettings
-import org.jetbrains.kotlin.jps.build.JpsJsModuleUtils.getOutputMetaFile
+import org.jetbrains.kotlin.jps.model.kotlinCompilerArguments
 import org.jetbrains.kotlin.jps.incremental.*
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import org.jetbrains.kotlin.jps.productionOutputFilePath
 import org.jetbrains.kotlin.jps.testOutputFilePath
+=======
+import org.jetbrains.kotlin.jps.platforms.KotlinJsModuleBuildTarget
+import org.jetbrains.kotlin.jps.platforms.kotlinBuildTargets
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 import org.jetbrains.kotlin.load.kotlin.incremental.components.IncrementalCache
 import org.jetbrains.kotlin.load.kotlin.incremental.components.IncrementalCompilationComponents
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import org.jetbrains.kotlin.modules.TargetId
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.preloading.ClassCondition
 import org.jetbrains.kotlin.progress.CompilationCanceledException
 import org.jetbrains.kotlin.progress.CompilationCanceledStatus
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import org.jetbrains.kotlin.utils.*
 import org.jetbrains.kotlin.utils.addToStdlib.flattenTo
+=======
+import org.jetbrains.kotlin.utils.KotlinPaths
+import org.jetbrains.kotlin.utils.KotlinPathsFromHomeDir
+import org.jetbrains.kotlin.utils.PathUtil
+import org.jetbrains.kotlin.utils.keysToMap
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 import org.jetbrains.org.objectweb.asm.ClassReader
 import java.io.File
-import java.io.IOException
-import java.net.URI
 import java.util.*
 import kotlin.collections.HashSet
 
@@ -181,7 +197,11 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
 
         val incrementalCaches = getIncrementalCaches(chunk, context)
         val messageCollector = MessageCollectorAdapter(context)
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         val environment = createCompileEnvironment(incrementalCaches, LookupTracker.DO_NOTHING, context, messageCollector)
+=======
+        val environment = createCompileEnvironment(incrementalCaches, LookupTracker.DO_NOTHING, context, chunk, messageCollector)
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         if (environment == null) return
 
         val removedClasses = HashSet<String>()
@@ -218,7 +238,8 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
         val allVersions = cacheVersionsProvider.allVersions(targets)
         val actions = allVersions.map { it.checkVersion() }.toMutableSet()
 
-        if (!JpsUtils.isJsKotlinModule(chunk.representativeTarget())) {
+        val kotlinModuleBuilderTarget = context.kotlinBuildTargets[chunk.representativeTarget()]
+        if (kotlinModuleBuilderTarget !is KotlinJsModuleBuildTarget) {
             val args = compilerArgumentsForChunk(chunk)
             val currentBuildMetaInfo = JvmBuildMetaInfo(args)
 
@@ -279,7 +300,8 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
         dirtyFilesHolder: DirtyFilesHolder<JavaSourceRootDescriptor, ModuleBuildTarget>,
         outputConsumer: ModuleLevelBuilder.OutputConsumer
     ): ModuleLevelBuilder.ExitCode {
-        if (chunk.isDummy(context)) return NOTHING_DONE
+        if (chunk.isDummy(context))
+            return NOTHING_DONE
 
         val messageCollector = MessageCollectorAdapter(context)
         val fsOperations = FSOperationsHelper(context, chunk, LOG)
@@ -313,7 +335,8 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
         fsOperations: FSOperationsHelper
     ): ModuleLevelBuilder.ExitCode {
         // Workaround for Android Studio
-        if (!JavaBuilder.IS_ENABLED[context, true] && !JpsUtils.isJsKotlinModule(chunk.representativeTarget())) {
+        val isJsModule = context.kotlinBuildTargets[chunk.representativeTarget()] is KotlinJsModuleBuildTarget
+        if (!JavaBuilder.IS_ENABLED[context, true] && !isJsModule) {
             messageCollector.report(INFO, "Kotlin JPS plugin is disabled")
             return NOTHING_DONE
         }
@@ -349,7 +372,7 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
         val project = projectDescriptor.project
         val lookupTracker = getLookupTracker(project)
         val incrementalCaches = getIncrementalCaches(chunk, context)
-        val environment = createCompileEnvironment(incrementalCaches, lookupTracker, context, messageCollector) ?: return ABORT
+        val environment = createCompileEnvironment(incrementalCaches, lookupTracker, context, chunk, messageCollector) ?: return ABORT
 
         val commonArguments = compilerArgumentsForChunk(chunk).apply {
             reportOutputFiles = true
@@ -364,7 +387,11 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
         val start = System.nanoTime()
         val outputItemCollector = doCompileModuleChunk(
             allCompiledFiles, chunk, commonArguments, context, dirtyFilesHolder,
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
             environment, filesToCompile, incrementalCaches, project
+=======
+            environment, filesToCompile, incrementalCaches, fsOperations
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         )
 
         statisticsLogger.registerStatistic(chunk, System.nanoTime() - start)
@@ -381,7 +408,7 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
             LOG.info("Compiled successfully")
         }
 
-        val generatedFiles = getGeneratedFiles(chunk, environment.outputItemsCollector)
+        val generatedFiles = getGeneratedFiles(context, chunk, environment.outputItemsCollector)
 
         registerOutputItems(outputConsumer, generatedFiles)
         saveVersions(context, chunk, commonArguments)
@@ -395,9 +422,8 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
             rebuildAfterCacheVersionChanged.clean(target)
         }
 
-        if (JpsUtils.isJsKotlinModule(chunk.representativeTarget())) {
-            copyJsLibraryFilesIfNeeded(chunk)
-            return OK
+        chunk.targets.forEach {
+            context.kotlinBuildTargets[it]?.doAfterBuild()
         }
 
         updateJavaMappings(chunk, context, dirtyFilesHolder, filesToCompile, generatedFiles, incrementalCaches)
@@ -408,17 +434,24 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
 
         context.checkCanceled()
 
-        val changesCollector = ChangesCollector()
-        for ((target, files) in generatedFiles) {
-            updateIncrementalCache(files, incrementalCaches[target]!!, changesCollector, null)
-        }
-        updateLookupStorage(chunk, lookupTracker, dataManager, dirtyFilesHolder, filesToCompile)
+        environment.withProgressReporter { progress ->
+            progress.progress("performing incremental compilation analysis")
 
-        if (isChunkRebuilding) {
-            return OK
-        }
+            val changesCollector = ChangesCollector()
+            for ((target, files) in generatedFiles) {
+                updateIncrementalCache(files, incrementalCaches[target]!!, changesCollector, null)
+            }
+            updateLookupStorage(chunk, lookupTracker, dataManager, dirtyFilesHolder, filesToCompile)
 
-        changesCollector.processChangesUsingLookups(filesToCompile.values().toSet(), dataManager, fsOperations, incrementalCaches.values)
+            if (!isChunkRebuilding) {
+                changesCollector.processChangesUsingLookups(
+                    filesToCompile.values().toSet(),
+                    dataManager,
+                    fsOperations,
+                    incrementalCaches.values
+                )
+            }
+        }
 
         return OK
     }
@@ -504,7 +537,8 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
         val cacheVersionsProvider = CacheVersionProvider(dataManager.dataPaths)
         cacheVersionsProvider.allVersions(targets).forEach { it.saveIfNeeded() }
 
-        if (!JpsUtils.isJsKotlinModule(chunk.representativeTarget())) {
+        val isJsModule = context.kotlinBuildTargets[chunk.representativeTarget()] is KotlinJsModuleBuildTarget
+        if (!isJsModule) {
             val jvmBuildMetaInfo = JvmBuildMetaInfo(commonArguments)
             val serializedMetaInfo = JvmBuildMetaInfo.serializeToString(jvmBuildMetaInfo)
 
@@ -515,13 +549,29 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
     }
 
     private fun compilerArgumentsForChunk(chunk: ModuleChunk): CommonCompilerArguments =
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         JpsKotlinCompilerSettings.getCommonCompilerArguments(chunk.representativeTarget().module)
+=======
+        chunk.representativeTarget().module.kotlinCompilerArguments
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 
     private fun doCompileModuleChunk(
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         allCompiledFiles: MutableSet<File>, chunk: ModuleChunk, commonArguments: CommonCompilerArguments, context: CompileContext,
         dirtyFilesHolder: DirtyFilesHolder<JavaSourceRootDescriptor, ModuleBuildTarget>, environment: JpsCompilerEnvironment,
         filesToCompile: MultiMap<ModuleBuildTarget, File>, incrementalCaches: Map<ModuleBuildTarget, IncrementalJvmCache>,
         project: JpsProject
+=======
+        allCompiledFiles: MutableSet<File>,
+        chunk: ModuleChunk,
+        commonArguments: CommonCompilerArguments,
+        context: CompileContext,
+        dirtyFilesHolder: DirtyFilesHolder<JavaSourceRootDescriptor, ModuleBuildTarget>,
+        environment: JpsCompilerEnvironment,
+        filesToCompile: MultiMap<ModuleBuildTarget, File>,
+        incrementalCaches: Map<ModuleBuildTarget, IncrementalJvmCache>,
+        fsOperations: FSOperationsHelper
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     ): OutputItemsCollector? {
 
         val representativeTarget = chunk.representativeTarget()
@@ -543,11 +593,6 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
             LOG.debug("Plugin loaded: ${argumentProvider::class.java.simpleName}")
         }
 
-        if (JpsUtils.isJsKotlinModule(chunk.representativeTarget())) {
-            LOG.debug("Compiling to JS ${filesToCompile.values().size} files in ${filesToCompile.keySet().joinToString { it.presentableName }}")
-            return compileToJs(chunk, commonArguments, environment, project)
-        }
-
         if (IncrementalCompilation.isEnabled()) {
             for (target in chunk.targets) {
                 val cache = incrementalCaches[target]!!
@@ -556,20 +601,34 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
             }
         }
 
-        return compileToJvm(allCompiledFiles, chunk, commonArguments, context, dirtyFilesHolder, environment, filesToCompile)
+        val kotlinModuleBuilderTarget = context.kotlinBuildTargets[representativeTarget]
+        val isDoneSomething = kotlinModuleBuilderTarget?.compileModuleChunk(
+            allCompiledFiles, chunk, commonArguments, dirtyFilesHolder,
+            environment, filesToCompile, fsOperations
+        ) ?: false
+
+        return if (isDoneSomething) environment.outputItemsCollector else null
     }
 
     private fun createCompileEnvironment(
         incrementalCaches: Map<ModuleBuildTarget, IncrementalCache>,
         lookupTracker: LookupTracker,
         context: CompileContext,
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+        chunk: ModuleChunk,
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         messageCollector: MessageCollectorAdapter
     ): JpsCompilerEnvironment? {
         val compilerServices = with(Services.Builder()) {
             register(LookupTracker::class.java, lookupTracker)
             register(
                 IncrementalCompilationComponents::class.java,
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
                 IncrementalCompilationComponentsImpl(incrementalCaches.mapKeys { TargetId(it.key) })
+=======
+                IncrementalCompilationComponentsImpl(incrementalCaches.mapKeys { context.kotlinBuildTargets[it.key]!!.targetId })
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
             )
             register(CompilationCanceledStatus::class.java, object : CompilationCanceledStatus {
                 override fun checkCanceled() {
@@ -593,7 +652,12 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
             compilerServices,
             classesToLoadByParent,
             messageCollector,
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
             OutputItemsCollectorImpl()
+=======
+            OutputItemsCollectorImpl(),
+            ProgressReporterImpl(context, chunk)
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         )
     }
 
@@ -619,6 +683,10 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
     }
 
     private fun getGeneratedFiles(
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+        context: CompileContext,
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         chunk: ModuleChunk,
         outputItemCollector: OutputItemsCollectorImpl
     ): Map<ModuleBuildTarget, List<GeneratedFile>> {
@@ -626,8 +694,13 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
         val sourceToTarget = HashMap<File, ModuleBuildTarget>()
         if (chunk.targets.size > 1) {
             for (target in chunk.targets) {
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
                 for (file in KotlinSourceFileCollector.getAllKotlinSourceFiles(target)) {
                     sourceToTarget[file] = target
+=======
+                context.kotlinBuildTargets[target]?.sources?.forEach {
+                    sourceToTarget[it] = target
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
                 }
             }
         }
@@ -636,9 +709,13 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
         fun SimpleOutputItem.target() =
             sourceFiles.firstOrNull()?.let { sourceToTarget[it] } ?: chunk.targets.singleOrNull {
                 it.outputDir?.let {
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
                     outputFile.startsWith(
                         it
                     )
+=======
+                    outputFile.startsWith(it)
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
                 } ?: false
             } ?: representativeTarget
 
@@ -720,6 +797,7 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
         }
     }
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     // if null is returned, nothing was done
     private fun compileToJs(
         chunk: ModuleChunk,
@@ -860,6 +938,8 @@ class KotlinBuilder : ModuleLevelBuilder(BuilderCategory.SOURCE_PROCESSOR) {
 
         return environment.outputItemsCollector
     }
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 
     class MessageCollectorAdapter(private val context: CompileContext) : MessageCollector {
         private var hasErrors = false
@@ -1006,7 +1086,11 @@ private fun getDependenciesRecursively(module: JpsModule, kind: JpsJavaClasspath
 // TODO: investigate thread safety
 private val ALL_COMPILED_FILES_KEY = Key.create<MutableSet<File>>("_all_kotlin_compiled_files_")
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 private fun getAllCompiledFilesContainer(context: CompileContext): MutableSet<File> {
+=======
+fun getAllCompiledFilesContainer(context: CompileContext): MutableSet<File> {
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     var allCompiledFiles = ALL_COMPILED_FILES_KEY.get(context)
     if (allCompiledFiles == null) {
         allCompiledFiles = THashSet(FileUtil.FILE_HASHING_STRATEGY)
@@ -1018,14 +1102,23 @@ private fun getAllCompiledFilesContainer(context: CompileContext): MutableSet<Fi
 // TODO: investigate thread safety
 private val PROCESSED_TARGETS_WITH_REMOVED_FILES = Key.create<MutableSet<ModuleBuildTarget>>("_processed_targets_with_removed_files_")
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 private fun getProcessedTargetsWithRemovedFilesContainer(context: CompileContext): MutableSet<ModuleBuildTarget> {
     var set = PROCESSED_TARGETS_WITH_REMOVED_FILES.get(context)
     if (set == null) {
         set = HashSet()
         PROCESSED_TARGETS_WITH_REMOVED_FILES.set(context, set)
+=======
+val CompileContext.processedTargetsWithRemovedFilesContainer: MutableSet<ModuleBuildTarget>
+    get() {
+        var set = PROCESSED_TARGETS_WITH_REMOVED_FILES.get(this)
+        if (set == null) {
+            set = HashSet()
+            PROCESSED_TARGETS_WITH_REMOVED_FILES.set(this, set)
+        }
+        return set
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     }
-    return set
-}
 
 private fun hasKotlinDirtyOrRemovedFiles(
     dirtyFilesHolder: DirtyFilesHolder<JavaSourceRootDescriptor, ModuleBuildTarget>,

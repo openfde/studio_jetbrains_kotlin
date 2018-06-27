@@ -1,8 +1,15 @@
 // WITH_RUNTIME
 // WITH_COROUTINES
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import helpers.*
 import kotlin.coroutines.experimental.*
 import kotlin.coroutines.experimental.intrinsics.*
+=======
+// COMMON_COROUTINES_TEST
+import helpers.*
+import COROUTINES_PACKAGE.*
+import COROUTINES_PACKAGE.intrinsics.*
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 import kotlin.test.assertEquals
 
 suspend fun ArrayList<Int>.yield(v: Int): Unit = suspendCoroutineOrReturn { x ->

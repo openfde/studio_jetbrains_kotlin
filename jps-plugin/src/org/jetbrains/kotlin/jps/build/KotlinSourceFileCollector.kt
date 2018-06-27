@@ -23,6 +23,7 @@ import org.jetbrains.jps.builders.java.JavaSourceRootDescriptor
 import org.jetbrains.jps.incremental.ModuleBuildTarget
 import org.jetbrains.jps.model.java.JavaSourceRootProperties
 import org.jetbrains.jps.model.java.JavaSourceRootType
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import org.jetbrains.jps.model.java.JpsJavaExtensionService
 import org.jetbrains.jps.model.module.JpsModuleSourceRoot
 import org.jetbrains.jps.util.JpsPathUtil
@@ -72,6 +73,34 @@ object KotlinSourceFileCollector {
         val sourceRootType = if (target.isTests) JavaSourceRootType.TEST_SOURCE else JavaSourceRootType.SOURCE
         return target.module.getSourceRoots<JavaSourceRootProperties>(sourceRootType)
     }
+=======
+import org.jetbrains.jps.model.module.JpsModuleSourceRoot
+
+import java.io.File
+
+object KotlinSourceFileCollector {
+    // For incremental compilation
+    fun getDirtySourceFiles(dirtyFilesHolder: DirtyFilesHolder<JavaSourceRootDescriptor, ModuleBuildTarget>): MultiMap<ModuleBuildTarget, File> {
+        val result = MultiMap<ModuleBuildTarget, File>()
+
+        dirtyFilesHolder.processDirtyFiles { target, file, root ->
+            //TODO this is a workaround for bug in JPS: the latter erroneously calls process with invalid parameters
+            if (root.getTarget() == target && isKotlinSourceFile(file)) {
+                result.putValue(target, file)
+            }
+            true
+        }
+        return result
+    }
+
+    fun getRemovedKotlinFiles(
+        dirtyFilesHolder: DirtyFilesHolder<JavaSourceRootDescriptor, ModuleBuildTarget>,
+        target: ModuleBuildTarget
+    ): List<File> =
+        dirtyFilesHolder
+            .getRemovedFiles(target)
+            .mapNotNull { if (FileUtilRt.extensionEquals(it, "kt")) File(it) else null }
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 
     internal fun isKotlinSourceFile(file: File): Boolean {
         return FileUtilRt.extensionEquals(file.name, "kt")

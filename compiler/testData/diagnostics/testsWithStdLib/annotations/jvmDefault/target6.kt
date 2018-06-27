@@ -25,5 +25,9 @@ interface B {
     <!JVM_DEFAULT_IN_JVM6_TARGET!>@JvmDefault<!>
     var prop4: String
         get() = ""
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         set(value) {}
+=======
+        set(<!UNUSED_PARAMETER!>value<!>) {}
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 }

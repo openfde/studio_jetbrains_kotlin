@@ -14,7 +14,11 @@ sourceSets {
 }
 
 dependencies {
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     compile project(':kotlin-stdlib')
+=======
+    compile project(path: ':kotlin-stdlib', configuration: 'distJar')
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     compileOnly project(':core:descriptors')
     compileOnly project(':core:descriptors.jvm')
     compileOnly project(':core:deserialization')

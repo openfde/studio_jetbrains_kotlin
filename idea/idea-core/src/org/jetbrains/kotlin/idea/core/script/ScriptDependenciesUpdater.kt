@@ -18,36 +18,32 @@ package org.jetbrains.kotlin.idea.core.script
 
 import com.intellij.openapi.application.Application
 import com.intellij.openapi.application.ApplicationManager
-import com.intellij.openapi.components.ServiceManager
-import com.intellij.openapi.progress.ProgressIndicator
-import com.intellij.openapi.progress.Task
+import com.intellij.openapi.editor.EditorFactory
+import com.intellij.openapi.editor.event.DocumentEvent
+import com.intellij.openapi.editor.event.DocumentListener
+import com.intellij.openapi.fileEditor.FileDocumentManager
+import com.intellij.openapi.fileEditor.FileEditorManager
+import com.intellij.openapi.fileEditor.FileEditorManagerListener
 import com.intellij.openapi.project.Project
-import com.intellij.openapi.project.isProjectOrWorkspaceFile
-import com.intellij.openapi.roots.ProjectRootManager
-import com.intellij.openapi.roots.ex.ProjectRootManagerEx
-import com.intellij.openapi.util.EmptyRunnable
 import com.intellij.openapi.util.Key
 import com.intellij.openapi.vfs.VirtualFile
-import com.intellij.openapi.vfs.VirtualFileManager
-import com.intellij.openapi.vfs.newvfs.BulkFileListener
-import com.intellij.openapi.vfs.newvfs.events.VFileEvent
-import com.intellij.openapi.wm.WindowManager
-import com.intellij.openapi.wm.ex.StatusBarEx
-import com.intellij.openapi.wm.ex.WindowManagerEx
-import kotlinx.coroutines.experimental.CoroutineDispatcher
-import kotlinx.coroutines.experimental.asCoroutineDispatcher
-import kotlinx.coroutines.experimental.launch
+import com.intellij.psi.PsiManager
+import com.intellij.util.Alarm
 import org.jetbrains.annotations.TestOnly
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import org.jetbrains.kotlin.extensions.ProjectExtensionDescriptor
 import org.jetbrains.kotlin.idea.core.util.EDT
 import org.jetbrains.kotlin.idea.core.util.cancelOnDisposal
 import org.jetbrains.kotlin.idea.util.application.runWriteAction
+=======
+import org.jetbrains.kotlin.idea.KotlinFileType
+import org.jetbrains.kotlin.idea.core.script.dependencies.FromFileAttributeScriptDependenciesLoader
+import org.jetbrains.kotlin.idea.core.script.dependencies.ScriptDependenciesLoader
+import org.jetbrains.kotlin.psi.KtFile
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 import org.jetbrains.kotlin.psi.NotNullableUserDataProperty
-import org.jetbrains.kotlin.script.*
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.Executors
-import kotlin.script.experimental.dependencies.AsyncDependenciesResolver
-import kotlin.script.experimental.dependencies.DependenciesResolver
+import org.jetbrains.kotlin.script.ScriptDefinitionProvider
+import org.jetbrains.kotlin.script.findScriptDefinition
 import kotlin.script.experimental.dependencies.ScriptDependencies
 import kotlin.script.experimental.dependencies.ScriptReport
 
@@ -56,76 +52,46 @@ class ScriptDependenciesUpdater(
     private val cache: ScriptDependenciesCache,
     private val scriptDefinitionProvider: ScriptDefinitionProvider
 ) {
-    private val requests = ConcurrentHashMap<String, ModStampedRequest>()
-    private val contentLoader = ScriptContentLoader(project)
-    private val asyncUpdatesDispatcher = Executors.newFixedThreadPool(1).asCoroutineDispatcher()
-    private val legacyUpdatesDispatcher =
-        Executors.newFixedThreadPool(
-            (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
-        ).asCoroutineDispatcher()
-
-    private val modifiedScripts = mutableSetOf<VirtualFile>()
+    private val scriptsQueue = Alarm(Alarm.ThreadToUse.SWING_THREAD, project)
+    private val scriptChangesListenerDelay = 1400
 
     init {
-        listenToVfsChanges()
-    }
-
-    private class TimeStampedJob(val actualJob: Task.Backgroundable, val timeStamp: TimeStamp) {
-        fun stampBy(virtualFile: VirtualFile) = ModStampedRequest(virtualFile.modificationStamp, this)
-    }
-
-    private class ModStampedRequest(
-        val modificationStamp: Long,
-        val job: TimeStampedJob?
-    ) {
-        fun cancel() {
-            val actualJob = job?.actualJob ?: return
-            val frame = (WindowManager.getInstance() as? WindowManagerEx)?.findFrameFor(actualJob.project)
-            val statusBar = frame?.statusBar as? StatusBarEx ?: return
-            statusBar.backgroundProcesses.find { it.first == actualJob }?.second?.cancel()
-        }
+        listenForChangesInScripts()
     }
 
     fun getCurrentDependencies(file: VirtualFile): ScriptDependencies {
         cache[file]?.let { return it }
 
-        tryLoadingFromDisk(file)
-        performUpdate(file)
+        val scriptDef = scriptDefinitionProvider.findScriptDefinition(file) ?: return ScriptDependencies.Empty
+
+        FromFileAttributeScriptDependenciesLoader(file, scriptDef, project).updateDependencies()
+        ScriptDependenciesLoader.updateDependencies(file, scriptDef, project, shouldNotifyRootsChanged = false)
 
         return cache[file] ?: ScriptDependencies.Empty
     }
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     fun reloadModifiedScripts() {
         for (it in modifiedScripts.filter { cache[it] != null }) {
             performUpdate(it)
         }
         modifiedScripts.clear()
     }
+=======
+    private fun listenForChangesInScripts() {
+        project.messageBus.connect().subscribe(FileEditorManagerListener.FILE_EDITOR_MANAGER, object : FileEditorManagerListener {
+            override fun fileOpened(source: FileEditorManager, file: VirtualFile) {
+                if (file.fileType != KotlinFileType.INSTANCE) return
+                val scriptDef = scriptDefinitionProvider.findScriptDefinition(file) ?: return
+                val ktFile = PsiManager.getInstance(project).findFile(file) as? KtFile ?: return
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 
-    private fun tryLoadingFromDisk(file: VirtualFile): Boolean {
-        val deserializedDependencies = file.scriptDependencies ?: return false
-        saveToCache(deserializedDependencies, file)
-        return true
-    }
-
-    private fun saveToCache(deserialized: ScriptDependencies, file: VirtualFile) {
-        val rootsChanged = cache.hasNotCachedRoots(deserialized)
-        cache.save(file, deserialized)
-        if (rootsChanged) {
-            notifyRootsChanged()
-        }
-    }
-
-    fun requestUpdate(files: Iterable<VirtualFile>) {
-        files.forEach { file ->
-            if (!file.isValid) {
-                cache.delete(file)
-            } else if (cache[file] != null) { // only update dependencies for scripts that were touched recently
-                modifiedScripts.add(file)
+                if (!ScriptDefinitionsManager.getInstance(project).isInExpectedLocation(ktFile, scriptDef)) return
+                ScriptDependenciesLoader.updateDependencies(file, scriptDef, project, shouldNotifyRootsChanged = true)
             }
-        }
-    }
+        })
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     private fun performUpdate(file: VirtualFile) {
         val scriptDef = scriptDefinitionProvider.findScriptDefinition(file) ?: return
         when (scriptDef.dependencyResolver) {
@@ -135,7 +101,15 @@ class ScriptDependenciesUpdater(
             else -> updateSync(file, scriptDef)
         }
     }
+=======
+        EditorFactory.getInstance().eventMulticaster.addDocumentListener(object : DocumentListener {
+            override fun documentChanged(event: DocumentEvent) {
+                if (project.isDisposed) return
 
+                if (ApplicationManager.getApplication().isUnitTestMode && ApplicationManager.getApplication().isScriptDependenciesUpdaterDisabled == true) return
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
+
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     private fun updateAsync(
         file: VirtualFile,
         scriptDefinition: KotlinScriptDefinition
@@ -258,37 +232,38 @@ class ScriptDependenciesUpdater(
 
             override fun after(events: List<VFileEvent>) {
                 if (application.isUnitTestMode && application.isScriptDependenciesUpdaterDisabled == true) {
+=======
+                val document = event.document
+                val file = FileDocumentManager.getInstance().getFile(document)?.takeIf { it.isInLocalFileSystem } ?: return
+                if (!file.isValid) {
+                    cache.delete(file)
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
                     return
                 }
 
-                val modifiedScripts = events.mapNotNull {
-                    // The check is partly taken from the BuildManager.java
-                    it.file?.takeIf {
-                        // the isUnitTestMode check fixes ScriptConfigurationHighlighting & Navigation tests, since they are not trigger proper update mechanims
-                        // TODO: find out the reason, then consider to fix tests and remove this check
-                        (application.isUnitTestMode ||
-                                scriptDefinitionProvider.isScript(it.name) && projectFileIndex.isInContent(it)) && !isProjectOrWorkspaceFile(it)
-                    }
+                // only update dependencies for scripts that were touched recently
+                if (cache[file] == null) {
+                    return
                 }
-                requestUpdate(modifiedScripts)
+
+                val scriptDef = scriptDefinitionProvider.findScriptDefinition(file) ?: return
+                val ktFile = PsiManager.getInstance(project).findFile(file) as? KtFile ?: return
+
+                if (!ScriptDefinitionsManager.getInstance(project).isInExpectedLocation(ktFile, scriptDef)) return
+
+                scriptsQueue.cancelAllRequests()
+
+                scriptsQueue.addRequest(
+                    {
+                        FileDocumentManager.getInstance().saveDocument(document)
+                        ScriptDependenciesLoader.updateDependencies(file, scriptDef, project, shouldNotifyRootsChanged = true)
+                    },
+                    scriptChangesListenerDelay,
+                    true
+                )
             }
-        })
+        }, project.messageBus.connect())
     }
-
-    fun clear() {
-        cache.clear()
-        requests.clear()
-    }
-}
-
-private data class TimeStamp(private val stamp: Long) {
-    operator fun compareTo(other: TimeStamp) = this.stamp.compareTo(other.stamp)
-}
-
-private object TimeStamps {
-    private var current: Long = 0
-
-    fun next() = TimeStamp(current++)
 }
 
 @set: TestOnly
@@ -296,13 +271,3 @@ var Application.isScriptDependenciesUpdaterDisabled by NotNullableUserDataProper
     Key.create("SCRIPT_DEPENDENCIES_UPDATER_DISABLED"),
     false
 )
-
-interface DefaultScriptDependenciesProvider {
-    fun defaultDependenciesFor(scriptFile: VirtualFile): ScriptDependencies?
-
-    companion object : ProjectExtensionDescriptor<DefaultScriptDependenciesProvider>(
-        "org.jetbrains.kotlin.defaultScriptDependenciesProvider",
-        DefaultScriptDependenciesProvider::class.java
-    )
-
-}

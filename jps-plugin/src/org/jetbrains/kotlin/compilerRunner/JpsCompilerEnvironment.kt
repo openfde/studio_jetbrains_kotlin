@@ -26,7 +26,12 @@ class JpsCompilerEnvironment(
     services: Services,
     val classesToLoadByParent: ClassCondition,
     messageCollector: MessageCollector,
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     outputItemsCollector: OutputItemsCollectorImpl
+=======
+    outputItemsCollector: OutputItemsCollectorImpl,
+    val progressReporter: ProgressReporter
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 ) : CompilerEnvironment(services, messageCollector, outputItemsCollector) {
     override val outputItemsCollector: OutputItemsCollectorImpl
         get() = super.outputItemsCollector as OutputItemsCollectorImpl

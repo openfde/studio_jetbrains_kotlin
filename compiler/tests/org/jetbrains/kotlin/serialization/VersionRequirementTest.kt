@@ -26,12 +26,15 @@ import org.jetbrains.kotlin.descriptors.PackageViewDescriptor
 import org.jetbrains.kotlin.jvm.compiler.LoadDescriptorUtil
 import org.jetbrains.kotlin.metadata.ProtoBuf
 import org.jetbrains.kotlin.metadata.ProtoBuf.VersionRequirement.VersionKind.*
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+import org.jetbrains.kotlin.metadata.deserialization.VersionRequirement
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.resolve.lazy.JvmResolveUtil
 import org.jetbrains.kotlin.resolve.scopes.getDescriptorsFiltered
 import org.jetbrains.kotlin.serialization.deserialization.descriptors.DeserializedClassDescriptor
 import org.jetbrains.kotlin.serialization.deserialization.descriptors.DeserializedMemberDescriptor
-import org.jetbrains.kotlin.serialization.deserialization.descriptors.VersionRequirement
 import org.jetbrains.kotlin.test.ConfigurationKind
 import org.jetbrains.kotlin.test.KotlinTestUtils
 import org.jetbrains.kotlin.test.TestCaseWithTmpdir
@@ -56,7 +59,11 @@ class VersionRequirementTest : TestCaseWithTmpdir() {
                     languageVersionSettings = LanguageVersionSettingsImpl(
                         LanguageVersionSettingsImpl.DEFAULT.languageVersion,
                         LanguageVersionSettingsImpl.DEFAULT.apiVersion,
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
                         mapOf(AnalysisFlag.enableJvmDefault to true),
+=======
+                        mapOf(AnalysisFlag.jvmDefaultMode to JvmDefaultMode.ENABLE),
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
                         emptyMap()
                     )
                 },

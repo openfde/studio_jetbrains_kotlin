@@ -29,11 +29,16 @@ dependencies {
     fatJarContents(intellijDep()) { includeIntellijCoreJarDependencies(project, { !(it.startsWith("jdom") || it.startsWith("log4j")) }) }
     fatJarContents(intellijDep()) { includeJars("jna-platform") }
     fatJarContentsStripServices(intellijDep("jps-standalone")) { includeJars("jps-model") }
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     fatJarContentsStripMetadata(intellijDep()) { includeJars("oro-2.0.8", "jdom", "log4j") }
+=======
+    fatJarContentsStripMetadata(intellijDep()) { includeJars("oro", "jdom", "log4j", rootProject = rootProject) }
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 }
 
 val jar: Jar by tasks
 jar.apply {
+    dependsOn(fatJarContents)
     from(compile.filter { it.extension == "jar" }.map { zipTree(it) })
     from(fatJarContents.map { zipTree(it) })
     from(fatJarContentsStripServices.map { zipTree(it) }) { exclude("META-INF/services/**") }
