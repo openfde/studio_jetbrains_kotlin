@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 package org.jetbrains.kotlin.gradle.internal
 
 import com.intellij.openapi.util.io.FileUtil
@@ -130,3 +131,5 @@ open class KaptTask : ConventionTask(), CompilerArgumentAwareWithInput<K2JVMComp
         return if (Character.isDigit(rtVersion[0])) rtVersion else System.getProperty("java.version")
     }
 }
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)

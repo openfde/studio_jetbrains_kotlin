@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 <project name="Kotlin CI Steps" default="none">
     <import file="common.xml" optional="false"/>
     <property name="kotlin-home" value="${output}/kotlinc"/>
@@ -142,3 +143,5 @@
         <delete file="tmpAndroidStudio"/>
     </target>
 </project>
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)

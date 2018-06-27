@@ -24,10 +24,16 @@ import org.jetbrains.kotlin.name.NameUtils
 import org.jetbrains.kotlin.parsing.KotlinParserDefinition
 import org.jetbrains.kotlin.psi.KtScript
 import kotlin.reflect.KClass
+import kotlin.reflect.KType
 import kotlin.script.experimental.dependencies.DependenciesResolver
+import kotlin.script.experimental.location.ScriptExpectedLocation
 import kotlin.script.templates.standard.ScriptTemplateWithArgs
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 open class KotlinScriptDefinition(val template: KClass<out Any>) : UserDataHolderBase() {
+=======
+open class KotlinScriptDefinition(open val template: KClass<out Any>) : UserDataHolderBase() {
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 
     open val name: String = "Kotlin Script"
 
@@ -49,6 +55,16 @@ open class KotlinScriptDefinition(val template: KClass<out Any>) : UserDataHolde
 
     @Deprecated("temporary workaround for missing functionality, will be replaced by the new API soon")
     open val additionalCompilerArguments: Iterable<String>? = null
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+
+    open val scriptExpectedLocations: List<ScriptExpectedLocation> =
+        listOf(ScriptExpectedLocation.SourcesOnly, ScriptExpectedLocation.TestsOnly)
+
+    open val implicitReceivers: List<KType> get() = emptyList()
+
+    open val environmentVariables: List<Pair<String, KType>> get() = emptyList()
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 }
 
 object StandardScriptDefinition : KotlinScriptDefinition(ScriptTemplateWithArgs::class)

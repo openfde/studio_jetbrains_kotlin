@@ -69,17 +69,26 @@ fun ValueParameterDescriptor.hasDefaultValue(): Boolean {
     return DFS.ifAny(
         listOf(this),
         { current -> current.overriddenDescriptors.map(ValueParameterDescriptor::getOriginal) },
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         { it.declaresDefaultValue() || it.isActualParameterWithAnyExpectedDefault }
+=======
+        { it.declaresDefaultValue() || it.isActualParameterWithCorrespondingExpectedDefault }
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     )
 }
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 fun ValueParameterDescriptor.checkExpectedParameter(checker: (ValueParameterDescriptor) -> Boolean) : Boolean {
+=======
+private fun ValueParameterDescriptor.checkExpectedParameter(checker: (ValueParameterDescriptor) -> Boolean): Boolean {
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     val function = containingDeclaration
     if (function is FunctionDescriptor && function.isActual) {
         with(ExpectedActualResolver) {
             val expected = function.findCompatibleExpectedForActual(function.module).firstOrNull()
             return expected is FunctionDescriptor && checker(expected.valueParameters[index])
         }
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     }
     return false
 }
@@ -107,7 +116,36 @@ val ValueParameterDescriptor.isActualParameterWithAnyExpectedDefault: Boolean
 val ValueParameterDescriptor.isActualParameterWithCorrespondingExpectedDefault: Boolean
     get() {
         return checkExpectedParameter { it.declaresDefaultValue() }
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     }
+    return false
+}
+
+/**
+ * The following two properties describe two different situations.
+ *
+ * Consider hierarchy:
+ *
+ *     expect open class A { fun foo(p: Int = 1) }
+ *     expect open class B : A { fun foo(p: Int) }
+ *
+ *     actual open class A { actual fun foo(p: Int) }
+ *     actual open class B : A { actual fun foo(p: Int) }
+ *
+ * For parameter `p` of method `foo`:
+ * `isActualParameterWithAnyExpectedDefault` returns `true` for both actual A and B
+ * `isActualParameterWithCorrespondingExpectedDefault` returns `true` for actual A, but `false` for actual B because expect B declaration
+ *     doesn't have a default value
+ */
+val ValueParameterDescriptor.isActualParameterWithAnyExpectedDefault: Boolean
+    get() = checkExpectedParameter { it.hasDefaultValue() }
+
+/**
+ * @see isActualParameterWithAnyExpectedDefault
+ */
+val ValueParameterDescriptor.isActualParameterWithCorrespondingExpectedDefault: Boolean
+    get() = checkExpectedParameter { it.declaresDefaultValue() }
 
 private fun KotlinCallArgument.isArrayAssignedAsNamedArgumentInAnnotation(
     parameter: ParameterDescriptor,

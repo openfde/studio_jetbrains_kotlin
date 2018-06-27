@@ -1,4 +1,5 @@
-// "Specify type explicitly" "false"
+// "Specify type explicitly" "true"
+// SHOULD_BE_AVAILABLE_AFTER_EXECUTION
 // ACTION: Add getter
 // ACTION: Convert property to function
 // ACTION: Introduce backing property

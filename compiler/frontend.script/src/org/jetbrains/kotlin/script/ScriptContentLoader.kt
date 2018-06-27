@@ -17,7 +17,10 @@
 package org.jetbrains.kotlin.script
 
 import com.intellij.openapi.application.ApplicationManager
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import com.intellij.openapi.components.ServiceManager
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.psi.PsiFile
@@ -59,8 +62,8 @@ class ScriptContentLoader(private val project: Project) {
 
     class BasicScriptContents(virtualFile: VirtualFile, getAnnotations: () -> Iterable<Annotation>) : ScriptContents {
         override val file: File = File(virtualFile.path)
-        override val annotations: Iterable<Annotation> by lazy { getAnnotations() }
-        override val text: CharSequence? by lazy { virtualFile.inputStream.reader(charset = virtualFile.charset).readText() }
+        override val annotations: Iterable<Annotation> by lazy(LazyThreadSafetyMode.PUBLICATION) { getAnnotations() }
+        override val text: CharSequence? by lazy(LazyThreadSafetyMode.PUBLICATION) { virtualFile.inputStream.reader(charset = virtualFile.charset).readText() }
     }
 
     fun loadContentsAndResolveDependencies(
@@ -78,7 +81,10 @@ class ScriptContentLoader(private val project: Project) {
         catch (e: Throwable) {
             e.asResolveFailure(scriptDef)
         }
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         ServiceManager.getService(project, ScriptReportSink::class.java)?.attachReports(file, result.reports)
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         return result
     }
 

@@ -1,9 +1,11 @@
 // WITH_RUNTIME
 // WITH_COROUTINES
+// COMMON_COROUTINES_TEST
 import helpers.*
-import kotlin.coroutines.experimental.*
+import COROUTINES_PACKAGE.*
 import kotlin.test.assertEquals
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 @Suppress("DEPRECATION_ERROR")
 suspend fun suspendHereOld() =
     if (kotlin.coroutines.experimental.intrinsics.coroutineContext != EmptyCoroutineContext)
@@ -12,11 +14,15 @@ suspend fun suspendHereOld() =
         "OK"
 
 suspend fun suspendHereNew() =
+=======
+suspend fun suspendHere() =
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     if (coroutineContext != EmptyCoroutineContext)
         "${coroutineContext} != $EmptyCoroutineContext"
     else
         "OK"
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 @Suppress("DEPRECATION_ERROR")
 suspend fun multipleArgsOld(a: Any, b: Any, c: Any) =
     if (kotlin.coroutines.experimental.intrinsics.coroutineContext != EmptyCoroutineContext)
@@ -25,6 +31,9 @@ suspend fun multipleArgsOld(a: Any, b: Any, c: Any) =
         "OK"
 
 suspend fun multipleArgsNew(a: Any, b: Any, c: Any) =
+=======
+suspend fun multipleArgs(a: Any, b: Any, c: Any) =
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     if (coroutineContext != EmptyCoroutineContext)
         "${coroutineContext} != $EmptyCoroutineContext"
     else
@@ -52,15 +61,16 @@ fun builder(c: suspend () -> String): String {
 }
 
 fun box(): String {
-    var res = builder { suspendHereOld() }
+    var res = builder { suspendHere() }
     if (res != "OK") {
         return "fail 1 $res"
     }
-    res = builder { multipleArgsOld(1, 1, 1) }
+    res = builder { multipleArgs(1, 1, 1) }
     if (res != "OK") {
         return "fail 2 $res"
     }
     res = builder {
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
         @Suppress("DEPRECATION_ERROR")
         if (kotlin.coroutines.experimental.intrinsics.coroutineContext != EmptyCoroutineContext)
             "${kotlin.coroutines.experimental.intrinsics.coroutineContext} != $EmptyCoroutineContext"
@@ -79,13 +89,15 @@ fun box(): String {
         return "fail 5 $res"
     }
     res = builder {
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         if (coroutineContext != EmptyCoroutineContext)
             "${coroutineContext} != $EmptyCoroutineContext"
         else
             "OK"
     }
     if (res != "OK") {
-        return "fail 6 $res"
+        return "fail 3 $res"
     }
 
     return "OK"

@@ -199,7 +199,11 @@ class DebuggerClassNameProvider(
 
                         if (typeForAnonymousClass == null) {
                             val parentText = runReadAction { getRelevantElement(element.parent)?.text } ?: "<parent was null>"
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
                             LOG.error("Can not get type for ${element.text}, parent: $parentText")
+=======
+                            LOG.error("Can not get type for ${runReadAction { element.text }}, parent: $parentText")
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
                             classNamesOfContainingDeclaration
                         } else {
                             classNamesOfContainingDeclaration + ComputedClassNames.Cached(typeForAnonymousClass.internalName.toJdiName())

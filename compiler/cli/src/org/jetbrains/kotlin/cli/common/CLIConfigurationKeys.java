@@ -27,8 +27,13 @@ public class CLIConfigurationKeys {
             CompilerConfigurationKey.create("message collector");
     public static final CompilerConfigurationKey<Boolean> ALLOW_KOTLIN_PACKAGE =
             CompilerConfigurationKey.create("allow kotlin package");
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     public static final CompilerConfigurationKey<Boolean> REPORT_PERF =
             CompilerConfigurationKey.create("report performance information");
+=======
+    public static final CompilerConfigurationKey<CommonCompilerPerformanceManager> PERF_MANAGER =
+            CompilerConfigurationKey.create("performance manager");
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 
     // Used in Eclipse plugin (see KotlinCLICompiler)
     public static final CompilerConfigurationKey<String> INTELLIJ_PLUGIN_ROOT =

@@ -16,6 +16,7 @@ import org.jetbrains.kotlin.idea.caches.resolve.resolveToCall
 import org.jetbrains.kotlin.idea.references.mainReference
 import org.jetbrains.kotlin.psi.*
 import org.jetbrains.kotlin.psi.psiUtil.getStrictParentOfType
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 
 class RedundantCompanionReferenceInspection : AbstractKotlinInspection() {
     override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean): PsiElementVisitor {
@@ -32,6 +33,25 @@ class RedundantCompanionReferenceInspection : AbstractKotlinInspection() {
             if (grandParent != null) {
                 val grandParentDescriptor = grandParent.resolveToCall()?.resultingDescriptor ?: return
                 if (grandParentDescriptor is ConstructorDescriptor) return
+=======
+import org.jetbrains.kotlin.resolve.calls.util.FakeCallableDescriptorForObject
+
+class RedundantCompanionReferenceInspection : AbstractKotlinInspection() {
+    override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean): PsiElementVisitor {
+        return referenceExpressionVisitor(fun(expression) {
+            val parent = expression.parent as? KtDotQualifiedExpression ?: return
+            if (expression == parent.selectorExpression && parent.parent !is KtDotQualifiedExpression) return
+            if (parent.getStrictParentOfType<KtImportDirective>() != null) return
+
+            val objectDeclaration = expression.mainReference.resolve() as? KtObjectDeclaration ?: return
+            if (!objectDeclaration.isCompanion()) return
+            if (expression.text != objectDeclaration.name) return
+
+            val grandParent = parent.parent as? KtQualifiedExpression
+            if (grandParent != null) {
+                val grandParentDescriptor = grandParent.resolveToCall()?.resultingDescriptor ?: return
+                if (grandParentDescriptor is ConstructorDescriptor || grandParentDescriptor is FakeCallableDescriptorForObject) return
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
             }
 
             holder.registerProblem(

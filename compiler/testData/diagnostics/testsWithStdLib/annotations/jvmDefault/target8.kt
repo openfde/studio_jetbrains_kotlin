@@ -1,5 +1,6 @@
 // !API_VERSION: 1.3
 // !JVM_TARGET: 1.8
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 // !ENABLE_JVM_DEFAULT
 interface B {
 
@@ -27,4 +28,33 @@ interface B {
     var prop4: String
         get() = ""
         set(value) {}
+=======
+// !JVM_DEFAULT_MODE: enable
+interface B {
+
+    @JvmDefault
+    fun test() {}
+
+    @JvmDefault
+    abstract fun test2(s: String = "")
+
+    @JvmDefault
+    abstract fun test3()
+
+
+    @JvmDefault
+    abstract val prop: String
+
+    @JvmDefault
+    abstract val prop2: String
+
+    @JvmDefault
+    val prop3: String
+        get() = ""
+
+    @JvmDefault
+    var prop4: String
+        get() = ""
+        set(<!UNUSED_PARAMETER!>value<!>) {}
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
 }

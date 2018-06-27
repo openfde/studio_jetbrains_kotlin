@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 description = 'Kotlin Standard Library'
 
 apply plugin: 'kotlin'
@@ -171,3 +172,5 @@ compileExperimentalKotlin {
 compileJava9Sources(project, 'kotlin.stdlib', [sourceSets.builtins.output, sourceSets.main.output])
 
 kotlin.experimental.coroutines 'enable'
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)

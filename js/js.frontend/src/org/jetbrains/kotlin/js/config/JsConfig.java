@@ -87,7 +87,9 @@ public class JsConfig {
             @Nullable List<JsModuleDescriptor<KotlinJavaScriptLibraryParts>> metadataCache,
             @Nullable Set<String> librariesToSkip) {
         this.project = project;
-        this.configuration = configuration;
+        this.configuration = configuration.copy();
+        CommonConfigurationKeysKt.setLanguageVersionSettings(this.configuration, new ReleaseCoroutinesDisabledLanguageVersionSettings(
+                CommonConfigurationKeysKt.getLanguageVersionSettings(this.configuration)));
         this.metadataCache = metadataCache;
         this.librariesToSkip = librariesToSkip;
     }
@@ -203,6 +205,8 @@ public class JsConfig {
                 continue;
             }
 
+            Set<String> moduleNames = new LinkedHashSet<>();
+
             for (KotlinJavascriptMetadata metadata : metadataList) {
                 if (!metadata.getVersion().isCompatible() && !skipMetadataVersionCheck) {
                     report.error("File '" + path + "' was compiled with an incompatible version of Kotlin. " +
@@ -210,11 +214,23 @@ public class JsConfig {
                                  ", expected version is " + JsMetadataVersion.INSTANCE);
                     return true;
                 }
-                if (!modules.add(metadata.getModuleName())) {
-                    report.warning("Module \"" + metadata.getModuleName() + "\" is defined in more than one file");
+
+                moduleNames.add(metadata.getModuleName());
+            }
+
+            for (String moduleName : moduleNames) {
+                if (!modules.add(moduleName)) {
+                    report.warning("Module \"" + moduleName + "\" is defined in more than one file");
                 }
             }
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+            if (modules.contains(getModuleId())) {
+                report.warning("Module \"" + getModuleId() + "\" depends on module with the same name");
+            }
+
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
             Set<String> friendLibsSet = new HashSet<>(getFriends());
             metadata.addAll(metadataList);
             if (friendLibsSet.contains(path)){
@@ -229,9 +245,12 @@ public class JsConfig {
     @NotNull
     public List<JsModuleDescriptor<ModuleDescriptorImpl>> getModuleDescriptors() {
         init();
-        if (moduleDescriptors != null) return moduleDescriptors;
+        return moduleDescriptors;
+    }
 
-        moduleDescriptors = new SmartList<>();
+    @NotNull
+    private List<JsModuleDescriptor<ModuleDescriptorImpl>> createModuleDescriptors() {
+        List<JsModuleDescriptor<ModuleDescriptorImpl>> moduleDescriptors = new SmartList<>();
         List<ModuleDescriptorImpl> kotlinModuleDescriptors = new ArrayList<>();
         for (KotlinJavascriptMetadata metadataEntry : metadata) {
             JsModuleDescriptor<ModuleDescriptorImpl> descriptor = createModuleDescriptor(metadataEntry);
@@ -274,9 +293,12 @@ public class JsConfig {
     @NotNull
     public List<JsModuleDescriptor<ModuleDescriptorImpl>> getFriendModuleDescriptors() {
         init();
-        if (friendModuleDescriptors != null) return friendModuleDescriptors;
+        return friendModuleDescriptors;
+    }
 
-        friendModuleDescriptors = new SmartList<>();
+    @NotNull
+    private List<JsModuleDescriptor<ModuleDescriptorImpl>> createFriendModuleDescriptors() {
+        List<JsModuleDescriptor<ModuleDescriptorImpl>> friendModuleDescriptors = new SmartList<>();
         for (KotlinJavascriptMetadata metadataEntry : friends) {
             JsModuleDescriptor<ModuleDescriptorImpl> descriptor = createModuleDescriptor(metadataEntry);
             friendModuleDescriptors.add(descriptor);
@@ -287,7 +309,11 @@ public class JsConfig {
         return friendModuleDescriptors;
     }
 
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
     private void init() {
+=======
+    public void init() {
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         if (!initialized) {
             JsConfig.Reporter reporter = new Reporter() {
                 @Override
@@ -298,6 +324,17 @@ public class JsConfig {
 
             checkLibFilesAndReportErrors(reporter);
         }
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
+=======
+
+        if (moduleDescriptors == null) {
+            moduleDescriptors = createModuleDescriptors();
+        }
+
+        if (friendModuleDescriptors == null) {
+            friendModuleDescriptors = createFriendModuleDescriptors();
+        }
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
     }
 
     private final IdentityHashMap<KotlinJavascriptMetadata, JsModuleDescriptor<ModuleDescriptorImpl>> factoryMap = new IdentityHashMap<>();

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 /*
  * Copyright 2010-2015 JetBrains s.r.o.
  *
@@ -92,3 +93,5 @@ val JpsModule.hasProductionSourceRoot
 
 val JpsModule.hasTestSourceRoot
     get() = sourceRoots.any { it.rootType == JavaSourceRootType.TEST_SOURCE }
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)

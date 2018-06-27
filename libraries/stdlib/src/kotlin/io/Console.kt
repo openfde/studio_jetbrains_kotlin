@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 @file:JvmVersion
 @file:JvmName("ConsoleKt")
 
@@ -215,3 +216,5 @@ private fun CharBuffer.dequeue(): Char {
     flip()
     return get().also { compact() }
 }
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)

@@ -7,6 +7,7 @@ package org.jetbrains.kotlin.incremental.parsing
 
 import com.intellij.openapi.util.io.FileUtil
 import com.intellij.testFramework.UsefulTestCase
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -33,6 +34,87 @@ class ClassesFqNamesTest {
                 package test
 
                 class Foo""".trimIndent()
+=======
+import org.jetbrains.kotlin.test.testFramework.KtUsefulTestCase
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import java.io.File
+
+class ClassesFqNamesTest : KtUsefulTestCase() {
+    private lateinit var workingDir: File
+
+    @Before
+    override fun setUp() {
+        super.setUp()
+        workingDir = FileUtil.createTempDirectory("ClassesFqNamesTest", null)
+    }
+
+    @After
+    override fun tearDown() {
+        workingDir.deleteRecursively()
+        super.tearDown()
+    }
+
+    @Test
+    fun testSingleClass() {
+        doTest(
+            setOf("test.Foo"),
+            """
+                package test
+
+                class Foo""".trimIndent()
+        )
+    }
+
+    @Test
+    fun testComplexPackage() {
+        doTest(
+            setOf("foo.bar.юникод.Foo"),
+            """
+                // package simpleComment
+                package foo . bar . `юникод`
+                /*
+                    package multiLineComment
+                */
+
+                class Foo""".trimIndent()
+        )
+    }
+
+    @Test
+    fun testDifferentTypeOfClasses() {
+        doTest(
+            setOf("test.C", "test.I", "test.O", "test.E", "test.A"),
+            """
+                package test
+
+                class C
+                interface I
+                object O
+                enum class E
+                annotation class A
+                typealias T""".trimIndent()
+        )
+    }
+
+    @Test
+    fun testLocalClass() {
+        doTest(
+            setOf("test.Foo"),
+            """
+                package test
+
+                fun f() {
+                    class Fizz
+                }
+
+                class Foo {
+                    fun m() {
+                        class Buzz
+                    }
+                }""".trimIndent()
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
         )
     }
 

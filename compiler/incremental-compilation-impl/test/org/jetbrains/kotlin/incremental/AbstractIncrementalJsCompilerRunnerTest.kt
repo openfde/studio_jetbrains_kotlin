@@ -37,7 +37,11 @@ abstract class AbstractIncrementalJsCompilerRunnerTest : AbstractIncrementalComp
     override fun createCompilerArguments(destinationDir: File, testDir: File): K2JSCompilerArguments =
             K2JSCompilerArguments().apply {
                 outputFile = File(destinationDir, "${testDir.name}.js").path
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
                 sourceMap = false
+=======
+                sourceMap = true
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
                 metaInfo = true
             }
 }

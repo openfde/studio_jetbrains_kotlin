@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
 /*
  * Copyright 2010-2017 JetBrains s.r.o.
  *
@@ -42,3 +43,5 @@ abstract class BaseJpsCompilerSettingsSerializer<T : Any>(
     override fun saveExtension(project: JpsProject, componentTag: Element) {
     }
 }
+=======
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)

@@ -56,7 +56,11 @@ class UnimplementedKotlinInterfaceMemberAnnotator : Annotator {
         val signaturesVisibleThroughKotlinSuperClass = kotlinSuperClass?.visibleSignatures ?: emptyList()
         return signaturesFromKotlinInterfaces.firstOrNull {
             it !in signaturesVisibleThroughKotlinSuperClass &&
+<<<<<<< HEAD   (757f76 Merge 1.2.41 into studio-master-dev)
                     it.method.annotations.none { annotation ->
+=======
+                    it.method.modifierList.annotations.none { annotation ->
+>>>>>>> BRANCH (a41469 Allow plugin installation on Android Studio 3.2 Beta 1)
                         annotation.qualifiedName == JVM_DEFAULT_FQ_NAME.asString()
                     }
         }?.method as? KtLightMethod
