@@ -1,0 +1,8 @@
+Code-Review+2: Raluca Sauciuc <ralucas@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Dana Dahlstrom <dahlstrom@google.com>
+Submitted-by: Dana Dahlstrom <dahlstrom@google.com>
+Submitted-at: Tue, 11 Sep 2018 01:00:10 +0000
+Reviewed-on: https://android-review.googlesource.com/752556
+Project: platform/external/jetbrains/kotlin
+Branch: refs/heads/studio-master-dev
