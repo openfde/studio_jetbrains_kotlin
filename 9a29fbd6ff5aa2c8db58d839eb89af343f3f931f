@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40e7d7bf_932bc1ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2019-05-14T21:16:25Z",
+      "side": 1,
+      "message": "Please change the commit message.",
+      "revId": "9a29fbd6ff5aa2c8db58d839eb89af343f3f931f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f169446_7b02f4af",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2019-05-14T21:16:25Z",
+      "side": 1,
+      "message": "Please change refs/heads/* to a more dedicated namespace (e.g. refs/heads/upstream-*) or dedicated branch: per b/132629667#4, we might need a branch for importing purposes.  This provides a \"safety belt\" that developers wouldn\u0027t accidentally create a big load on e.g. automerger for downstream projects when they are not intended doing it.",
+      "revId": "9a29fbd6ff5aa2c8db58d839eb89af343f3f931f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b187d789_eb822959",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2019-05-14T21:16:25Z",
+      "side": 1,
+      "message": "Android Maintainers should not have delete access, especially on refs/heads/*, and \u0027create\u0027 access here is questionable too.  If it\u0027s needed, please make it a limited group (e.g. temp_raluca).",
+      "revId": "9a29fbd6ff5aa2c8db58d839eb89af343f3f931f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
