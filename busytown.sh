@@ -8,6 +8,12 @@ mkdir -p $OUT
 mkdir -p $DIST
 readonly OUT_DIR="$(realpath $OUT)"
 readonly DIST_DIR="$(realpath $DIST)"
+
+echo "out is "$OUT
+echo "out_dir is "$OUT_DIR
+echo "dist is "$DIST
+echo "dist_dir is "$DIST_DIR
+
 function set_java_home() {
     case `uname -s` in
         Darwin)
