@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec390d72_ef449e97",
+        "filename": "busytown.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1018090
+      },
+      "writtenOn": "2020-04-21T16:48:00Z",
+      "side": 1,
+      "message": "Treehugger is complaining that this directory doesn\u0027t exist.\n\ncp: cannot create directory ‘out/Kotlin’: No such file or directory",
+      "range": {
+        "startLine": 95,
+        "startChar": 40,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "7febf93746bb921e62f918528146d5160cd7a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
