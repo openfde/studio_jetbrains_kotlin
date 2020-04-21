@@ -22,6 +22,52 @@
       "revId": "7febf93746bb921e62f918528146d5160cd7a742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "511a971f_412f2bcd",
+        "filename": "busytown.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1018090
+      },
+      "writtenOn": "2020-04-21T21:26:08Z",
+      "side": 1,
+      "message": "$OUT_DIR/Kotlin",
+      "range": {
+        "startLine": 95,
+        "startChar": 40,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "7febf93746bb921e62f918528146d5160cd7a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7aee13b_577483cc",
+        "filename": "busytown.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1018090
+      },
+      "writtenOn": "2020-04-21T21:26:08Z",
+      "side": 1,
+      "message": "$OUT_DIR/Kotlin",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 45
+      },
+      "revId": "7febf93746bb921e62f918528146d5160cd7a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
