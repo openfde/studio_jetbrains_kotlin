@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b04c85b6_72d50d4c",
+        "filename": "compiler/frontend/src/org/jetbrains/kotlin/types/expressions/FunctionsTypingVisitor.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1383730
+      },
+      "writtenOn": "2020-04-28T23:05:07Z",
+      "side": 1,
+      "message": "Don\u0027t we need this change to cause `org.jetbrains.kotlin.resolve.calls.checkers.AdditionalTypeChecker.checkType()` to get called for lambdas, thus allowing us to verify that a lambda which is marked as @Composable is not used in situations where a non-composable lambda is expected, and vice versa (non-composable lambda not used where @Composable is expected).  Implementation here: https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-master-dev/compose/compose-compiler-hosted/src/main/java/androidx/compose/plugins/kotlin/ComposableAnnotationChecker.kt?source\u003dpost_page---------------------------%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F#468\n\nDid we verify this works after dropping the new compose prebuilts into androidx?  Do we have unit tests verifying this functionality?",
+      "revId": "4603b9a5c2f3bbaba4c298bfb7c1a8d3aebeb65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
