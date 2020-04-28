@@ -16,6 +16,7 @@ import org.jetbrains.kotlin.resolve.calls.context.BasicCallResolutionContext
 import org.jetbrains.kotlin.resolve.calls.tasks.TracingStrategy
 import org.jetbrains.kotlin.resolve.calls.tower.ImplicitScopeTower
 import org.jetbrains.kotlin.resolve.calls.tower.NewResolutionOldInference
+import org.jetbrains.kotlin.resolve.calls.tower.PSICallResolver
 import org.jetbrains.kotlin.resolve.scopes.ResolutionScope
 
 @UseExperimental(InternalNonStableExtensionPoints::class)
@@ -26,7 +27,7 @@ class CandidateInterceptor(project: Project) {
         candidates: Collection<NewResolutionOldInference.MyCandidate>,
         context: BasicCallResolutionContext,
         candidateResolver: CandidateResolver,
-        callResolver: CallResolver?,
+        callResolver: CallResolver,
         name: Name,
         kind: NewResolutionOldInference.ResolutionKind,
         tracing: TracingStrategy
@@ -39,7 +40,19 @@ class CandidateInterceptor(project: Project) {
         scopeTower: ImplicitScopeTower,
         resolutionContext: BasicCallResolutionContext,
         resolutionScope: ResolutionScope,
-        callResolver: CallResolver?,
+        callResolver: CallResolver,
+        name: Name,
+        location: LookupLocation
+    ): Collection<FunctionDescriptor> = extensions.fold(candidates) { it, extension ->
+        extension.interceptCandidates(it, scopeTower, resolutionContext, resolutionScope, callResolver, name, location)
+    }
+
+    fun interceptCandidates(
+        candidates: Collection<FunctionDescriptor>,
+        scopeTower: ImplicitScopeTower,
+        resolutionContext: BasicCallResolutionContext,
+        resolutionScope: ResolutionScope,
+        callResolver: PSICallResolver,
         name: Name,
         location: LookupLocation
     ): Collection<FunctionDescriptor> = extensions.fold(candidates) { it, extension ->
