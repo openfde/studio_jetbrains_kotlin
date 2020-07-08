@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (eb3a53 Revert "Remove deprecated method from CommandLineProcessor")
 /*
  * Copyright 2010-2017 JetBrains s.r.o.
  *
@@ -146,3 +147,5 @@ class IrTypeAliasSymbolImpl(descriptor: TypeAliasDescriptor, uniqId: UniqId = Un
     IrTypeAliasSymbol {
     constructor(uniqId: UniqId) : this(WrappedTypeAliasDescriptor(), uniqId)
 }
+=======
+>>>>>>> BRANCH (d54243 [Gradle, JS] Output file of public package json as var for c)

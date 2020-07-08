@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (eb3a53 Revert "Remove deprecated method from CommandLineProcessor")
 -injars '<kotlin-compiler-jar-before-shrink>'(
 !org/apache/log4j/jmx/Agent*,
 !org/apache/log4j/net/JMS*,
@@ -279,3 +280,5 @@ messages/**)
 -keepclassmembers class * implements java.io.Serializable {
     static final long serialVersionUID;
 }
+=======
+>>>>>>> BRANCH (d54243 [Gradle, JS] Output file of public package json as var for c)
