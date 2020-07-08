@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (eb3a53 Revert "Remove deprecated method from CommandLineProcessor")
 <idea-plugin xmlns:xi="http://www.w3.org/2001/XInclude" version="2" url="http://kotlinlang.org" allow-bundled-update="false">
   <id>org.jetbrains.kotlin</id>
 
@@ -76,3 +77,5 @@ The Kotlin plugin provides language support in IntelliJ IDEA and Android Studio.
     <fileTypeUsageSchemaDescriptor schema="Gradle Script" implementationClass="org.jetbrains.kotlin.idea.core.script.KotlinGradleScriptFileTypeSchemaDetector"/>
   </extensions>
 </idea-plugin>
+=======
+>>>>>>> BRANCH (d54243 [Gradle, JS] Output file of public package json as var for c)
