@@ -5,19 +5,26 @@
 
 package org.jetbrains.kotlin.backend.common.extensions
 
+<<<<<<< HEAD   (eb3a53 Revert "Remove deprecated method from CommandLineProcessor")
 import org.jetbrains.kotlin.backend.common.BackendContext
 import org.jetbrains.kotlin.backend.common.ir.BuiltinSymbolsBase
 import org.jetbrains.kotlin.config.LanguageVersionSettings
 import org.jetbrains.kotlin.descriptors.ModuleDescriptor
+=======
+>>>>>>> BRANCH (d54243 [Gradle, JS] Output file of public package json as var for c)
 import org.jetbrains.kotlin.extensions.ProjectExtensionDescriptor
-import org.jetbrains.kotlin.ir.builders.IrGeneratorContext
 import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
+<<<<<<< HEAD   (eb3a53 Revert "Remove deprecated method from CommandLineProcessor")
 import org.jetbrains.kotlin.ir.descriptors.IrBuiltIns
 import org.jetbrains.kotlin.ir.util.IrProvider
 import org.jetbrains.kotlin.ir.util.SymbolTable
 import org.jetbrains.kotlin.ir.util.TypeTranslator
 import org.jetbrains.kotlin.resolve.BindingContext
+=======
+import org.jetbrains.kotlin.ir.linkage.IrDeserializer
+>>>>>>> BRANCH (d54243 [Gradle, JS] Output file of public package json as var for c)
 
+<<<<<<< HEAD   (eb3a53 Revert "Remove deprecated method from CommandLineProcessor")
 class IrPluginContext(
     val moduleDescriptor: ModuleDescriptor,
     val bindingContext: BindingContext,
@@ -30,11 +37,20 @@ class IrPluginContext(
 ) : IrGeneratorContext()
 
 interface IrGenerationExtension {
+=======
+interface IrGenerationExtension : IrDeserializer.IrLinkerExtension {
+>>>>>>> BRANCH (d54243 [Gradle, JS] Output file of public package json as var for c)
     companion object :
-        ProjectExtensionDescriptor<IrGenerationExtension>("org.jetbrains.kotlin.irGenerationExtension", IrGenerationExtension::class.java)
+        ProjectExtensionDescriptor<IrGenerationExtension>(
+            "org.jetbrains.kotlin.irGenerationExtension", IrGenerationExtension::class.java
+        )
 
+<<<<<<< HEAD   (eb3a53 Revert "Remove deprecated method from CommandLineProcessor")
     fun generate(
         moduleFragment: IrModuleFragment,
         pluginContext: IrPluginContext
     )
+=======
+    fun generate(moduleFragment: IrModuleFragment, pluginContext: IrPluginContext)
+>>>>>>> BRANCH (d54243 [Gradle, JS] Output file of public package json as var for c)
 }
