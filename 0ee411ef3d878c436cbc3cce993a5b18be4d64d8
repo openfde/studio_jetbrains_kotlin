@@ -1,0 +1,7 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Adam Powell <adamp@google.com>
+Submitted-by: Jim Sproch <jsproch@google.com>
+Submitted-at: Fri, 10 Jul 2020 00:26:05 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/jetbrains/kotlin/+/1356011
+Project: platform/external/jetbrains/kotlin
+Branch: refs/heads/compose-dev
