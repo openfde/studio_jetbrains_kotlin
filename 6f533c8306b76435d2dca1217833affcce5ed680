@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f0359f7_8b9f4b1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1383730
+      },
+      "writtenOn": "2020-07-15T14:01:53Z",
+      "side": 1,
+      "message": "Treehugger... why presubmit verified \"-1\"?  Treehugger... Why do you think I added a call to realpath? \n https://android-review.googlesource.com/c/platform/external/jetbrains/kotlin/+/1363717/-1..2/busytown.sh. Treehugger... I did it for you!\n",
+      "revId": "6f533c8306b76435d2dca1217833affcce5ed680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
