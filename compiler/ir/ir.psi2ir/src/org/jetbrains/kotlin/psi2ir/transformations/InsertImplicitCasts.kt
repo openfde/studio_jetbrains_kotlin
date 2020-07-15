@@ -39,6 +39,7 @@ import org.jetbrains.kotlin.ir.types.impl.originalKotlinType
 import org.jetbrains.kotlin.ir.util.SymbolTable
 import org.jetbrains.kotlin.ir.util.TypeTranslator
 import org.jetbrains.kotlin.ir.util.coerceToUnit
+import org.jetbrains.kotlin.ir.util.render
 import org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid
 import org.jetbrains.kotlin.ir.visitors.IrElementVisitorVoid
 import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid
@@ -341,9 +342,13 @@ internal class InsertImplicitCasts(
 
         val notNullableExpectedType = expectedType.makeNotNullable()
 
+<<<<<<< HEAD   (0ee411 Merge remote-tracking branch 'jetbrains/1.4.0' into newmerge)
         // NOTE(lmr): originalKotlinType can sometimes be null and was causing a failure. Changing this
         // to return this instead fixes it, but I am unsure if this is the proper fix.
         val valueType = this.type.originalKotlinType ?: return this
+=======
+        val valueType = this.type.originalKotlinType ?: error("Expecting original kotlin type for IrType ${type.render()}")
+>>>>>>> BRANCH (02c4aa Coerce commonTest to common in HMPP)
 
         return when {
             expectedType.isUnit() ->
