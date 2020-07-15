@@ -11,12 +11,12 @@ readonly DIST_DIR="$(realpath $DIST)"
 function set_java_home() {
     case `uname -s` in
         Darwin)
-            export JAVA_HOME=../../../prebuilts/jdk/jdk8/darwin-x86
-            export JDK_9=../../../prebuilts/jdk/jdk9/darwin-x86
+            export JAVA_HOME=$(realpath "../../../prebuilts/jdk/jdk8/darwin-x86")
+            export JDK_9=$(realpath "../../../prebuilts/jdk/jdk9/darwin-x86")
             ;;
         *)
-            export JAVA_HOME=../../../prebuilts/jdk/jdk8/linux-x86
-            export JDK_9=../../../prebuilts/jdk/jdk9/linux-x86
+            export JAVA_HOME=$(realpath "../../../prebuilts/jdk/jdk8/linux-x86")
+            export JDK_9=$(realpath "../../../prebuilts/jdk/jdk9/linux-x86")
             ;;
     esac
 }
