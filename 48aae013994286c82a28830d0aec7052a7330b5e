@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Jon Boekenoogen <jboekeno@google.com>
+Submitted-by: Jim Sproch <jsproch@google.com>
+Submitted-at: Mon, 20 Jul 2020 19:51:45 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/jetbrains/kotlin/+/1365227
+Project: platform/external/jetbrains/kotlin
+Branch: refs/heads/compose-dev
