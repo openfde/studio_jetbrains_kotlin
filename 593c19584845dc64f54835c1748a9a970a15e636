@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8caca4ce_35df6201",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1078623
+      },
+      "writtenOn": "2021-07-08T15:00:00Z",
+      "side": 0,
+      "message": "We need these permissions indefinitely. Could you restore them?\nGranted the group should not be called “temp_raluca”.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "593c19584845dc64f54835c1748a9a970a15e636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
